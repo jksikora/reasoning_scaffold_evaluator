@@ -9,6 +9,32 @@ zmieniających się wymaganiach. Punktem odniesienia są B1 (zwykły LLM) i B2 (
   wartości wyliczeniowe w danych i odpowiedziach LLM-a oraz nazwy metryk w CSV.
 - Po polsku: raport (`report.md`), README, komentarze, komunikaty, treść wymagań i promptów.
 
+## Aktualny eksperyment: minimalna rewizja scaffoldów
+
+Zgodnie z `komentarze.md` główny tryb bada teraz aktualizację **gotowych grafów ograniczeń**, bez LLM.
+Jeden wspólny system zamówień ma **18 stanów, 15 akcji i 60 przejść**. Dataset `data/orders_revision`
+zawiera **10 małych scaffoldów i 30 niezależnych zmian**. Porównujemy dopisanie i wykrycie konfliktu
+z minimalnym wycofaniem hipotez `inferred`; wymagania i nowy fakt pozostają chronione.
+
+```bash
+source .venv/bin/activate
+python -m src.revision validate data/orders_revision
+python -m src.revision run --data data/orders_revision --out results/revision_01
+python -m src.revision analyze results/revision_01
+```
+
+Gotowy, wykonany przebieg: [raport rewizji](results/revision_01/report.md).
+
+Ollama nie jest potrzebna. Powstaje 60 wyników, CSV, raport, wykresy oraz diagramy „przed → kandydat → po”.
+Identyczne polecenie wznawia brakujące przypadki; zmiana kodu lub danych wymaga nowego `--out`.
+Pełna formalizacja, pseudokod, definicja minimum i opis wzorców są w
+[docs/scaffold_revision.md](docs/scaffold_revision.md).
+
+Historyczny pilot `phi3:mini` odrzucił wszystkie kroki M1/M2 na etapie tworzenia scaffoldu; nie dotarł
+do generowania maszyn stanów, a w Z nie dotarł do właściwych zmian. Nowy tryb izoluje algorytm rewizji
+od tego błędu integracji. Dalsza część README opisuje również zachowany, historyczny pipeline LLM
+oraz wcześniejszą demonstrację z podstawionymi odpowiedziami.
+
 ## Struktura
 
 ```

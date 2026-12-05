@@ -1,0 +1,794 @@
+{
+  "system": "orders",
+  "schema_version": 1,
+  "description": "Jeden wspólny system; lokalne scaffoldy opisują osobne scenariusze polityk. Nie są łączone w globalną koniunkcję.",
+  "vocabulary": {
+    "states": [
+      "Created",
+      "AwaitingPayment",
+      "PaymentAuthorized",
+      "Paid",
+      "StockReserved",
+      "Backordered",
+      "Preparing",
+      "Packed",
+      "ReadyToShip",
+      "Shipped",
+      "OutForDelivery",
+      "Delivered",
+      "CancellationRequested",
+      "Cancelled",
+      "ReturnRequested",
+      "ReturnInTransit",
+      "Returned",
+      "Refunded"
+    ],
+    "events": [
+      "submit",
+      "pay",
+      "authorize",
+      "capture",
+      "reserve",
+      "restock",
+      "prepare",
+      "pack",
+      "ship",
+      "dispatch",
+      "deliver",
+      "cancel",
+      "request_return",
+      "receive_return",
+      "refund"
+    ],
+    "guards": [
+      "payment_valid",
+      "payment_invalid",
+      "stock_available",
+      "stock_missing",
+      "within_window",
+      "outside_window",
+      "customer_present",
+      "customer_absent"
+    ],
+    "exclusive": [
+      [
+        "payment_valid",
+        "payment_invalid"
+      ],
+      [
+        "stock_available",
+        "stock_missing"
+      ],
+      [
+        "within_window",
+        "outside_window"
+      ],
+      [
+        "customer_present",
+        "customer_absent"
+      ]
+    ]
+  },
+  "initial": "Created",
+  "model": {
+    "states": [
+      "Created",
+      "AwaitingPayment",
+      "PaymentAuthorized",
+      "Paid",
+      "StockReserved",
+      "Backordered",
+      "Preparing",
+      "Packed",
+      "ReadyToShip",
+      "Shipped",
+      "OutForDelivery",
+      "Delivered",
+      "CancellationRequested",
+      "Cancelled",
+      "ReturnRequested",
+      "ReturnInTransit",
+      "Returned",
+      "Refunded"
+    ],
+    "initial": "Created",
+    "final": [
+      "Refunded"
+    ],
+    "transitions": [
+      {
+        "from": "Created",
+        "event": "submit",
+        "guard": null,
+        "to": "AwaitingPayment"
+      },
+      {
+        "from": "AwaitingPayment",
+        "event": "authorize",
+        "guard": null,
+        "to": "PaymentAuthorized"
+      },
+      {
+        "from": "PaymentAuthorized",
+        "event": "capture",
+        "guard": null,
+        "to": "Paid"
+      },
+      {
+        "from": "Paid",
+        "event": "reserve",
+        "guard": "stock_available",
+        "to": "StockReserved"
+      },
+      {
+        "from": "Paid",
+        "event": "reserve",
+        "guard": "stock_missing",
+        "to": "Backordered"
+      },
+      {
+        "from": "Backordered",
+        "event": "restock",
+        "guard": null,
+        "to": "StockReserved"
+      },
+      {
+        "from": "StockReserved",
+        "event": "prepare",
+        "guard": null,
+        "to": "Preparing"
+      },
+      {
+        "from": "Preparing",
+        "event": "pack",
+        "guard": null,
+        "to": "Packed"
+      },
+      {
+        "from": "Packed",
+        "event": "dispatch",
+        "guard": null,
+        "to": "ReadyToShip"
+      },
+      {
+        "from": "ReadyToShip",
+        "event": "ship",
+        "guard": null,
+        "to": "Shipped"
+      },
+      {
+        "from": "Shipped",
+        "event": "dispatch",
+        "guard": null,
+        "to": "OutForDelivery"
+      },
+      {
+        "from": "OutForDelivery",
+        "event": "deliver",
+        "guard": "customer_present",
+        "to": "Delivered"
+      },
+      {
+        "from": "Delivered",
+        "event": "request_return",
+        "guard": "within_window",
+        "to": "ReturnRequested"
+      },
+      {
+        "from": "ReturnRequested",
+        "event": "dispatch",
+        "guard": null,
+        "to": "ReturnInTransit"
+      },
+      {
+        "from": "ReturnInTransit",
+        "event": "receive_return",
+        "guard": null,
+        "to": "Returned"
+      },
+      {
+        "from": "Returned",
+        "event": "refund",
+        "guard": null,
+        "to": "Refunded"
+      },
+      {
+        "from": "Created",
+        "event": "cancel",
+        "guard": null,
+        "to": "Cancelled"
+      },
+      {
+        "from": "AwaitingPayment",
+        "event": "cancel",
+        "guard": null,
+        "to": "Cancelled"
+      },
+      {
+        "from": "PaymentAuthorized",
+        "event": "cancel",
+        "guard": null,
+        "to": "Cancelled"
+      },
+      {
+        "from": "Paid",
+        "event": "cancel",
+        "guard": null,
+        "to": "CancellationRequested"
+      },
+      {
+        "from": "StockReserved",
+        "event": "cancel",
+        "guard": null,
+        "to": "CancellationRequested"
+      },
+      {
+        "from": "Backordered",
+        "event": "cancel",
+        "guard": null,
+        "to": "CancellationRequested"
+      },
+      {
+        "from": "Preparing",
+        "event": "cancel",
+        "guard": null,
+        "to": "CancellationRequested"
+      },
+      {
+        "from": "Packed",
+        "event": "cancel",
+        "guard": null,
+        "to": "CancellationRequested"
+      },
+      {
+        "from": "ReadyToShip",
+        "event": "cancel",
+        "guard": null,
+        "to": "CancellationRequested"
+      },
+      {
+        "from": "CancellationRequested",
+        "event": "cancel",
+        "guard": null,
+        "to": "Cancelled"
+      },
+      {
+        "from": "Cancelled",
+        "event": "refund",
+        "guard": "payment_valid",
+        "to": "Refunded"
+      },
+      {
+        "from": "Created",
+        "event": "pay",
+        "guard": "payment_valid",
+        "to": "Paid"
+      },
+      {
+        "from": "Created",
+        "event": "pay",
+        "guard": "payment_invalid",
+        "to": "AwaitingPayment"
+      },
+      {
+        "from": "AwaitingPayment",
+        "event": "pay",
+        "guard": "payment_valid",
+        "to": "Paid"
+      },
+      {
+        "from": "AwaitingPayment",
+        "event": "pay",
+        "guard": "payment_invalid",
+        "to": "AwaitingPayment"
+      },
+      {
+        "from": "PaymentAuthorized",
+        "event": "pay",
+        "guard": "payment_valid",
+        "to": "Paid"
+      },
+      {
+        "from": "PaymentAuthorized",
+        "event": "authorize",
+        "guard": "payment_invalid",
+        "to": "AwaitingPayment"
+      },
+      {
+        "from": "Backordered",
+        "event": "reserve",
+        "guard": "stock_available",
+        "to": "StockReserved"
+      },
+      {
+        "from": "Backordered",
+        "event": "reserve",
+        "guard": "stock_missing",
+        "to": "Backordered"
+      },
+      {
+        "from": "StockReserved",
+        "event": "reserve",
+        "guard": "stock_missing",
+        "to": "Backordered"
+      },
+      {
+        "from": "Preparing",
+        "event": "reserve",
+        "guard": "stock_missing",
+        "to": "Backordered"
+      },
+      {
+        "from": "Packed",
+        "event": "reserve",
+        "guard": "stock_missing",
+        "to": "Backordered"
+      },
+      {
+        "from": "ReadyToShip",
+        "event": "reserve",
+        "guard": "stock_missing",
+        "to": "Backordered"
+      },
+      {
+        "from": "Packed",
+        "event": "prepare",
+        "guard": null,
+        "to": "Preparing"
+      },
+      {
+        "from": "ReadyToShip",
+        "event": "pack",
+        "guard": null,
+        "to": "Packed"
+      },
+      {
+        "from": "Delivered",
+        "event": "refund",
+        "guard": "payment_valid",
+        "to": "Refunded"
+      },
+      {
+        "from": "ReturnRequested",
+        "event": "refund",
+        "guard": "payment_valid",
+        "to": "Refunded"
+      },
+      {
+        "from": "ReturnInTransit",
+        "event": "refund",
+        "guard": "payment_valid",
+        "to": "Refunded"
+      },
+      {
+        "from": "CancellationRequested",
+        "event": "refund",
+        "guard": "payment_valid",
+        "to": "Refunded"
+      },
+      {
+        "from": "OutForDelivery",
+        "event": "dispatch",
+        "guard": "customer_absent",
+        "to": "Shipped"
+      },
+      {
+        "from": "OutForDelivery",
+        "event": "deliver",
+        "guard": "customer_absent",
+        "to": "Shipped"
+      },
+      {
+        "from": "ReturnRequested",
+        "event": "cancel",
+        "guard": null,
+        "to": "Delivered"
+      },
+      {
+        "from": "ReturnInTransit",
+        "event": "cancel",
+        "guard": null,
+        "to": "ReturnRequested"
+      },
+      {
+        "from": "Backordered",
+        "event": "pay",
+        "guard": "payment_valid",
+        "to": "Paid"
+      },
+      {
+        "from": "StockReserved",
+        "event": "pay",
+        "guard": "payment_invalid",
+        "to": "AwaitingPayment"
+      },
+      {
+        "from": "Preparing",
+        "event": "pay",
+        "guard": "payment_invalid",
+        "to": "AwaitingPayment"
+      },
+      {
+        "from": "Packed",
+        "event": "pay",
+        "guard": "payment_invalid",
+        "to": "AwaitingPayment"
+      },
+      {
+        "from": "ReadyToShip",
+        "event": "pay",
+        "guard": "payment_invalid",
+        "to": "AwaitingPayment"
+      },
+      {
+        "from": "CancellationRequested",
+        "event": "pay",
+        "guard": "payment_valid",
+        "to": "Paid"
+      },
+      {
+        "from": "ReturnRequested",
+        "event": "prepare",
+        "guard": null,
+        "to": "ReturnInTransit"
+      },
+      {
+        "from": "Returned",
+        "event": "reserve",
+        "guard": "stock_available",
+        "to": "StockReserved"
+      },
+      {
+        "from": "ReturnRequested",
+        "event": "receive_return",
+        "guard": null,
+        "to": "Returned"
+      },
+      {
+        "from": "Shipped",
+        "event": "receive_return",
+        "guard": null,
+        "to": "Returned"
+      },
+      {
+        "from": "OutForDelivery",
+        "event": "request_return",
+        "guard": null,
+        "to": "ReturnInTransit"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "audit_event_received",
+      "kind": "condition",
+      "label": "zdarzenie audytowe odebrane"
+    },
+    {
+      "id": "audit_recorded",
+      "kind": "condition",
+      "label": "zdarzenie zapisane w audycie"
+    },
+    {
+      "id": "audit_trace_available",
+      "kind": "condition",
+      "label": "ślad audytowy dostępny"
+    },
+    {
+      "id": "ship_ready",
+      "kind": "capability",
+      "state": "ReadyToShip",
+      "action": "ship",
+      "label": "wysyłka ze stanu gotowego"
+    },
+    {
+      "id": "payment_confirmed",
+      "kind": "condition",
+      "label": "płatność potwierdzona"
+    },
+    {
+      "id": "invoice_ready",
+      "kind": "condition",
+      "label": "faktura gotowa"
+    },
+    {
+      "id": "express_requested",
+      "kind": "condition",
+      "label": "żądanie trybu express"
+    },
+    {
+      "id": "express_requested_queued",
+      "kind": "condition",
+      "label": "ocena trybu express zlecona"
+    },
+    {
+      "id": "capture_authorized",
+      "kind": "capability",
+      "state": "PaymentAuthorized",
+      "action": "capture",
+      "label": "pobranie autoryzowanej płatności"
+    },
+    {
+      "id": "authorization_valid",
+      "kind": "condition",
+      "label": "autoryzacja ważna"
+    },
+    {
+      "id": "risk_check_passed",
+      "kind": "condition",
+      "label": "kontrola ryzyka zaliczona"
+    },
+    {
+      "id": "invoice_requested",
+      "kind": "condition",
+      "label": "żądanie faktury"
+    },
+    {
+      "id": "invoice_requested_queued",
+      "kind": "condition",
+      "label": "przygotowanie faktury zlecone"
+    },
+    {
+      "id": "reserve_paid",
+      "kind": "capability",
+      "state": "Paid",
+      "action": "reserve",
+      "label": "rezerwacja opłaconego towaru"
+    },
+    {
+      "id": "stock_available",
+      "kind": "condition",
+      "label": "towar dostępny"
+    },
+    {
+      "id": "stock_missing",
+      "kind": "condition",
+      "label": "brak towaru"
+    },
+    {
+      "id": "stock_check_requested",
+      "kind": "condition",
+      "label": "żądanie kontroli zapasów"
+    },
+    {
+      "id": "stock_check_requested_queued",
+      "kind": "condition",
+      "label": "kontrola zapasów zlecona"
+    },
+    {
+      "id": "restock_backorder",
+      "kind": "capability",
+      "state": "Backordered",
+      "action": "restock",
+      "label": "uzupełnienie oczekującego zamówienia"
+    },
+    {
+      "id": "warehouse_ready",
+      "kind": "condition",
+      "label": "magazyn gotowy"
+    },
+    {
+      "id": "supplier_confirmed",
+      "kind": "condition",
+      "label": "dostawca potwierdzony"
+    },
+    {
+      "id": "restock_requested",
+      "kind": "condition",
+      "label": "żądanie uzupełnienia zapasów"
+    },
+    {
+      "id": "restock_requested_queued",
+      "kind": "condition",
+      "label": "obsługa uzupełnienia zlecona"
+    },
+    {
+      "id": "milestone_Preparing",
+      "kind": "milestone",
+      "state": "Preparing",
+      "label": "osiągnięcie Preparing"
+    },
+    {
+      "id": "milestone_Packed",
+      "kind": "milestone",
+      "state": "Packed",
+      "label": "osiągnięcie Packed"
+    },
+    {
+      "id": "packing_reverse_requested",
+      "kind": "condition",
+      "label": "żądanie odwrócenia kolejności pakowania"
+    },
+    {
+      "id": "packing_started",
+      "kind": "condition",
+      "label": "przygotowanie paczki rozpoczęte"
+    },
+    {
+      "id": "packing_check_requested",
+      "kind": "condition",
+      "label": "żądanie kontroli paczki"
+    },
+    {
+      "id": "packing_check_requested_queued",
+      "kind": "condition",
+      "label": "kontrola paczki zlecona"
+    },
+    {
+      "id": "milestone_Shipped",
+      "kind": "milestone",
+      "state": "Shipped",
+      "label": "osiągnięcie Shipped"
+    },
+    {
+      "id": "milestone_OutForDelivery",
+      "kind": "milestone",
+      "state": "OutForDelivery",
+      "label": "osiągnięcie OutForDelivery"
+    },
+    {
+      "id": "milestone_Delivered",
+      "kind": "milestone",
+      "state": "Delivered",
+      "label": "osiągnięcie Delivered"
+    },
+    {
+      "id": "delivery_reverse_requested",
+      "kind": "condition",
+      "label": "żądanie odwrócenia kolejności dostawy"
+    },
+    {
+      "id": "tracking_ready",
+      "kind": "condition",
+      "label": "monitorowanie dostawy gotowe"
+    },
+    {
+      "id": "tracking_requested",
+      "kind": "condition",
+      "label": "żądanie śledzenia dostawy"
+    },
+    {
+      "id": "tracking_requested_queued",
+      "kind": "condition",
+      "label": "obsługa śledzenia zlecona"
+    },
+    {
+      "id": "cancel_preparing",
+      "kind": "capability",
+      "state": "Preparing",
+      "action": "cancel",
+      "label": "anulowanie w przygotowaniu"
+    },
+    {
+      "id": "payment_reversible",
+      "kind": "condition",
+      "label": "płatność odwracalna"
+    },
+    {
+      "id": "stock_releasable",
+      "kind": "condition",
+      "label": "rezerwację towaru można zwolnić"
+    },
+    {
+      "id": "cancellation_locked",
+      "kind": "condition",
+      "label": "anulowanie zablokowane"
+    },
+    {
+      "id": "cancellation_review_requested",
+      "kind": "condition",
+      "label": "żądanie oceny anulowania"
+    },
+    {
+      "id": "cancellation_review_requested_queued",
+      "kind": "condition",
+      "label": "ocena anulowania zlecona"
+    },
+    {
+      "id": "return_delivered",
+      "kind": "capability",
+      "state": "Delivered",
+      "action": "request_return",
+      "label": "zwrot dostarczonego zamówienia"
+    },
+    {
+      "id": "return_window_open",
+      "kind": "condition",
+      "label": "okno zwrotu otwarte"
+    },
+    {
+      "id": "return_allowed",
+      "kind": "condition",
+      "label": "zwrot zaakceptowany"
+    },
+    {
+      "id": "receipt_valid",
+      "kind": "condition",
+      "label": "dowód zakupu ważny"
+    },
+    {
+      "id": "return_label_requested",
+      "kind": "condition",
+      "label": "żądanie etykiety zwrotnej"
+    },
+    {
+      "id": "return_label_requested_queued",
+      "kind": "condition",
+      "label": "przygotowanie etykiety zlecone"
+    },
+    {
+      "id": "refund_returned",
+      "kind": "capability",
+      "state": "Returned",
+      "action": "refund",
+      "label": "refundacja po zwrocie"
+    },
+    {
+      "id": "refund_authorized",
+      "kind": "condition",
+      "label": "refundacja autoryzowana"
+    },
+    {
+      "id": "funds_available",
+      "kind": "condition",
+      "label": "środki dostępne"
+    },
+    {
+      "id": "settlement_available",
+      "kind": "condition",
+      "label": "rozliczenie dostępne"
+    },
+    {
+      "id": "refund_hold",
+      "kind": "condition",
+      "label": "wstrzymanie refundacji"
+    },
+    {
+      "id": "refund_receipt_requested",
+      "kind": "condition",
+      "label": "żądanie potwierdzenia refundacji"
+    },
+    {
+      "id": "refund_receipt_requested_queued",
+      "kind": "condition",
+      "label": "obsługa potwierdzenia zlecona"
+    },
+    {
+      "id": "dispatch_packed",
+      "kind": "capability",
+      "state": "Packed",
+      "action": "dispatch",
+      "label": "przekazanie spakowanego zamówienia"
+    },
+    {
+      "id": "carrier_booked",
+      "kind": "condition",
+      "label": "przewoźnik zamówiony"
+    },
+    {
+      "id": "tracking_enabled",
+      "kind": "condition",
+      "label": "monitorowanie aktywne"
+    },
+    {
+      "id": "invoice_issued",
+      "kind": "condition",
+      "label": "faktura wystawiona"
+    },
+    {
+      "id": "invoice_archived",
+      "kind": "condition",
+      "label": "faktura zarchiwizowana"
+    },
+    {
+      "id": "audit_review_requested",
+      "kind": "condition",
+      "label": "żądanie przeglądu audytu"
+    },
+    {
+      "id": "audit_review_requested_queued",
+      "kind": "condition",
+      "label": "przegląd audytu zlecony"
+    }
+  ]
+}
