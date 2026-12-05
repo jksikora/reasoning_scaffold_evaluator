@@ -1,0 +1,152 @@
+"""Opisowy raport sparowanych prób LLM, odtwarzany z surowych odpowiedzi i snapshotu."""
+import csv
+import json
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
+
+from src import experiment
+from src.change_pilot import read_trials, trial_key, trials
+from src.change_score import assess
+from src.change_task import CONTEXTS, KINDS, POLICIES, validate
+from src.revision_analysis import table
+
+
+def ratio(a, b):
+    return f"{a}/{b}" if b else "—"
+
+
+def count(rows, key):
+    return sum(r.get(key, 0) or 0 for r in rows)
+
+
+def subset(rows, **filters):
+    return [r for r in rows if all(r[key] == value for key, value in filters.items())]
+
+
+def draw(rows, out):
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True, constrained_layout=True)
+    for ax, policy, title in zip(axes, POLICIES, ("Dopisanie i wykrycie", "Minimalna rewizja")):
+        handles = []
+        for context, offset, color in zip(CONTEXTS, (-.19, .19), ("#54718a", "#a14c26")):
+            for i, kind in enumerate(KINDS):
+                group = subset(rows, context=context, policy=policy, kind=kind)
+                n, k = len(group), count(group, "success")
+                x = i + offset
+                if n:
+                    ax.bar(x, k / n, .34, color=color)
+                ax.text(x, (k / n if n else 0) + .025, ratio(k, n), ha="center", fontsize=9, color=color)
+            handles.append(Patch(color=color, label={"plain": "Opis", "graph": "Graf"}[context]))
+        ax.set_xticks(range(3), ("Zgodna", "Konflikt\nz hipotezą", "Konflikt\nwymagań"))
+        ax.set_xlim(-.5, 2.5)
+        ax.set_ylim(0, 1.16)
+        ax.set_title(title)
+        ax.legend(handles=handles, loc="upper center", ncol=2, bbox_to_anchor=(.5, -.16))
+    axes[0].set_ylabel("Udział w pełni poprawnych odpowiedzi")
+    fig.savefig(out / "outcomes.png", dpi=150)
+    plt.close(fig)
+
+
+def analyze(out):
+    out = Path(out)
+    config = json.loads((out / "config.json").read_text(encoding="utf-8"))
+    if config.get("experiment_type") != "orders_llm_revision":
+        raise ValueError("Oczekiwano manifestu pilotażu LLM zamówień")
+    data = experiment.frozen_data(out, config)
+    validate(data)
+    cases = {c["id"]: c for c in data["cases"]}
+    scaffolds = {s["id"]: s for s in data["scaffolds"]}
+    rows = []
+    examples = {}
+    for r in read_trials(out, config, data).values():
+        case = cases[r["case"]]
+        result = assess(data["system"], scaffolds[case["scaffold"]], case, r["policy"],
+                        data["gold"][case["id"]], data["fsm_gold"][case["id"]], r["call"]["text"])
+        proposal = result["proposal"] or {}
+        rows.append({"case": case["id"], "scaffold": case["scaffold"], "kind": case["kind"],
+                     "context": r["context"], "policy": r["policy"], "rep": r["rep"],
+                     "conflict": proposal.get("conflict"), "decision": proposal.get("decision"),
+                     "errors": " | ".join(result["errors"]), **result["metrics"],
+                     **{k: r["call"].get(k) for k in ("prompt_tokens", "output_tokens", "seconds", "done_reason")}})
+        m = result["metrics"]
+        if not m["success"]:
+            key = trial_key(case, r["context"], r["policy"], r["rep"])
+            symptoms = list(result["errors"])
+            if not m["classification_correct"]:
+                symptoms.append(f"klasa {proposal.get('conflict', '—')} (wzorzec {case['kind']})")
+            for label, metric in (("brakujące dodania", "missing_additions"), ("brakujące usunięcia", "missing_removals"),
+                                  ("nadmiarowe dodania", "hallucinated_transitions"), ("regresje", "regressions")):
+                if m.get(metric):
+                    symptoms.append(f"{label} ({m[metric]})")
+            if m.get("repair_cost") is not None and m["repair_cost"] != m["minimum_cost"]:
+                symptoms.append(f"wycofania {m['repair_cost']} (wzorzec {m['minimum_cost']})")
+            examples.setdefault((r["policy"], r["context"]), [r["policy"], r["context"], case["id"],
+                                ". ".join(symptoms) or "decyzja lub wycofania niezgodne z wzorcem",
+                                f"[Odpowiedź](trials/{key}.json)"])
+    columns = list(dict.fromkeys(k for row in rows for k in row)) or ["case", "context", "policy", "rep", "success"]
+    with (out / "cases.csv").open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=columns)
+        writer.writeheader()
+        writer.writerows(rows)
+
+    total = sum(1 for _ in trials(config, data))
+    coverage = "kompletny dla wybranego zakresu" if len(rows) == total else "niepełny"
+    lines = ["# Pilotaż aktualizacji procesu zamówień przez LLM", "",
+             f"Model `{config['llm']['model']}`, scaffoldy {', '.join(config['scaffolds'])}, "
+             f"powtórzenia {config['reps']}. Zapisano {len(rows)}/{total} odpowiedzi. Przebieg {coverage}.",
+             "", "Pełny sukces wymaga poprawnej klasyfikacji, decyzji, zgodnej z polityką rewizji "
+             "i dokładnej zmiany przejść. Przy eskalacji lub oczekiwaniu poprawna jest pusta poprawka. "
+             "Błąd formatu liczy się jako niepowodzenie.", "", "![Wyniki według rodzaju zmiany](outcomes.png)",
+             "", "## Wynik według polityki i kontekstu", ""]
+    overall, detail, paired = [], [], []
+    for policy in POLICIES:
+        for context in CONTEXTS:
+            group = subset(rows, context=context, policy=policy)
+            n = len(group)
+            overall.append([policy, context, n] + [ratio(count(group, k), n) for k in
+                           ("parsed", "detection_correct", "classification_correct", "graph_correct", "fsm_correct", "success")])
+            for kind in KINDS:
+                chunk = subset(group, kind=kind)
+                parsed = [r for r in chunk if r["parsed"]]
+                detail.append([policy, context, kind, ratio(count(chunk, "success"), len(chunk)),
+                               ratio(count(parsed, "candidate_consistent"), len(parsed)),
+                               ratio(count(parsed, "approved_consistent"), len(parsed)),
+                               ratio(count(parsed, "change_committed"), len(parsed)),
+                               ratio(count(parsed, "unaffected_preserved"), count(parsed, "unaffected_total")),
+                               *[count(parsed, k) if parsed else "—" for k in ("changed_assumptions", "changed_relations",
+                                 "changed_conclusions", "hallucinated_transitions", "regressions")]])
+        arms = [{(r["case"], r["rep"]): r["success"] for r in subset(rows, context=c, policy=policy)} for c in CONTEXTS]
+        keys = arms[0].keys() & arms[1].keys()
+        pairs = [(arms[0][key], arms[1][key]) for key in keys]
+        paired.append([policy, len(keys), *[pairs.count(pair) for pair in ((False, True), (True, False),
+                                                                            (True, True), (False, False))]])
+    lines.extend([table(["Polityka", "Kontekst", "N", "Format", "Detekcja", "Klasa", "Rewizja", "FSM", "Pełny sukces"], overall),
+                  "", "## Porównanie w parach", "",
+                  "Para obejmuje ten sam przypadek, model, ziarno i politykę. Tabela uwzględnia kompletne pary.", "",
+                  table(["Polityka", "Pary", "Tylko graf poprawny", "Tylko opis poprawny", "Oba poprawne", "Oba błędne"], paired),
+                  "", "## Skutki propozycji", "",
+                  "Spójność i zachowanie wniosków obliczono dla odczytanych propozycji. Kandydat zawiera nowy fakt. "
+                  "Zatwierdzony stan przy wstrzymaniu lub błędzie wykonania zachowuje bazę. "
+                  "Kolumny Δ podają sumę liczby zmienionych elementów kandydata względem bazy. "
+                  "Nadmiarowe przejścia i utracone stare przejścia są liczone względem wzorca danej polityki.", "",
+                  table(["Polityka", "Kontekst", "Rodzaj", "Sukces", "Spójny kand.", "Spójny zatw.", "Wdrożono",
+                         "Zachowane wnioski", "ΔA", "ΔR", "ΔD", "Nadmiarowe przejścia", "Regresje"], detail), "",
+                  "Każdy wiersz cases.csv odpowiada jednej odpowiedzi. Zawiera również liczbę wycofań, koszt, "
+                  "minimum wzorcowe, brakujące operacje, nowe symbole, czas i tokeny. W trials/ zapisano pełne "
+                  "prompty, odpowiedzi i odtworzone modele. Wyniki opisują wybrane scenariusze jednego systemu."])
+    current_hashes = experiment.source_hashes()
+    if examples:
+        lines.extend(["", "## Przykładowe rozbieżności", "",
+                      "Pierwsza rozbieżność według ID przypadku dla każdej kombinacji polityki i kontekstu.", "",
+                      table(["Polityka", "Kontekst", "Przypadek", "Zaobserwowane różnice", "Zapis próby"],
+                            examples.values())])
+    changed = sorted(k for k in current_hashes.keys() | config["source_hashes"].keys()
+                     if current_hashes.get(k) != config["source_hashes"].get(k))
+    if changed:
+        lines.extend(["", "Raport przeliczono po zmianie następujących plików od czasu rozpoczęcia generacji: "
+                      + ", ".join(f"`{path}`" for path in changed) + "."])
+    (out / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    draw(rows, out)

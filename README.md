@@ -9,31 +9,64 @@ zmieniających się wymaganiach. Punktem odniesienia są B1 (zwykły LLM) i B2 (
   wartości wyliczeniowe w danych i odpowiedziach LLM-a oraz nazwy metryk w CSV.
 - Po polsku: raport (`report.md`), README, komentarze, komunikaty, treść wymagań i promptów.
 
-## Aktualny eksperyment: minimalna rewizja scaffoldów
+## Pilotaż LLM na jednym systemie zamówień
 
-Zgodnie z `komentarze.md` główny tryb bada teraz aktualizację **gotowych grafów ograniczeń**, bez LLM.
-Jeden wspólny system zamówień ma **18 stanów, 15 akcji i 60 przejść**. Dataset `data/orders_revision`
-zawiera **10 małych scaffoldów i 30 niezależnych zmian**. Porównujemy dopisanie i wykrycie konfliktu
-z minimalnym wycofaniem hipotez `inferred`; wymagania i nowy fakt pozostają chronione.
+Model dostaje ticket zmiany, gotowe założenie formalne i całą bazową maszynę zamówień (18 stanów, 15 akcji, 60 przejść). Odpowiada, czy wdrożyć zmianę, które hipotezy wycofać i jak zmienić przejścia. W katalogu `data/orders_revision` jest 10 lokalnych scaffoldów. Każdy ma trzy niezależne tickety — zmianę zgodną, konflikt z hipotezą i konflikt z wymaganiem. Wzorce ustalono przed uruchomieniem modelu.
+
+| Kontekst LLM | Dopisanie i wykrycie (`append_detect`) | Minimalna rewizja (`minimal_repair`) |
+|---|---|---|
+| `plain` | Opis założeń. Wstrzymaj zmianę przy konflikcie. | Opis założeń. Możesz wycofać hipotezy. |
+| `graph` | Graf i wnioski z bazy. Wstrzymaj zmianę przy konflikcie. | Graf i wnioski z bazy. Możesz wycofać hipotezy. |
+
+Obie reprezentacje zawierają te same wymagania, hipotezy, procedury biznesowe i zgłoszenie. Każdy wariant eskaluje konflikt samych wymagań. W obrębie jednej polityki można więc porównać ten sam model z grafem i bez grafu.
+
+### Uruchomienie
+
+Użyj Pythona 3.12 i uruchom lokalną Ollamę. Na świeżej instalacji wykonaj poniższe polecenia. Jeśli masz już środowisko projektu i model, wystarczy aktywować środowisko.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+ollama pull phi3:mini
+```
+
+Jeśli serwer działa jako usługa lub aplikacja, jest gotowy. W pozostałych przypadkach uruchom `ollama serve` w osobnym terminalu. W katalogu repozytorium wykonaj:
 
 ```bash
 source .venv/bin/activate
-python -m src.revision validate data/orders_revision
-python -m src.revision run --data data/orders_revision --out results/revision_01
-python -m src.revision analyze results/revision_01
+export OLLAMA_MODEL=phi3:mini
+export OLLAMA_NUM_PREDICT=512
+python -m src.change_pilot validate
+
+# Próba techniczna na 3 ticketach i 4 wariantach, 12 odpowiedzi
+python -m src.change_pilot run --scaffolds S01 --out results/moj_smoke
+
+# Cały pilotaż, 30 ticketów × 4 warianty × 1 powtórzenie = 120 odpowiedzi
+python -m src.change_pilot run --out results/moj_pilot
+
+# Odtworzenie raportu, również z częściowego przebiegu, bez Ollamy
+python -m src.change_pilot analyze results/moj_pilot
 ```
 
-Gotowy, wykonany przebieg: [raport rewizji](results/revision_01/report.md).
+Parametr `--reps` zwiększa liczbę powtórzeń. Cztery odpowiedzi na ten sam ticket w danym powtórzeniu korzystają z tego samego ziarna. `--scaffolds S01 S08` wybiera zakres. Ten sam katalog służy do wznowienia identycznej konfiguracji po przerwaniu. Nowy zakres, model, dane lub kod wymagają nowego katalogu. Zmienne `OLLAMA_BASE_URL`, `OLLAMA_TEMPERATURE`, `OLLAMA_NUM_CTX` i `OLLAMA_NUM_PREDICT` obsługuje wspólny adapter.
 
-Ollama nie jest potrzebna. Powstaje 60 wyników, CSV, raport, wykresy oraz diagramy „przed → kandydat → po”.
-Identyczne polecenie wznawia brakujące przypadki; zmiana kodu lub danych wymaga nowego `--out`.
-Pełna formalizacja, pseudokod, definicja minimum i opis wzorców są w
-[docs/scaffold_revision.md](docs/scaffold_revision.md).
+Wyniki znajdziesz w `report.md`, `outcomes.png` i `cases.csv` pod wybranym `--out`. W `trials/` można przeczytać dokładny prompt, surową odpowiedź, listę problemów i odtworzoną maszynę. Raport pokazuje sukces w parach, detekcję, spójność, zachowanie niezwiązanych wniosków, liczbę edycji i regresje. [Protokół i przykład oceny](docs/orders_llm_pilot.md)
 
-Historyczny pilot `phi3:mini` odrzucił wszystkie kroki M1/M2 na etapie tworzenia scaffoldu; nie dotarł
-do generowania maszyn stanów, a w Z nie dotarł do właściwych zmian. Nowy tryb izoluje algorytm rewizji
-od tego błędu integracji. Dalsza część README opisuje również zachowany, historyczny pipeline LLM
-oraz wcześniejszą demonstrację z podstawionymi odpowiedziami.
+Rzeczywiste odpowiedzi lokalnego `phi3:mini` dla trzech ticketów S01 można obejrzeć w [raporcie próby integracyjnej](results/orders_llm_smoke_01/report.md).
+
+### Algorytm referencyjny offline
+
+```bash
+python -m src.revision validate data/orders_revision
+python -m src.revision run --data data/orders_revision --out results/moja_rewizja
+```
+
+Ten tryb przelicza dokładne minimum na tych samych 30 przypadkach. Do porównania odpowiedzi modeli służy `src.change_pilot`. [Wyniki algorytmu](results/revision_01/report.md) · [Formalizacja i dowód minimalności](docs/scaffold_revision.md)
+
+## Historyczne eksperymenty B1/B2/M1/M2
+
+Poniższe sekcje dokumentują wcześniejszy pipeline sekwencyjny na innych danych. W historycznym pilotażu `phi3:mini` odrzucono wszystkie propozycje M1/M2 już na etapie budowania scaffoldu. W aktualnym pilotażu oba warianty dostają zweryfikowaną bazę.
 
 ## Struktura
 

@@ -4,7 +4,7 @@
 
 Czy minimalne wycofanie odwoływalnych hipotez pozwala przyjąć nową informację, przywrócić spójność i zachować wnioski niezwiązane z konfliktem? Punktem odniesienia jest samo dopisanie informacji i zgłoszenie konfliktu, bez naprawy istniejącej struktury.
 
-Eksperyment realizuje zalecenia z `komentarze.md`. Wejście stanowią gotowe, ustrukturyzowane założenia. Nie ma wywołań LLM, odczytywania wymagań z języka naturalnego ani generowania maszyny stanów. To osobny eksperyment względem historycznych B1/B2/M1/M2.
+Ten eksperyment referencyjny towarzyszy [pilotażowi LLM](orders_llm_pilot.md). Realizuje zalecenia z `komentarze.md`. Wejście stanowią gotowe, ustrukturyzowane założenia. Nie ma wywołań LLM, odczytywania wymagań z języka naturalnego ani generowania maszyny stanów. To osobny eksperyment względem historycznych B1/B2/M1/M2.
 
 ## Dlaczego historyczny pilotaż zawiódł
 

@@ -1,0 +1,112 @@
+{
+  "S01": {
+    "tickets": {
+      "compatible": "Proszę włączyć obsługę ekspresowej wysyłki gotowej paczki.",
+      "inferred": "W tym procesie nie otrzymujemy potwierdzenia płatności. Przystosuj wysyłkę do obsługi pobrania.",
+      "required": "Wyłącz możliwość nadania zamówienia ze stanu gotowego do wysyłki."
+    },
+    "rules": [
+      ["express_requested_queued", true, "Obsługa ekspresowa dodaje nadanie z ReadyToShip przez dispatch bez warunku do Shipped. Zwykła wysyłka nadal działa."],
+      ["payment_confirmed", false, "Przy braku potwierdzenia płatności pobranie pozwala dodatkowo nadać paczkę z Packed przez ship przy payment_invalid do Shipped."]
+    ]
+  },
+  "S02": {
+    "tickets": {
+      "compatible": "Włącz obsługę wniosku o fakturę dla opłaconych zamówień.",
+      "inferred": "Kontrola ryzyka nie została zaliczona. Włącz procedurę ponownej weryfikacji przy pobraniu środków.",
+      "required": "Usuń możliwość pobierania środków po autoryzacji płatności."
+    },
+    "rules": [
+      ["invoice_requested_queued", true, "Przy obsłudze faktury submit w Paid rejestruje wniosek bez zmiany stanu, bez warunku."],
+      ["risk_check_passed", false, "Po niezaliczonej kontroli capture w PaymentAuthorized sprawdza payment_valid i przechodzi do Paid. Przy payment_invalid wraca do AwaitingPayment. Te dwie ścieżki zastępują dotychczasowe bezwarunkowe pobranie."]
+    ]
+  },
+  "S03": {
+    "tickets": {
+      "compatible": "Uruchom kontrolę zapasów również w trakcie przygotowywania zamówienia.",
+      "inferred": "Zgłaszam brak towaru. Włącz obsługę braków już przy rejestracji zamówienia.",
+      "required": "Zablokuj możliwość rezerwowania towaru z opłaconego zamówienia."
+    },
+    "rules": [
+      ["stock_check_requested_queued", true, "Po zleceniu kontroli reserve z Preparing przy stock_available przekazuje zamówienie do StockReserved. Dotychczasowa obsługa braku zapasów pozostaje dostępna."],
+      ["stock_missing", true, "Po zgłoszeniu braku towaru w Created można wykonać reserve przy stock_missing do Backordered."]
+    ]
+  },
+  "S04": {
+    "tickets": {
+      "compatible": "Włącz przyjmowanie zgłoszeń uzupełnienia zapasu dla zarezerwowanego zamówienia.",
+      "inferred": "Dostawca nie potwierdził dostawy. Uzupełnienia oczekujących zamówień powinny korzystać z procedury sprawdzania dostępności.",
+      "required": "Wyłącz uzupełnianie zapasów zamówień oczekujących na towar."
+    },
+    "rules": [
+      ["restock_requested_queued", true, "Przy obsłudze zgłoszenia restock w StockReserved potwierdza uzupełnienie i pozostawia StockReserved, bez warunku."],
+      ["supplier_confirmed", false, "Bez potwierdzenia dostawcy restock w Backordered zastępuje zwykłe uzupełnienie dwiema ścieżkami. Przy stock_available prowadzi do StockReserved, a przy stock_missing pozostaje w Backordered."]
+    ]
+  },
+  "S05": {
+    "tickets": {
+      "compatible": "Dodaj obsługę kontroli paczki przez pakowalnię po zakończeniu pakowania.",
+      "inferred": "Zarejestruj prośbę o odwrócenie kolejności pakowania i uruchom przewidzianą dla takiego zgłoszenia ścieżkę poprawek.",
+      "required": "Przyjmij, że przygotowanie tej paczki jeszcze się nie rozpoczęło."
+    },
+    "rules": [
+      ["packing_check_requested_queued", true, "Dla kontroli paczki pack z Packed bez warunku kieruje do ponownego przygotowania w Preparing."],
+      ["packing_reverse_requested", true, "Po otrzymaniu prośby o odwrócenie kolejności operator może odesłać gotową paczkę do poprawek. Dodaj prepare z ReadyToShip bez warunku do Preparing. Kolejność kamieni milowych dotyczy ich pierwszego osiągnięcia."]
+    ]
+  },
+  "S06": {
+    "tickets": {
+      "compatible": "Włącz rejestrację zgłoszeń śledzenia nadanej paczki.",
+      "inferred": "Wpłynęło żądanie odwrócenia kolejności dostawy. Uruchom obsługę takiego zgłoszenia u kuriera.",
+      "required": "Monitoring dostawy nie jest gotowy. Uwzględnij ten stan przy obsłudze zamówienia."
+    },
+    "rules": [
+      ["tracking_requested_queued", true, "Rejestracja śledzenia przez submit w Shipped bez warunku pozostawia przesyłkę w Shipped."],
+      ["delivery_reverse_requested", true, "Po zgłoszeniu prośby o odwrócenie kolejności kurier może potwierdzić kontakt. Dispatch (dispatch) z OutForDelivery przy customer_present pozostawia OutForDelivery. Opcja dla nieobecnego klienta nadal działa."]
+    ]
+  },
+  "S07": {
+    "tickets": {
+      "compatible": "Włącz ponowne rozpatrzenie anulowania po zamknięciu zamówienia.",
+      "inferred": "Włącz blokadę finalizacji anulowania dla procesu obsługi zamówień.",
+      "required": "Wyłącz możliwość zgłoszenia anulowania w czasie przygotowywania zamówienia."
+    },
+    "rules": [
+      ["cancellation_review_requested_queued", true, "Ponowną ocenę anulowania otwiera submit z Cancelled bez warunku do CancellationRequested."],
+      ["cancellation_locked", true, "Blokada dotyczy finalizacji w CancellationRequested. Zastąp bezwarunkowe cancel: przy payment_valid oczekuje w CancellationRequested, przy payment_invalid kończy w Cancelled. Możliwość zgłoszenia w Preparing pozostaje dostępna."]
+    ]
+  },
+  "S08": {
+    "tickets": {
+      "compatible": "Włącz zamawianie etykiety po zarejestrowaniu zwrotu.",
+      "inferred": "Zwrot nie uzyskał akceptacji. Zastosuj przewidzianą procedurę rejestracji odmowy.",
+      "required": "Zablokuj możliwość składania wniosków o zwrot po dostarczeniu zamówienia."
+    },
+    "rules": [
+      ["return_label_requested_queued", true, "Wniosek o etykietę obsługuje submit w ReturnRequested, bez warunku i bez zmiany stanu."],
+      ["return_allowed", false, "Odmowa zmienia obsługę request_return w Delivered. Zamiast otwierać ReturnRequested w oknie zwrotu, rejestruj wniosek bez warunku i pozostaw zamówienie w Delivered."]
+    ]
+  },
+  "S09": {
+    "tickets": {
+      "compatible": "Dodaj możliwość zlecenia potwierdzenia refundacji po odebraniu zwrotu.",
+      "inferred": "Rozliczenia nałożyły blokadę refundacji zwróconych zamówień. Obsłuż zgłoszenie wypłaty w czasie blokady.",
+      "required": "Wyłącz możliwość zgłaszania refundacji po odebraniu zwrotu."
+    },
+    "rules": [
+      ["refund_receipt_requested_queued", true, "Zlecenie potwierdzenia obsługuje submit w Returned bez warunku i bez zmiany stanu."],
+      ["refund_hold", true, "Blokada zastępuje wypłatę refund z Returned rejestracją oczekującej dyspozycji. Refund z Returned bez warunku pozostawia zamówienie w Returned. Pozostałe źródła refundacji działają jak wcześniej."]
+    ]
+  },
+  "S10": {
+    "tickets": {
+      "compatible": "Umożliw zgłoszenie przeglądu audytu dla spakowanej paczki.",
+      "inferred": "Śledzenie u przewoźnika jest wyłączone. Przełącz spakowane zamówienia na bezpośrednie przekazanie.",
+      "required": "Dla tego zamówienia faktura nie została wystawiona. Uwzględnij tę informację."
+    },
+    "rules": [
+      ["audit_review_requested_queued", true, "Przegląd audytu rejestruje submit w Packed bez warunku, pozostawiając stan Packed."],
+      ["tracking_enabled", false, "Bez śledzenia dispatch z Packed bez warunku przekazuje paczkę bezpośrednio do Shipped. Zastępuje to wcześniejszy cel ReadyToShip dla tej operacji."]
+    ]
+  }
+}

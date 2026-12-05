@@ -7,4 +7,3 @@ Przygotujcie 10 małych scaffoldów w postaci grafów ograniczeń. Oznaczcie za�
 Porównajcie dwa sposoby aktualizacji. Pierwszy dopisuje zmianę i zgłasza wykryty konflikt, ale nie zmienia scaffolda. Drugi zmienia najmniejszą możliwą liczbę założeń wywnioskowanych; jeśli konflikt dotyczy dwóch wymagań, zgłasza go do rozstrzygnięcia i nie zmienia zatwierdzonego scaffolda.
 Zmierzcie: poprawność wykrywania konfliktów, spójność scaffolda po aktualizacji, zachowanie wniosków niezwiązanych ze zmianą oraz liczbę zmienionych elementów. Na tym etapie podawajcie zmiany jako gotowe założenia, żeby oceniać aktualizację scaffolda, a nie ich odczytywanie z tekstu. Opiszcie algorytm i wyniki.
 
-

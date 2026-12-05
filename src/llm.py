@@ -29,18 +29,22 @@ def model_info():
     raise RuntimeError(f"Model {MODEL} nie jest dostępny w Ollamie (ollama pull {MODEL})")
 
 
-def chat(prompt, schema=None):
+def chat(prompt, schema=None, *, seed=None):
     """Jedno wywołanie. schema: schemat JSON wymuszający format odpowiedzi albo None (tekst)."""
     start = time.time()
+    options = {"temperature": TEMPERATURE, "num_ctx": NUM_CTX, "num_predict": NUM_PREDICT}
+    if seed is not None:
+        options["seed"] = seed
     response = _client.chat(
         model=MODEL,
         messages=[{"role": "user", "content": prompt}],
         format=schema,
-        options={"temperature": TEMPERATURE, "num_ctx": NUM_CTX, "num_predict": NUM_PREDICT},
+        options=options,
     )
     return {
         "text": response.message.content,
         "prompt_tokens": response.prompt_eval_count or 0,
         "output_tokens": response.eval_count or 0,
         "seconds": round(time.time() - start, 2),
+        "done_reason": response.done_reason,
     }
