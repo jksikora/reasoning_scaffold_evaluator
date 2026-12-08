@@ -14,7 +14,7 @@ from src.change_task import ANSWER_SCHEMA, CONTEXTS, POLICIES, load_data, make_p
 
 
 def trials(config, data):
-    arms = [(context, policy) for policy in POLICIES for context in CONTEXTS]
+    arms = [(context, policy) for policy in config["policies"] for context in config["contexts"]]
     for rep in range(config["reps"]):
         for index, case in enumerate(data["cases"]):
             if case["scaffold"] not in config["scaffolds"]:

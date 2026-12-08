@@ -4,7 +4,7 @@ from pathlib import Path
 
 from src import model, revision, revision_data
 
-CONTEXTS = ("plain", "graph")
+CONTEXTS = ("plain", "graph", "graph_revised")
 POLICIES = revision.VARIANTS
 EDGE_FIELDS = ("from", "event", "guard", "to")
 DECISIONS = ("apply", "pending", "escalate")
@@ -114,17 +114,26 @@ def make_prompt(system, scaffold, rules, ticket, statement, context, policy):
     assumptions = scaffold["assumptions"]
     if context == "plain":
         representation = "Obowiązujące założenia:\n" + "\n".join(description(a) for a in assumptions)
-    elif context == "graph":
+    elif context in ("graph", "graph_revised"):
         representation = "Graf bazowy (fakty i krawędzie oznaczone ID i statusem):\n"
         representation += "\n".join(compact(a) for a in assumptions)
         representation += "\nWnioski grafu PRZED zgłoszeniem (zbiory ID uzasadnień):\n"
         representation += compact(revision.evaluate(assumptions)["conclusions"])
+        if context == "graph_revised":
+            change = {"id": "DELTA", "status": "required", "statement": statement}
+            result = revision.update(scaffold, change, policy)
+            decision = {"APPLIED": "apply", "REPAIRED": "apply", "CONFLICT_PENDING": "pending",
+                        "REQUIREMENT_CONFLICT": "escalate"}[result["status"]]
+            directive = {"conflict": result["detected_kind"], "decision": decision,
+                         "retract": result["removed"]}
+            representation += "\nWynik rewizji po DELTA. Użyj tych wartości w odpowiedzi: " + compact(directive)
+            representation += "\nWnioski zatwierdzone po rewizji: " + compact(result["approved"]["D"]["conclusions"])
     else:
         raise ValueError(f"Nieznana reprezentacja {context}")
-    policy_text = {
-        "append_detect": "Dopisz fakt. Przy konflikcie z hipotezą zgłoś pending. Nie wycofuj założeń.",
-        "minimal_repair": "Przy konflikcie z hipotezami wycofaj najmniejszą liczbę starych założeń inferred "
-                          "przywracającą spójność i zatwierdź zmianę. Przy remisie wybierz dowolne minimum.",
+    inferred_decision = {
+        "append_detect": "decision=pending.",
+        "minimal_repair": "decision=apply. W retract podaj najmniejszy zbiór starych założeń inferred, "
+                          "którego wycofanie przywraca spójność. Przy remisie wybierz dowolne minimum.",
     }[policy]
     nodes = [n for n in system["nodes"] if n["id"] in scaffold["nodes"]]
     machine = system["model"]
@@ -139,11 +148,7 @@ Lokalny słownik: {compact(nodes)}
 
 requires przenosi prawdę od źródła do celu. excludes zabrania współprawdziwości.
 precedes to ścisła kolejność, jej cykl jest sprzecznością. when aktywuje precedes po wyprowadzeniu warunku.
-Brak dowodu oznacza niewiedzę. Wymagań required i DELTA nie wolno wycofywać.
-Polityka: {policy_text}
-Zmianę zgodną zatwierdź (apply). Gdy same wymagania są sprzeczne, zgłoś escalate.
-Przy pending lub escalate zachowaj zatwierdzoną bazę i zwróć trzy puste listy.
-Przy apply zastosuj tylko procedurę, której warunek wynika ze zaktualizowanych założeń.
+Brak dowodu oznacza niewiedzę.
 Procedury lokalne:
 {procedures}
 
@@ -152,6 +157,15 @@ Słownik maszyny: {compact(system['vocabulary'])}
 Przejścia w kolejności [from,event,guard,to]; null oznacza brak warunku:
 {edges}
 
-Podaj conflict (compatible, inferred lub required), decision (apply, pending lub escalate),
-retract (ID starych hipotez), add i remove (tylko zmienione przejścia jako obiekty from/event/guard/to).
+Najpierw oceń spójność po dodaniu DELTA. Dla polityki {policy} wybierz pierwszy pasujący wiersz.
+1. Same wymagania required wraz z DELTA są sprzeczne → conflict=required, decision=escalate.
+2. Wszystkie założenia wraz z DELTA są sprzeczne, a same wymagania wraz z DELTA są spójne
+   → conflict=inferred, {inferred_decision}
+3. Wszystkie założenia wraz z DELTA są spójne → conflict=compatible, decision=apply, retract=[].
+
+Przy pending lub escalate zachowaj zatwierdzoną bazę i zwróć retract=[], add=[], remove=[].
+Dopiero przy apply zastosuj procedurę, której warunek wynika z założeń po aktualizacji.
+Wymagania required i DELTA są chronione.
+Zwróć JSON z polami conflict, decision, retract (ID starych hipotez), add i remove
+(tylko zmienione przejścia jako obiekty from/event/guard/to).
 Zachowaj wszystkie pozostałe przejścia, stany i akcje. Nie przepisuj całej maszyny."""

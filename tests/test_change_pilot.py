@@ -7,7 +7,7 @@ from unittest.mock import Mock
 import pytest
 
 from src import change_pilot as pilot, change_report, change_task as task, model
-from src.change_score import assess
+from src.change_score import assess, expected_decision
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "orders_revision"
 
@@ -66,6 +66,15 @@ def test_prompts_equivalent_inputs_no_post_change_or_gold(data):
                 assert case["id"] not in prompt and case["change"]["id"] not in prompt
                 for field in ("conflict_cores", "optimal_repairs", "expected_kind", "unaffected_queries"):
                     assert field not in prompt
+            marker = "Użyj tych wartości w odpowiedzi: "
+            assert marker not in prompts[0] and marker not in prompts[1]
+            directive = json.loads(prompts[2].split(marker)[1].splitlines()[0])
+            assert directive["conflict"] == case["kind"]
+            assert directive["decision"] == expected_decision(case["kind"], policy)
+            if directive["decision"] == "apply":
+                assert directive["retract"] in data["gold"][case["id"]]["optimal_repairs"]
+            else:
+                assert directive["retract"] == []
             assert prompts[0].split("requires przenosi")[1] == prompts[1].split("requires przenosi")[1]
             assert "Wnioski grafu PRZED" in prompts[1] and "Wnioski grafu PRZED" not in prompts[0]
     assert data == original
@@ -113,17 +122,17 @@ def test_runner_atomic_resume_and_offline_report(tmp_path, monkeypatch):
         pilot.run(DATA, out, ["S01"], backend=backend)
     assert len(list((out / "trials").glob("*.json"))) == 1
     change_report.analyze(out)
-    assert "1/12 odpowiedzi" in (out / "report.md").read_text()
+    assert "1/18 odpowiedzi" in (out / "report.md").read_text()
     backend.chat.side_effect = None
     backend.chat.return_value = invalid
     pilot.run(DATA, out, ["S01"], backend=backend)
-    assert backend.chat.call_count == 13
+    assert backend.chat.call_count == 19
     assert all(c.kwargs == {"seed": 17} for c in backend.chat.call_args_list)
     assert all(c.args[1] == task.ANSWER_SCHEMA for c in backend.chat.call_args_list)
     pilot.run(DATA, out, ["S01"], backend=backend)
-    assert backend.chat.call_count == 13
-    assert "12/12 odpowiedzi" in (out / "report.md").read_text()
-    assert len((out / "cases.csv").read_text().splitlines()) == 13
+    assert backend.chat.call_count == 19
+    assert "18/18 odpowiedzi" in (out / "report.md").read_text()
+    assert len((out / "cases.csv").read_text().splitlines()) == 19
     with pytest.raises(ValueError, match="zmieniły"):
         pilot.run(DATA, out, ["S01"], seed=99, backend=backend)
     with pytest.raises(ValueError, match="Sprawdź"):
@@ -157,10 +166,10 @@ def test_valid_but_unrequested_fsm_edit_is_counted_even_if_committed(data):
     assert m["hallucinated_transitions"] == 1 and m["regressions"] == 0
 
 
-def test_all_120_arms_and_matching_repetitions(data):
-    config = {"scaffolds": [s["id"] for s in data["scaffolds"]], "reps": 2}
+def test_all_180_arms_and_matching_repetitions(data):
+    config = {"scaffolds": [s["id"] for s in data["scaffolds"]], "reps": 2, "contexts": task.CONTEXTS, "policies": task.POLICIES}
     plan = list(pilot.trials(config, data))
-    assert len({pilot.trial_key(*trial) for trial in plan}) == 240
+    assert len({pilot.trial_key(*trial) for trial in plan}) == 360
     for case in data["cases"]:
         by_rep = [[(context, policy) for c, context, policy, i in plan if c == case and i == rep] for rep in (0, 1)]
         assert set(by_rep[0]) == set(by_rep[1]) == {(c, p) for c in task.CONTEXTS for p in task.POLICIES}

@@ -4,14 +4,15 @@ Czy reprezentacja obowiązujących założeń jako grafu pomaga modelowi wdroży
 
 ## Co widzi model
 
-Dla jednego ticketu wszystkie cztery próby rozpoczynają się od tej samej zatwierdzonej wersji systemu i lokalnych założeń. Trzy zmiany przypisane do jednego grafu są niezależne. Model otrzymuje cały słownik FSM, 60 bazowych przejść, lokalne identyfikatory i ich znaczenie, status każdego założenia, procedury dla tego obszaru procesu, ticket i Δ. Jedno wywołanie Ollamy ma zwrócić decyzję, wycofania i poprawkę przejść. Mechaniczne zastosowanie poprawki do kopii bazy daje pełną maszynę i pozwala obejrzeć każdą zmianę bez przepisywania 60 wierszy w odpowiedzi.
+Dla jednego ticketu wszystkie sześć prób rozpoczynają się od tej samej zatwierdzonej wersji systemu i lokalnych założeń. Trzy zmiany przypisane do jednego grafu są niezależne. Model otrzymuje cały słownik FSM, 60 bazowych przejść, lokalne identyfikatory i ich znaczenie, status każdego założenia, procedury dla tego obszaru procesu, ticket i Δ. Jedno wywołanie Ollamy ma zwrócić decyzję, wycofania i poprawkę przejść. Mechaniczne zastosowanie poprawki do kopii bazy daje pełną maszynę i pozwala obejrzeć każdą zmianę bez przepisywania 60 wierszy w odpowiedzi.
 
 - W `plain` źródłowe założenia są zapisane zdaniami. Relacje, warunki aktywacji i identyfikatory są dostępne także tutaj.
 - W `graph` model widzi typowane fakty i krawędzie oraz wnioski z **bazy sprzed zgłoszenia** wraz z ich uzasadnieniami. Te wnioski można wyprowadzić z tych samych założeń. Porównanie mierzy łączny wpływ reprezentacji grafowej i podania początkowych wniosków. Prompty mogą mieć różną długość.
+- W `graph_revised` algorytm przelicza graf z Δ i dostarcza klasę, decyzję, wycofania oraz zatwierdzone wnioski. Model stosuje wynik do FSM. Sparowane porównanie z `graph` mierzy wpływ tej pomocy na poprawność przejść i pełny sukces.
 - W `append_detect` zgodna zmiana jest przyjmowana. Konflikt z hipotezą wymaga `pending`, a konflikt samych wymagań wymaga `escalate`. W obu rodzajach konfliktu zatwierdzona baza ma pozostać bez edycji.
 - W `minimal_repair` można wycofać wyłącznie stare hipotezy. Koszt to liczba wycofanych założeń. Każde minimum liczebności jest poprawne. Konflikt samych wymagań wymaga eskalacji.
 
-Model sam wskazuje klasę konfliktu, decyzję, identyfikatory do wycofania oraz przejścia do dodania i usunięcia. Prompt pomija ID przypadku i oryginalne ID zmiany, ponieważ kodowały klasę konfliktu. Schemat JSON ogranicza format odpowiedzi i nazwy pól. Wartości stanów, akcji i identyfikatorów są otwarte, więc halucynację można zaobserwować. Każdy wariant otrzymuje jedno wywołanie z tym samym budżetem generacji. Błąd formatu jest wynikiem próby. Przerwanie połączenia zatrzymuje przebieg i pozwala wznowić brakującą próbę. Kolejność czterech wariantów jest rotowana pomiędzy przypadkami i powtórzeniami.
+W plain i graph model sam wskazuje klasę konfliktu, decyzję, identyfikatory do wycofania oraz przejścia do dodania i usunięcia. Prompt pomija ID przypadku i oryginalne ID zmiany, ponieważ kodowały klasę konfliktu. Schemat JSON ogranicza format odpowiedzi i nazwy pól. Wartości stanów, akcji i identyfikatorów są otwarte, więc halucynację można zaobserwować. Każdy wariant otrzymuje jedno wywołanie z tym samym budżetem generacji. Błąd formatu jest wynikiem próby. Przerwanie połączenia zatrzymuje przebieg i pozwala wznowić brakującą próbę. Kolejność sześciu wariantów jest rotowana pomiędzy przypadkami i powtórzeniami.
 
 ## Przykład reguły biznesowej i oceny
 

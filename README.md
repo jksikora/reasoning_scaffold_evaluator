@@ -17,8 +17,9 @@ Model dostaje ticket zmiany, gotowe założenie formalne i całą bazową maszyn
 |---|---|---|
 | `plain` | Opis założeń. Wstrzymaj zmianę przy konflikcie. | Opis założeń. Możesz wycofać hipotezy. |
 | `graph` | Graf i wnioski z bazy. Wstrzymaj zmianę przy konflikcie. | Graf i wnioski z bazy. Możesz wycofać hipotezy. |
+| `graph_revised` | Graf dostarcza decyzję po dopisaniu. Model realizuje ją w FSM. | Graf dostarcza decyzję i minimalne wycofania. Model realizuje je w FSM. |
 
-Obie reprezentacje zawierają te same wymagania, hipotezy, procedury biznesowe i zgłoszenie. Każdy wariant eskaluje konflikt samych wymagań. W obrębie jednej polityki można więc porównać ten sam model z grafem i bez grafu.
+Wszystkie reprezentacje zawierają te same wymagania, hipotezy, procedury biznesowe i zgłoszenie. Każdy wariant eskaluje konflikt samych wymagań. W obrębie jednej polityki można więc porównać ten sam model z grafem i bez grafu.
 
 ### Uruchomienie
 
@@ -28,28 +29,29 @@ Użyj Pythona 3.12 i uruchom lokalną Ollamę. Na świeżej instalacji wykonaj p
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-ollama pull phi3:mini
+ollama pull gemma4:12b
 ```
 
 Jeśli serwer działa jako usługa lub aplikacja, jest gotowy. W pozostałych przypadkach uruchom `ollama serve` w osobnym terminalu. W katalogu repozytorium wykonaj:
 
 ```bash
 source .venv/bin/activate
-export OLLAMA_MODEL=phi3:mini
-export OLLAMA_NUM_PREDICT=512
+export OLLAMA_MODEL=gemma4:12b
+export OLLAMA_THINK=false
+export OLLAMA_NUM_PREDICT=1024
 python -m src.change_pilot validate
 
-# Próba techniczna na 3 ticketach i 4 wariantach, 12 odpowiedzi
+# Próba techniczna na 3 ticketach i 6 wariantach, 18 odpowiedzi
 python -m src.change_pilot run --scaffolds S01 --out results/moj_smoke
 
-# Cały pilotaż, 30 ticketów × 4 warianty × 1 powtórzenie = 120 odpowiedzi
+# Cały pilotaż, 30 ticketów × 6 wariantów × 1 powtórzenie = 180 odpowiedzi
 python -m src.change_pilot run --out results/moj_pilot
 
 # Odtworzenie raportu, również z częściowego przebiegu, bez Ollamy
 python -m src.change_pilot analyze results/moj_pilot
 ```
 
-Parametr `--reps` zwiększa liczbę powtórzeń. Cztery odpowiedzi na ten sam ticket w danym powtórzeniu korzystają z tego samego ziarna. `--scaffolds S01 S08` wybiera zakres. Ten sam katalog służy do wznowienia identycznej konfiguracji po przerwaniu. Nowy zakres, model, dane lub kod wymagają nowego katalogu. Zmienne `OLLAMA_BASE_URL`, `OLLAMA_TEMPERATURE`, `OLLAMA_NUM_CTX` i `OLLAMA_NUM_PREDICT` obsługuje wspólny adapter.
+Parametr `--reps` zwiększa liczbę powtórzeń. Wszystkie odpowiedzi na ten sam ticket w danym powtórzeniu korzystają z tego samego ziarna. `--scaffolds S01 S08` wybiera zakres. Ten sam katalog służy do wznowienia identycznej konfiguracji po przerwaniu. Nowy zakres, model, dane lub kod wymagają nowego katalogu. Zmienne `OLLAMA_BASE_URL`, `OLLAMA_TEMPERATURE`, `OLLAMA_NUM_CTX` i `OLLAMA_NUM_PREDICT` obsługuje wspólny adapter.
 
 Wyniki znajdziesz w `report.md`, `outcomes.png` i `cases.csv` pod wybranym `--out`. W `trials/` można przeczytać dokładny prompt, surową odpowiedź, listę problemów i odtworzoną maszynę. Raport pokazuje sukces w parach, detekcję, spójność, zachowanie niezwiązanych wniosków, liczbę edycji i regresje. [Protokół i przykład oceny](docs/orders_llm_pilot.md)
 
