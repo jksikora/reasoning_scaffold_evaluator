@@ -1,0 +1,299 @@
+\documentclass[12pt]{article}
+\usepackage{amssymb}
+\usepackage[polish]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{titlesec}
+\setcounter{secnumdepth}{4}
+\titleformat{\paragraph}{\normalfont\normalsize\bfseries}{\theparagraph}{1em}{}\titlespacing*{\paragraph}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+\usepackage[a4paper,top=2cm,bottom=2cm,left=2.5cm,right=2.5cm,marginparwidth=1.75cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[colorlinks=true, allcolors=black]{hyperref}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{ragged2e}
+
+\lstset{basicstyle=\ttfamily\small, columns=fullflexible, frame=single, breaklines=true, showstringspaces=false}
+
+\begin{document}
+
+\thispagestyle{empty}
+
+\noindent
+{\Huge \textbf{Studio Projektowe}} \\[0.2cm]
+{\large Etap 2: Aktualizacja scaffoldu po dodaniu sprzecznej informacji} \\[0.1cm]
+{\small \textbf{Temat:} Reasoning Scaffolds for Evolving Requirements}
+
+\vspace{0.8cm}
+
+\noindent
+\begin{tabular}{@{}ll}
+    \textbf{Autorzy:}        & Jakub Sikora, Serhii Zeliuk \\
+    \textbf{Kierunek:}       & Informatyka i Systemy Inteligentne \\
+    \textbf{Specjalizacja:}  & Inżynieria Oprogramowania \\
+    \textbf{Wydział:}        & EAIIIB \\
+    \textbf{Data:}           & \today
+\end{tabular}
+
+\vspace{0.4cm}
+\hrule
+\vspace{1cm}
+
+%=====================================================================
+\section{Cel etapu}
+
+Projekt dotyczy aktualizacji modeli behawioralnych (maszyn stanów) przez LLM przy zmieniających się wymaganiach. \textit{Scaffold} to jawna struktura założeń, z której model korzysta przy podejmowaniu decyzji. Gdy nowe wymaganie jest sprzeczne z dotychczasowymi założeniami, scaffold trzeba zaktualizować tak, aby przywrócić spójność i nie zniszczyć wniosków, których zmiana nie dotyczy.
+
+Zgodnie z uwagami ten etap obejmuje:
+\begin{itemize}
+    \item rozwinięcie formalizacji $S=\langle C,A,R,\Gamma,D\rangle$ o aktualizację scaffoldu po dodaniu sprzecznej informacji;
+    \item algorytm, który wskazuje konflikt i przywraca spójność, wraz z dokładną definicją \textbf{minimalnej zmiany};
+    \item porównanie z wariantem, który tylko dopisuje zmianę i zgłasza konflikt, nie zmieniając struktury scaffoldu;
+    \item 10 małych scaffoldów w postaci grafów ograniczeń, po 3 zmiany na każdy (30 przypadków z wcześniej ustalonym poprawnym wynikiem);
+    \item pomiar: poprawność wykrywania konfliktów, spójność po aktualizacji, zachowanie niezwiązanych wniosków, liczba zmienionych elementów.
+\end{itemize}
+
+Zmiany podajemy jako gotowe, sformalizowane założenia. Oceniamy więc wyłącznie mechanizm aktualizacji scaffoldu, a nie odczytywanie zmian z tekstu przez LLM.
+
+\subsubsection*{Dlaczego taki zakres}
+W poprzednim pilotażu (model \texttt{phi3:mini}, warianty M1/M2) walidator odrzucił wszystkie 18 kroków budowy scaffoldu, a wszystkie 12 przypadków konfliktowych zakończyło się błędem scaffoldu. Przyczyną były m.in. odwołania do nieistniejących identyfikatorów i założenia wymagane bez wskazanego źródła. Żaden krok nie dotarł do aktualizacji, więc nie dało się ocenić, czy poprawny scaffold w ogóle pomaga. Dlatego najpierw weryfikujemy algorytm aktualizacji na poprawnych, ręcznie przygotowanych grafach, bez udziału LLM. Dopiero w drugim kroku (sekcja~\ref{sec:llm}) sprawdzamy, jak z tego wyniku korzysta model językowy.
+
+%=====================================================================
+\section{Formalizacja}
+
+\subsection{Składniki scaffoldu}
+\begin{itemize}
+    \item $C$ -- słownik węzłów: możliwości akcji w danym stanie (np. \texttt{ship\_ready}), warunki (np. \texttt{payment\_confirmed}) oraz kamienie milowe czasu (np. \texttt{milestone\_Packed}).
+    \item $A$ -- założenia o stałych identyfikatorach. Każde ma status:
+    \begin{itemize}
+        \item \textbf{wymagane} (\texttt{required}, zbiór $A_{\mathrm{req}} \subseteq A$) -- pochodzi z wymagań, nie wolno go usunąć;
+        \item \textbf{wywnioskowane} (\texttt{inferred}, zbiór $A_{\mathrm{inferred}} \subseteq A$) -- hipoteza przyjęta przy budowie scaffoldu, którą można wycofać.
+    \end{itemize}
+    Założenie jest faktem o węźle $x \in C$ ($x$ = prawda/fałsz) albo relacją między węzłami $x, y \in C$.
+    \item $R \subseteq A$ -- relacje (krawędzie grafu) wynikające z aktywnych założeń. Krawędź ma ID założenia, z którego pochodzi, więc wycofanie założenia usuwa krawędź.
+    \item $\Gamma$ -- reguły propagacji i sprawdzania spójności (sekcja~\ref{sec:gamma}).
+    \item $D$ -- wnioski wyprowadzone przez $\Gamma$: fakty dodatnie i ujemne oraz domknięcia relacji, każdy z listą minimalnych uzasadnień (zbiorów założeń, z których wynika).
+\end{itemize}
+
+\subsection{Relacje}
+\begin{table}[H]
+\small
+\centering
+\begin{tabular}{lll}
+\toprule
+Relacja & Znaczenie & Zapis logiczny \\
+\midrule
+$\textit{requires}(x,y)$ & $x$ wymaga $y$ & $x \rightarrow y$ \\
+$\textit{excludes}(x,y)$ & $x$ i $y$ nie mogą zachodzić razem & $\neg(x \land y)$ \\
+$\textit{precedes}(x,y)$ & stan $x$ ściśle przed $y$ & $t_x < t_y$ \\
+\bottomrule
+\end{tabular}
+\caption{Typy relacji w grafie ograniczeń; $x, y \in C$, $t_x$ to moment osiągnięcia stanu $x$.}
+\end{table}
+Relacja \textit{precedes} może mieć warunek aktywacji \texttt{when}~$p$, gdzie $p \in C$: obowiązuje dopiero wtedy, gdy wyprowadzono fakt $p$. Dzięki temu zmianę zawsze można podać jako fakt, a ten fakt może uruchomić zapisaną wcześniej hipotezę o kolejności.
+
+Brak informacji o węźle $x$ \textbf{nie oznacza} $\neg x$: węzeł może być prawdziwy, fałszywy albo nieustalony. Przykładowo założenia $\textit{requires}(x,y)$ i $\textit{excludes}(x,y)$ razem wymuszają jedynie, że $x$ jest fałszywe, więc nie są sprzeczne. Konflikt powstaje dopiero wtedy, gdy $x$ jest faktem (wymaganiem lub nową informacją): $\Gamma$ wyprowadza wtedy jednocześnie $y$ i $\neg y$. 
+
+\subsection{Reguły $\Gamma$}
+\label{sec:gamma}
+\begin{enumerate}
+    \item Zapisz podane fakty.
+    \item Z $x$ i $\textit{requires}(x,y)$ wyprowadź $y$.
+    \item Z $x$ i $\textit{excludes}(x,y)$ wyprowadź $\neg y$ (symetrycznie dla $y$).
+    \item Aktywuj warunkowe \textit{precedes}; policz domknięcia przechodnie \textit{requires} i \textit{precedes}.
+    \item Powtarzaj do osiągnięcia punktu stałego.
+\end{enumerate}
+\textbf{Konflikt} to wyprowadzenie faktu i jego zaprzeczenia albo cykl w aktywnej relacji \textit{precedes}. Dla każdego wniosku przechowujemy \textbf{wszystkie} minimalne (względem inkluzji) uzasadnienia, więc wycofanie jednej ścieżki dowodu nie usuwa wniosku, który ma inną. \textbf{Rdzeń konfliktu} to minimalny względem inkluzji zbiór założeń prowadzący do sprzeczności. Konflikt może mieć kilka rdzeni.
+
+Dla tego ograniczonego języka brak konfliktu wykrytego przez $\Gamma$ oznacza spójność: nieustalone węzły można przyjąć jako fałszywe, a acykliczną relację kolejności uporządkować topologicznie.
+
+%=====================================================================
+\section{Aktualizacja scaffoldu}
+
+\subsection{Rodzaje zmian}
+Zmiana $\Delta$ jest nowym, wymaganym faktem o istniejącym węźle. Kandydat po zmianie to $A_0 \cup \{\Delta\}$, gdzie $A_0$ jest spójną bazą. Wyróżniamy trzy przypadki:
+\begin{itemize}
+    \item \textbf{zmiana zgodna} -- kandydat jest spójny;
+    \item \textbf{konflikt z hipotezą} -- kandydat jest sprzeczny, ale same założenia wymagane wraz z $\Delta$ są spójne; da się więc naprawić scaffold, wycofując hipotezy;
+    \item \textbf{konflikt wymagań} -- sprzeczne są już same założenia wymagane wraz z $\Delta$; scaffold nie ma prawa tego rozstrzygnąć.
+\end{itemize}
+
+\subsection{Wariant kontrolny: dopisanie i wykrycie (\texttt{append\_detect})}
+Dopisuje $\Delta$, uruchamia $\Gamma$ i klasyfikuje wynik. Zmianę zgodną zatwierdza. Przy konflikcie z hipotezą oznacza zmianę jako oczekującą (\texttt{pending}), przy konflikcie wymagań eskaluje go, czyli zwraca status konfliktu wymagań wraz z rdzeniem konfliktu do rozstrzygnięcia przez człowieka.. W obu przypadkach zatwierdzony scaffold pozostaje bez zmian. Wariant nigdy nie zmienia struktury $R$.S
+
+\subsection{Minimalna rewizja (\texttt{minimal\_repair})}
+Wolno wycofać wyłącznie stare założenia wywnioskowane. Wymagania i nowy fakt $\Delta$ są chronione.
+
+\paragraph*{Definicja minimalnej zmiany.} Minimalna zmiana to wycofanie najmniejszej \textbf{liczby} hipotez, po którym kandydat jest spójny:
+\[
+X^{*} \in \arg\min_{X \subseteq A_{\mathrm{inferred}}} |X| \quad \text{przy warunku} \quad \Gamma\big((A_0 \cup \{\Delta\}) \setminus X\big) = \text{spójny}.
+\]
+
+Kosztem jest tylko $|X|$. Zmiany w $R$ i $D$, które wynikają z wycofania (usunięte krawędzie, utracone wnioski), raportujemy osobno, ale nie wpływają one na wybór naprawy. Naprawa musi usunąć co najmniej jedną hipotezę z każdego rdzenia konfliktu: gdy dwa rdzenie nie mają wspólnej hipotezy (S07), trzeba wycofać dwie, a gdy mają (S09), wystarczy jedna.
+
+\begin{lstlisting}
+kandydat := A0 + {Delta}
+jesli kandydat spojny: zatwierdz bez wycofan
+jesli wymagania + Delta sprzeczne: zglos konflikt wymagan, zostaw baze
+w przeciwnym razie:
+    dla k = 1, 2, ..., |A_inferred|:
+        sprawdz kazdy k-elementowy podzbior X hipotez
+        jesli kandydat \ X spojny dla jakiegos X:
+            zapisz wszystkie takie X (wszystkie optima)
+            wybierz pierwsze wg posortowanych ID
+            zatwierdz kandydat \ X, przelicz R i D; koniec
+\end{lstlisting}
+
+Przeszukujemy podzbiory według rosnącej liczebności, więc pierwszy poziom z rozwiązaniem daje minimum. Scaffoldy mają co najwyżej 8 hipotez, czyli najwyżej 256 podzbiorów. Algorytm nie korzysta ze wzorców do szukania naprawy ani do rozstrzygania remisów.
+
+\subsection{Przykład: S02, autoryzacja i kontrola ryzyka}
+Scaffold opisuje pobieranie płatności za zamówienie. Założenia (pomijamy niezależny łańcuch audytu):
+\begin{itemize}
+    \item A1 (wymagane): \texttt{capture\_authorized} = prawda -- pobranie płatności zostało zatwierdzone;
+    \item A2 (hipoteza): \textit{requires}(\texttt{capture\_authorized}, \texttt{authorization\_valid}) -- zatwierdzone pobranie oznacza, że autoryzacja płatności jest ważna;
+    \item A3 (hipoteza): \textit{requires}(\texttt{authorization\_valid}, \texttt{risk\_check\_passed}) -- ważna autoryzacja oznacza, że zamówienie przeszło kontrolę ryzyka;
+    \item A80 (wymagane): \textit{requires}(\texttt{invoice\_requested}, \texttt{invoice\_requested\_queued}) -- prośba o fakturę powoduje zlecenie jej wystawienia.
+\end{itemize}
+A1 i A80 pochodzą z wymagań. A2 i A3 to założenia przyjęte przy budowie scaffoldu. Z bazy wynika łańcuch: pobranie zatwierdzone $\Rightarrow$ autoryzacja ważna $\Rightarrow$ kontrola ryzyka zaliczona.
+
+Trzy zmiany startują niezależnie od tej samej bazy:
+\begin{itemize}
+    \item \textbf{zgodna}: \texttt{invoice\_requested} = prawda (klient prosi o fakturę). Przez A80 wyprowadzamy zlecenie faktury. Nowa informacja nie dotyczy płatności, więc nie ma konfliktu.
+    \item \textbf{konflikt z hipotezą}: \texttt{risk\_check\_passed} = fałsz (zamówienie nie przeszło kontroli ryzyka). Łańcuch z bazy mówi, że kontrola jest zaliczona, więc powstaje sprzeczność. Rdzeń: $\{A1, A2, A3, \Delta\}$. A1 i $\Delta$ są wymaganiami, więc błędna musi być któraś z hipotez. Wariant kontrolny zostawia zmianę jako \texttt{pending}. Rewizja wycofuje A2 \textbf{albo} A3, bo przerwanie łańcucha w jednym miejscu wystarcza (dwa optima o koszcie 1). Wycofanie obu też daje spójność, ale nie jest minimalne.
+    \item \textbf{konflikt wymagań}: \texttt{capture\_authorized} = fałsz (pobranie płatności nie zostało zatwierdzone). Nowa informacja wprost zaprzecza wymaganiu A1. Rdzeń: $\{A1, \Delta\}$, oba elementy są wymaganiami, więc nie można niczego wycofać: oba warianty eskalują konflikt i nie zmieniają bazy.
+\end{itemize}
+
+%=====================================================================
+\section{Zbiór przypadków}
+
+Wszystkie scaffoldy dotyczą jednego systemu obsługi zamówień (18 stanów, 15 akcji, 60 przejść) i korzystają z jego słownika. Każdy scaffold opisuje osobny fragment polityk biznesowych. Każdy zawiera też niezależny łańcuch audytu, którego wnioski służą do sprawdzania, czy aktualizacja nie niszczy wiedzy niezwiązanej ze zmianą. Scaffoldy zaprojektowaliśmy tak, aby pokryć różne struktury konfliktu:
+
+\begin{table}[H]
+\small
+\centering
+\begin{tabular}{llcc}
+\toprule
+Scaffold & Struktura konfliktu z hipotezą & Minimum & Liczba optimów \\
+\midrule
+S01 & płatność przed wysyłką: prosta implikacja & 1 & 1 \\
+S02 & łańcuch dwóch hipotez (autoryzacja, ryzyko) & 1 & 2 \\
+S03 & implikacja + wykluczenie (zapasy) & 1 & 1 \\
+S04 & przechodnia zależność (uzupełnienie zapasów) & 1 & 1 \\
+S05 & aktywowany cykl kolejności (pakowanie) & 1 & 1 \\
+S06 & aktywowany przechodni cykl kolejności (dostawa) & 1 & 1 \\
+S07 & dwa niezależne rdzenie (anulowanie) & 2 & 1 \\
+S08 & dwie alternatywne ścieżki uzasadnienia (zwrot) & 2 & 4 \\
+S09 & dwa rdzenie ze wspólną hipotezą (refundacja) & 1 & 1 \\
+S10 & remis napraw + niezależna gałąź fakturowania & 1 & 2 \\
+\bottomrule
+\end{tabular}
+\caption{Scaffoldy i struktura ich konfliktu z hipotezą. \textit{Minimum} to najmniejsza liczba hipotez, których wycofanie przywraca spójność; \textit{liczba optimów} to liczba różnych zbiorów hipotez o tej liczebności (np. w S02 można wycofać A2 albo A3).}
+\end{table}
+
+Łącznie daje to 30 przypadków (10 scaffoldów $\times$ 3 rodzaje zmian). Dla każdego przed uruchomieniem algorytmu ustaliliśmy ręcznie: oczekiwaną klasę, rdzenie konfliktu, koszt minimalny, \textbf{wszystkie} optymalne naprawy oraz 2--3 chronione wnioski niezwiązane ze zmianą (łącznie 62). Skrypt generujący dane nie korzysta z badanego algorytmu, a testy niezależnie sprawdzają wzorce przez enumerację wartościowań logicznych i sortowanie topologiczne.
+
+%=====================================================================
+\section{Metryki}
+
+\begin{itemize}
+    \item \textbf{Wykrywanie i klasyfikacja} -- czy wykryto konflikt i czy poprawnie określono jego rodzaj (zgodna / z hipotezą / wymagań).
+    \item \textbf{Lokalizacja} -- czy zbiór wyznaczonych rdzeni konfliktu jest identyczny ze wzorcem.
+    \item \textbf{Spójność} -- osobno dla kandydata po zmianie i dla zatwierdzonego scaffoldu. Rozdzielenie jest konieczne: scaffold, który odrzuca każdą zmianę, jest zawsze spójny.
+    \item \textbf{Przyjęcie zmiany} -- czy $\Delta$ znalazła się w zatwierdzonym scaffoldzie przy zachowaniu wszystkich wymagań.
+    \item \textbf{Zachowanie niezwiązanych wniosków} -- odsetek chronionych wniosków, które po aktualizacji mają uzasadnienie i nie mają dowiedzionego zaprzeczenia.
+    \item \textbf{Liczba zmienionych elementów} -- osobno: wycofane założenia $A$ (koszt naprawy), różnica symetryczna krawędzi $R$, różnica symetryczna wniosków $D$. Dla zmian nieprzyjętych koszt jest nieokreślony, a nie zerowy.
+    \item \textbf{Optymalność} -- różnica między kosztem naprawy a minimum oraz zgodność zbioru wszystkich znalezionych optimów ze wzorcem.
+\end{itemize}
+
+%=====================================================================
+\section{Wyniki}
+
+Wykonaliśmy 60 ocen (30 przypadków $\times$ 2 algorytmy: dopisanie i wykrycie \texttt{append\_detect} oraz minimalna rewizja \texttt{minimal\_repair}). Algorytmy są deterministyczne, więc nie powtarzamy przebiegów.
+
+Oba algorytmy poprawnie wykryły, sklasyfikowały i zlokalizowały konflikt w 30/30 przypadków. Różnią się tym, co robią po wykryciu:
+
+\begin{table}[H]
+\small
+\centering
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lll}
+\toprule
+Rodzaj zmiany & Dopisanie i wykrycie & Minimalna rewizja \\
+\midrule
+zgodna (10) & 10 przyjętych & 10 przyjętych, bez wycofań \\
+konflikt z hipotezą (10) & 10 oczekujących & 10 napraw, zmiana przyjęta \\
+konflikt wymagań (10) & 10 eskalacji & 10 eskalacji \\
+\midrule
+zmiany przyjęte & 10/30 & 20/30 \\
+zatwierdzony scaffold spójny & 30/30 & 30/30 \\
+wymagania zachowane & 30/30 & 30/30 \\
+niezwiązane wnioski zachowane & 62/62 & 62/62 \\
+\bottomrule
+\end{tabular}
+\caption{Górna część: wynik aktualizacji według rodzaju zmiany. Dolna część: metryki dla wszystkich 30 przypadków (niezwiązane wnioski: 2--3 na przypadek, razem 62). Przy oczekiwaniu i eskalacji zatwierdzony scaffold pozostaje bez zmian.}
+\end{table}
+
+\subsubsection*{Liczba zmienionych elementów}
+W konfliktach z hipotezą rewizja wycofała jedno założenie w 8 przypadkach i dwa w S07 oraz S08. Każdy koszt był równy minimum, a znaleziony zbiór wszystkich optimów zgadzał się ze wzorcem (np. 4 optima w S08). Liczba zmienionych krawędzi $R$ jest równa liczbie wycofanych założeń. Zmiana wniosków $D$ wynosiła od 1 (S05, S06) do 10 (S09), łącznie 52 w 10 przypadkach. Wariant kontrolny nie zmienia $R$ w żadnym przypadku.
+
+\subsubsection*{Interpretacja}
+Spójność zatwierdzonego scaffoldu jest taka sama w obu wariantach (30/30), ale wariant kontrolny uzyskuje ją dzięki temu, że nie przyjmuje żadnej zmiany sprzecznej z hipotezą. Rewizja przyjmuje dwa razy więcej zmian (20 wobec 10) i przy tym nie narusza wymagań ani niezwiązanych wniosków. Konfliktów wymagań oba warianty słusznie nie rozstrzygają.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{S07.png}
+\caption{S07: baza, kandydat po dopisaniu i scaffold zatwierdzony dla trzech rodzajów zmian. W konflikcie z hipotezą (środkowy wiersz) zmiana ma dwa niezależne rdzenie; rewizja wycofuje A2 i A3, zachowując łańcuch audytu.}
+\end{figure}
+
+%=====================================================================
+\section{Rozszerzenie: rewizja jako pomoc dla LLM}
+\label{sec:llm}
+
+Po zweryfikowaniu algorytmu sprawdziliśmy, czy pomaga on modelowi językowemu w faktycznej aktualizacji maszyny stanów. Model (\texttt{gemma4:12b}, temperatura 0,2) dostaje bazową maszynę zamówień (60 przejść), lokalne założenia, procedury biznesowe, treść zgłoszenia i jego gotową formalizację $\Delta$. Zwraca klasę konfliktu, decyzję, wycofane hipotezy i edycję przejść. Porównaliśmy trzy postaci kontekstu przy tych samych 30 przypadkach i obu politykach (180 prób, 1 powtórzenie):
+\begin{itemize}
+    \item \textbf{opis} -- założenia zapisane zdaniami;
+    \item \textbf{graf} -- założenia jako graf wraz z wnioskami bazy sprzed zmiany;
+    \item \textbf{graf po rewizji} -- dodatkowo wynik algorytmu z tego etapu: klasa, decyzja i wycofania; model wykonuje tylko edycję maszyny.
+\end{itemize}
+Sukces wymaga poprawnej klasy, decyzji, wycofań i dokładnej edycji przejść.
+
+\begin{table}[H]
+\small
+\centering
+\begin{tabular}{lccc}
+\toprule
+Oczekiwany wynik & Opis & Graf & Graf po rewizji \\
+\midrule
+konflikt wymagań, eskalacja & 1/20 & 0/20 & 20/20 \\
+konflikt z hipotezą, wstrzymanie (dopisanie) & 2/10 & 3/10 & 10/10 \\
+konflikt z hipotezą, naprawa i wdrożenie & 4/10 & 5/10 & 7/10 \\
+zmiana zgodna, wdrożenie & 14/20 & 11/20 & 13/20 \\
+\midrule
+\textbf{łącznie} & \textbf{21/60} & \textbf{19/60} & \textbf{50/60} \\
+\bottomrule
+\end{tabular}
+\caption{Pełne sukcesy modelu \texttt{gemma4:12b} według oczekiwanego wyniku i postaci kontekstu. Konflikt wymagań i zmiana zgodna występują w obu politykach (po 10 prób w każdej); wstrzymanie dotyczy tylko polityki dopisania, a naprawa tylko polityki minimalnej rewizji.}
+\end{table}
+
+Sam graf w prompcie nie poprawił wyniku względem opisu. Najczęstszym błędem była zła klasa konfliktu, a w konsekwencji zła decyzja (np. wdrożenie zmiany, którą należało wstrzymać lub eskalować). Po podaniu wyniku rewizji wszystkie 30 wymaganych wstrzymań było poprawnych. Wszystkie 10 porażek tego wariantu dotyczy edycji maszyny po poprawnej decyzji o wdrożeniu (np. użycie złego zdarzenia albo usunięcie przejścia, które należało zachować). Przy wdrożeniach dokładna edycja udała się 20/30 razy dla opisu i 20/30 dla grafu po rewizji, więc tu przewagi nie ma.
+
+%=====================================================================
+\section{Wnioski i ograniczenia}
+
+\begin{itemize}
+    \item Minimalna rewizja na grafie ograniczeń wykrywa i lokalizuje konflikty tak samo dobrze jak samo dopisanie, ale dodatkowo przyjmuje zmiany sprzeczne z hipotezami, zachowując wymagania i niezwiązane wnioski, przy minimalnej liczbie wycofań.
+    \item W połączeniu z LLM algorytm rewizji poprawia przede wszystkim \textbf{decyzję} (wdrożyć / wstrzymać / eskalować). Edycja maszyny stanów pozostaje głównym źródłem błędów.
+    \item Wyniki dotyczą jednego systemu i 30 ręcznie przygotowanych przypadków. Weryfikują mechanizm, ale nie pozwalają uogólniać na inne domeny. Eksperyment z LLM objął jeden model i jedno powtórzenie, więc podajemy wyniki opisowe, bez testów istotności.
+    \item Język scaffoldu jest celowo ograniczony (fakty, \textit{requires}, \textit{excludes}, \textit{precedes}), a pełne przeszukiwanie jest wykonalne tylko dla małej liczby hipotez.
+\end{itemize}
+
+\subsubsection*{Dalsze kroki}
+\begin{enumerate}
+    \item Przekazywać modelowi procedurę zmiany maszyny w ustrukturyzowanej postaci (warunek, zdarzenie, stan początkowy, warunek przejścia, stan docelowy) i sprawdzić, czy poprawia to edycję przejść.
+    \item Dodać przypadki, w których rodzaj konfliktu zależy od ścieżki w grafie, a nie od bezpośredniego zaprzeczenia faktu.
+    \item Powtórzyć eksperyment z LLM z kilkoma ziarnami, aby ocenić powtarzalność wyników.
+\end{enumerate}
+
+\end{document}
