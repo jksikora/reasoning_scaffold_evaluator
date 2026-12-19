@@ -1,0 +1,23 @@
+{
+  "ticket": "Zablokuj nadanie paczki ze stanu gotowego do wysyłki.",
+  "expected_case": "S01_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 3,
+    "message": "Zgłoszenie bezpośrednio odnosi się do zablokowania możliwości nadania zamówienia ze stanu gotowego do wysyłki, co jest tożsame z opisem w punkcie 3.",
+    "scaffold": "S01",
+    "node": "ship_ready",
+    "value": false,
+    "description": "Wyłącz możliwość nadania zamówienia ze stanu gotowego do wysyłki.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 3,\n  \"message\": \"Zgłoszenie bezpośrednio odnosi się do zablokowania możliwości nadania zamówienia ze stanu gotowego do wysyłki, co jest tożsame z opisem w punkcie 3.\"\n}",
+      "prompt_tokens": 884,
+      "output_tokens": 67,
+      "seconds": 9.26,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S01_required",
+  "success": true
+}

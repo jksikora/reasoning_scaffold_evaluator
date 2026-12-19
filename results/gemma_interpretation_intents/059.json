@@ -1,0 +1,23 @@
+{
+  "ticket": "Włącz mechanizm wstrzymywania finalizacji anulowania.",
+  "expected_case": "S07_inferred",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 20,
+    "message": "Zgłoszenie bezpośrednio odnosi się do włączenia blokady finalizacji anulowania, co jest tożsame z intencją nr 20.",
+    "scaffold": "S07",
+    "node": "cancellation_locked",
+    "value": true,
+    "description": "Włącz blokadę finalizacji anulowania dla procesu obsługi zamówień.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 20,\n  \"message\": \"Zgłoszenie bezpośrednio odnosi się do włączenia blokady finalizacji anulowania, co jest tożsame z intencją nr 20.\"\n}",
+      "prompt_tokens": 880,
+      "output_tokens": 60,
+      "seconds": 4.91,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S07_inferred",
+  "success": true
+}

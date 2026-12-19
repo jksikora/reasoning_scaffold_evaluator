@@ -1,0 +1,22 @@
+{
+  "ticket": "Popraw zwroty.",
+  "expected_status": "ambiguous",
+  "expected_case": null,
+  "answer": {
+    "status": "ambiguous",
+    "intent": null,
+    "message": "Zgłoszenie 'Popraw zwroty' jest zbyt ogólne i nie wskazuje konkretnej akcji biznesowej (np. czy chodzi o proces refundacji, rejestracji odmowy, czy zamawiania etykiet). Brak wystarczających informacji do przypisania do jednej z 30 intencji.",
+    "scaffold": null,
+    "node": null,
+    "value": null,
+    "call": {
+      "text": "{\n  \"status\": \"ambiguous\",\n  \"intent\": null,\n  \"message\": \"Zgłoszenie 'Popraw zwroty' jest zbyt ogólne i nie wskazuje konkretnej akcji biznesowej (np. czy chodzi o proces refundacji, rejestracji odmowy, czy zamawiania etykiet). Brak wystarczających informacji do przypisania do jednej z 30 intencji.\"\n}",
+      "prompt_tokens": 873,
+      "output_tokens": 93,
+      "seconds": 22.19,
+      "done_reason": "stop"
+    }
+  },
+  "case": null,
+  "success": true
+}

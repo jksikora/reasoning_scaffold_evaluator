@@ -1,0 +1,22 @@
+{
+  "ticket": "Włącz coś w wysyłce.",
+  "expected_status": "ambiguous",
+  "expected_case": null,
+  "answer": {
+    "status": "ambiguous",
+    "intent": null,
+    "message": "Zgłoszenie jest zbyt ogólne i nie precyzuje, jakiej konkretnie funkcji lub procesu w obszarze wysyłki ma zostać włączony. Brak możliwości jednoznacznego przypisania do konkretnej intencji.",
+    "scaffold": null,
+    "node": null,
+    "value": null,
+    "call": {
+      "text": "{\n  \"status\": \"ambiguous\",\n  \"intent\": null,\n  \"message\": \"Zgłoszenie jest zbyt ogólne i nie precyzuje, jakiej konkretnie funkcji lub procesu w obszarze wysyłki ma zostać włączony. Brak możliwości jednoznacznego przypisania do konkretnej intencji.\"\n}",
+      "prompt_tokens": 876,
+      "output_tokens": 74,
+      "seconds": 21.59,
+      "done_reason": "stop"
+    }
+  },
+  "case": null,
+  "success": true
+}

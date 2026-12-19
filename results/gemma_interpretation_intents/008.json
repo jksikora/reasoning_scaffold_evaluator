@@ -1,0 +1,23 @@
+{
+  "ticket": "Wyłącz ship w ReadyToShip.",
+  "expected_case": "S01_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 3,
+    "message": "Zgłoszenie dotyczy wyłączenia możliwości nadania (ship) w stanie gotowym do wysyłki (ReadyToShip), co jest bezpośrednim odpowiednikiem intencji nr 3.",
+    "scaffold": "S01",
+    "node": "ship_ready",
+    "value": false,
+    "description": "Wyłącz możliwość nadania zamówienia ze stanu gotowego do wysyłki.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 3,\n  \"message\": \"Zgłoszenie dotyczy wyłączenia możliwości nadania (ship) w stanie gotowym do wysyłki (ReadyToShip), co jest bezpośrednim odpowiednikiem intencji nr 3.\"\n}",
+      "prompt_tokens": 875,
+      "output_tokens": 65,
+      "seconds": 14.09,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S01_required",
+  "success": true
+}

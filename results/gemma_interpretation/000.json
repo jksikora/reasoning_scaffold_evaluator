@@ -1,0 +1,21 @@
+{
+  "ticket": "Dodaj ekspresowe nadanie gotowej paczki.",
+  "expected_case": "S01_compatible",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "unsupported",
+    "scaffold": null,
+    "node": null,
+    "value": null,
+    "message": "Zgłoszenie dotyczy dodania ekspresowego nadania, natomiast w katalogu dostępna jest opcja 'express_requested' (włączenie obsługi ekspresowej wysyłki), która nie pokrywa się w pełni z intencją 'dodania nadania' w kontekście dostarczonego opisu.",
+    "call": {
+      "text": "{\n  \"status\": \"unsupported\",\n  \"scaffold\": null,\n  \"node\": null,\n  \"value\": null,\n  \"message\": \"Zgłoszenie dotyczy dodania ekspresowego nadania, natomiast w katalogu dostępna jest opcja 'express_requested' (włączenie obsługi ekspresowej wysyłki), która nie pokrywa się w pełni z intencją 'dodania nadania' w kontekście dostarczonego opisu.\"\n}",
+      "prompt_tokens": 1377,
+      "output_tokens": 107,
+      "seconds": 34.13,
+      "done_reason": "stop"
+    }
+  },
+  "case": null,
+  "success": false
+}

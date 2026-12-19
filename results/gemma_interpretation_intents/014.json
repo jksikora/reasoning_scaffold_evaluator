@@ -1,0 +1,23 @@
+{
+  "ticket": "Przy niezaliczonej kontroli ryzyka uruchom weryfikację pobrania.",
+  "expected_case": "S02_inferred",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 5,
+    "message": "Zgłoszenie bezpośrednio odnosi się do uruchomienia procedury ponownej weryfikacji przy pobraniu środków w przypadku niezaliczonej kontroli ryzyka.",
+    "scaffold": "S02",
+    "node": "risk_check_passed",
+    "value": false,
+    "description": "Kontrola ryzyka nie została zaliczona. Włącz procedurę ponownej weryfikacji przy pobraniu środków.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 5,\n  \"message\": \"Zgłoszenie bezpośrednio odnosi się do uruchomienia procedury ponownej weryfikacji przy pobraniu środków w przypadku niezaliczonej kontroli ryzyka.\"\n}",
+      "prompt_tokens": 884,
+      "output_tokens": 62,
+      "seconds": 17.83,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S02_inferred",
+  "success": true
+}

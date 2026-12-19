@@ -1,0 +1,23 @@
+{
+  "ticket": "Wstrzymaj wypłatę refundacji dla zwróconych zamówień.",
+  "expected_case": "S09_inferred",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 27,
+    "message": "Zgłoszenie prosi o wstrzymanie (wyłączenie) możliwości zgłaszania refundacji po odebraniu zwrotu, co jest bezpośrednim synonimem intencji nr 27.",
+    "scaffold": "S09",
+    "node": "refund_returned",
+    "value": false,
+    "description": "Wyłącz możliwość zgłaszania refundacji po odebraniu zwrotu.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 27,\n  \"message\": \"Zgłoszenie prosi o wstrzymanie (wyłączenie) możliwości zgłaszania refundacji po odebraniu zwrotu, co jest bezpośrednim synonimem intencji nr 27.\"\n}",
+      "prompt_tokens": 883,
+      "output_tokens": 71,
+      "seconds": 5.42,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S09_required",
+  "success": false
+}

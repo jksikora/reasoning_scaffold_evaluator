@@ -1,0 +1,22 @@
+{
+  "ticket": "Oblicz podatek dochodowy.",
+  "expected_status": "unsupported",
+  "expected_case": null,
+  "answer": {
+    "status": "unsupported",
+    "intent": null,
+    "message": "Zgłoszenie dotyczy obliczania podatku dochodowego, co nie znajduje odzwierciedlenia w żadnej z 30 dostępnych intencji dotyczących procesów logistycznych, zamówień i zwrotów.",
+    "scaffold": null,
+    "node": null,
+    "value": null,
+    "call": {
+      "text": "{\n  \"status\": \"unsupported\",\n  \"intent\": null,\n  \"message\": \"Zgłoszenie dotyczy obliczania podatku dochodowego, co nie znajduje odzwierciedlenia w żadnej z 30 dostępnych intencji dotyczących procesów logistycznych, zamówień i zwrotów.\"\n}",
+      "prompt_tokens": 875,
+      "output_tokens": 75,
+      "seconds": 13.41,
+      "done_reason": "stop"
+    }
+  },
+  "case": null,
+  "success": true
+}

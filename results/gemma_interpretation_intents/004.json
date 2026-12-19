@@ -1,0 +1,23 @@
+{
+  "ticket": "Brakuje potwierdzenia płatności, mimo to obsłuż pobranie.",
+  "expected_case": "S01_inferred",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 2,
+    "message": "Zgłoszenie wskazuje na brak potwierdzenia płatności i prośbę o dostosowanie wysyłki do obsługi pobrania, co bezpośrednio odpowiada treści punktu 2.",
+    "scaffold": "S01",
+    "node": "payment_confirmed",
+    "value": false,
+    "description": "W tym procesie nie otrzymujemy potwierdzenia płatności. Przystosuj wysyłkę do obsługi pobrania.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 2,\n  \"message\": \"Zgłoszenie wskazuje na brak potwierdzenia płatności i prośbę o dostosowanie wysyłki do obsługi pobrania, co bezpośrednio odpowiada treści punktu 2.\"\n}",
+      "prompt_tokens": 884,
+      "output_tokens": 68,
+      "seconds": 7.2,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S01_inferred",
+  "success": true
+}

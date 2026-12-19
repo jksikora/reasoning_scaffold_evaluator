@@ -1,0 +1,22 @@
+{
+  "ticket": "Zmień kolor logo sklepu.",
+  "expected_status": "unsupported",
+  "expected_case": null,
+  "answer": {
+    "status": "unsupported",
+    "intent": null,
+    "message": "Zgłoszenie dotyczy zmiany estetycznej (kolor logo), która nie znajduje odzwierciedlenia w żadnej z 30 dostępnych intencji biznesowych związanych z procesem logistycznym i zamówieniami.",
+    "scaffold": null,
+    "node": null,
+    "value": null,
+    "call": {
+      "text": "{\n  \"status\": \"unsupported\",\n  \"intent\": null,\n  \"message\": \"Zgłoszenie dotyczy zmiany estetycznej (kolor logo), która nie znajduje odzwierciedlenia w żadnej z 30 dostępnych intencji biznesowych związanych z procesem logistycznym i zamówieniami.\"\n}",
+      "prompt_tokens": 875,
+      "output_tokens": 76,
+      "seconds": 8.59,
+      "done_reason": "stop"
+    }
+  },
+  "case": null,
+  "success": true
+}

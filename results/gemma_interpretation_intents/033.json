@@ -1,0 +1,23 @@
+{
+  "ticket": "Wyłącz restock dla zamówień oczekujących na zapasy.",
+  "expected_case": "S04_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 12,
+    "message": "Zgłoszenie bezpośrednio odnosi się do wyłączenia uzupełniania zapasów (restock) dla zamówień oczekujących na towar, co jest tożsame z opisem w punkcie 12.",
+    "scaffold": "S04",
+    "node": "restock_backorder",
+    "value": false,
+    "description": "Wyłącz uzupełnianie zapasów zamówień oczekujących na towar.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 12,\n  \"message\": \"Zgłoszenie bezpośrednio odnosi się do wyłączenia uzupełniania zapasów (restock) dla zamówień oczekujących na towar, co jest tożsame z opisem w punkcie 12.\"\n}",
+      "prompt_tokens": 881,
+      "output_tokens": 75,
+      "seconds": 6.44,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S04_required",
+  "success": true
+}

@@ -1,0 +1,23 @@
+{
+  "ticket": "Przyjmuj zlecenia uzupełnienia zapasu przy zarezerwowanym towarze.",
+  "expected_case": "S04_compatible",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 10,
+    "message": "Zgłoszenie bezpośrednio odnosi się do włączenia obsługi uzupełnienia zapasu dla zarezerwowanego zamówienia, co jest tożsame z intencją nr 10.",
+    "scaffold": "S04",
+    "node": "restock_requested",
+    "value": true,
+    "description": "Włącz przyjmowanie zgłoszeń uzupełnienia zapasu dla zarezerwowanego zamówienia.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 10,\n  \"message\": \"Zgłoszenie bezpośrednio odnosi się do włączenia obsługi uzupełnienia zapasu dla zarezerwowanego zamówienia, co jest tożsame z intencją nr 10.\"\n}",
+      "prompt_tokens": 887,
+      "output_tokens": 69,
+      "seconds": 8.33,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S04_compatible",
+  "success": true
+}

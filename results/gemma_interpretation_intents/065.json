@@ -1,0 +1,23 @@
+{
+  "ticket": "Uruchom przyjmowanie wniosków o etykietę zwrotu.",
+  "expected_case": "S08_compatible",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 22,
+    "message": "Zgłoszenie dotyczy uruchomienia procesu zamawiania etykiety po zarejestrowaniu zwrotu, co jest bezpośrednią parafrazą intencji nr 22.",
+    "scaffold": "S08",
+    "node": "return_label_requested",
+    "value": true,
+    "description": "Włącz zamawianie etykiety po zarejestrowaniu zwrotu.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 22,\n  \"message\": \"Zgłoszenie dotyczy uruchomienia procesu zamawiania etykiety po zarejestrowaniu zwrotu, co jest bezpośrednią parafrazą intencji nr 22.\"\n}",
+      "prompt_tokens": 884,
+      "output_tokens": 65,
+      "seconds": 6.06,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S08_compatible",
+  "success": true
+}

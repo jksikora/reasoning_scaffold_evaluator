@@ -1,0 +1,23 @@
+{
+  "ticket": "Dostawca nie potwierdził dostawy, zmień procedurę restock.",
+  "expected_case": "S04_inferred",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 11,
+    "message": "Zgłoszenie wskazuje na brak potwierdzenia dostawy przez dostawcę i prośbę o zmianę procedury restock (uzupełniania zapasów), co bezpośrednio odpowiada treści intencji nr 11.",
+    "scaffold": "S04",
+    "node": "supplier_confirmed",
+    "value": false,
+    "description": "Dostawca nie potwierdził dostawy. Uzupełnienia oczekujących zamówień powinny korzystać z procedury sprawdzania dostępności.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 11,\n  \"message\": \"Zgłoszenie wskazuje na brak potwierdzenia dostawy przez dostawcę i prośbę o zmianę procedury restock (uzupełniania zapasów), co bezpośrednio odpowiada treści intencji nr 11.\"\n}",
+      "prompt_tokens": 885,
+      "output_tokens": 78,
+      "seconds": 5.58,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S04_inferred",
+  "success": true
+}

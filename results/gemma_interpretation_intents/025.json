@@ -1,0 +1,23 @@
+{
+  "ticket": "Wyłącz rezerwację dla opłaconych zamówień.",
+  "expected_case": "S03_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 9,
+    "message": "Zgłoszenie bezpośrednio odnosi się do blokady możliwości rezerwowania towaru z opłaconego zamówienia, co jest tożsame z intencją numer 9.",
+    "scaffold": "S03",
+    "node": "reserve_paid",
+    "value": false,
+    "description": "Zablokuj możliwość rezerwowania towaru z opłaconego zamówienia.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 9,\n  \"message\": \"Zgłoszenie bezpośrednio odnosi się do blokady możliwości rezerwowania towaru z opłaconego zamówienia, co jest tożsame z intencją numer 9.\"\n}",
+      "prompt_tokens": 879,
+      "output_tokens": 63,
+      "seconds": 6.52,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S03_required",
+  "success": true
+}

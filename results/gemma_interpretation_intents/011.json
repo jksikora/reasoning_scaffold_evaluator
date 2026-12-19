@@ -1,0 +1,23 @@
+{
+  "ticket": "Klient po zapłacie ma móc zlecić fakturę.",
+  "expected_case": "S02_compatible",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 4,
+    "message": "Zgłoszenie dotyczy włączenia możliwości wystawienia faktury dla zamówień, które zostały opłacone, co bezpośrednio odpowiada intencji nr 4.",
+    "scaffold": "S02",
+    "node": "invoice_requested",
+    "value": true,
+    "description": "Włącz obsługę wniosku o fakturę dla opłaconych zamówień.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 4,\n  \"message\": \"Zgłoszenie dotyczy włączenia możliwości wystawienia faktury dla zamówień, które zostały opłacone, co bezpośrednio odpowiada intencji nr 4.\"\n}",
+      "prompt_tokens": 881,
+      "output_tokens": 61,
+      "seconds": 17.05,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S02_compatible",
+  "success": true
+}

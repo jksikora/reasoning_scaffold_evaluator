@@ -1,0 +1,23 @@
+{
+  "ticket": "Pozwól zlecić kontrolę magazynową przy przygotowywaniu paczki.",
+  "expected_case": "S03_compatible",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 7,
+    "message": "Zgłoszenie dotyczy włączenia kontroli zapasów (magazynowej) w trakcie przygotowywania zamówienia, co jest bezpośrednim synonimem opisu w punkcie 7.",
+    "scaffold": "S03",
+    "node": "stock_check_requested",
+    "value": true,
+    "description": "Uruchom kontrolę zapasów również w trakcie przygotowywania zamówienia.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 7,\n  \"message\": \"Zgłoszenie dotyczy włączenia kontroli zapasów (magazynowej) w trakcie przygotowywania zamówienia, co jest bezpośrednim synonimem opisu w punkcie 7.\"\n}",
+      "prompt_tokens": 885,
+      "output_tokens": 69,
+      "seconds": 7.82,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S03_compatible",
+  "success": true
+}

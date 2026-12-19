@@ -1,0 +1,22 @@
+{
+  "ticket": "Dodaj zgłoszenie przeglądu dla Cancelled.",
+  "expected_case": "S07_compatible",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "unsupported",
+    "intent": null,
+    "message": "Zgłoszenie dotyczy dodania możliwości zgłaszania przeglądu dla anulowanych zamówień (Cancelled), natomiast w katalogu dostępna jest jedynie opcja przeglądu audytu dla spakowanej paczki (punkt 28). Brak tożsamości biznesowej między tymi operacjami.",
+    "scaffold": null,
+    "node": null,
+    "value": null,
+    "call": {
+      "text": "{\n  \"status\": \"unsupported\",\n  \"intent\": null,\n  \"message\": \"Zgłoszenie dotyczy dodania możliwości zgłaszania przeglądu dla anulowanych zamówień (Cancelled), natomiast w katalogu dostępna jest jedynie opcja przeglądu audytu dla spakowanej paczki (punkt 28). Brak tożsamości biznesowej między tymi operacjami.\"\n}",
+      "prompt_tokens": 879,
+      "output_tokens": 89,
+      "seconds": 8.82,
+      "done_reason": "stop"
+    }
+  },
+  "case": null,
+  "success": false
+}

@@ -9,6 +9,67 @@ zmieniających się wymaganiach. Punktem odniesienia są B1 (zwykły LLM) i B2 (
   wartości wyliczeniowe w danych i odpowiedziach LLM-a oraz nazwy metryk w CSV.
 - Po polsku: raport (`report.md`), README, komentarze, komunikaty, treść wymagań i promptów.
 
+## Pilotaż LLM na jednym systemie zamówień
+
+Model dostaje ticket zmiany, gotowe założenie formalne i całą bazową maszynę zamówień (18 stanów, 15 akcji, 60 przejść). Odpowiada, czy wdrożyć zmianę, które hipotezy wycofać i jak zmienić przejścia. W katalogu `data/orders_revision` jest 10 lokalnych scaffoldów. Każdy ma trzy niezależne tickety — zmianę zgodną, konflikt z hipotezą i konflikt z wymaganiem. Wzorce ustalono przed uruchomieniem modelu.
+
+| Kontekst LLM | Dopisanie i wykrycie (`append_detect`) | Minimalna rewizja (`minimal_repair`) |
+|---|---|---|
+| `plain` | Opis założeń. Wstrzymaj zmianę przy konflikcie. | Opis założeń. Możesz wycofać hipotezy. |
+| `graph` | Graf i wnioski z bazy. Wstrzymaj zmianę przy konflikcie. | Graf i wnioski z bazy. Możesz wycofać hipotezy. |
+| `graph_revised` | Graf dostarcza decyzję po dopisaniu. Model realizuje ją w FSM. | Graf dostarcza decyzję i minimalne wycofania. Model realizuje je w FSM. |
+
+Wszystkie reprezentacje zawierają te same wymagania, hipotezy, procedury biznesowe i zgłoszenie. Każdy wariant eskaluje konflikt samych wymagań. W obrębie jednej polityki można więc porównać ten sam model z grafem i bez grafu.
+
+### Uruchomienie
+
+Użyj Pythona 3.12 i uruchom lokalną Ollamę. Na świeżej instalacji wykonaj poniższe polecenia. Jeśli masz już środowisko projektu i model, wystarczy aktywować środowisko.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+ollama pull gemma4:12b
+```
+
+Jeśli serwer działa jako usługa lub aplikacja, jest gotowy. W pozostałych przypadkach uruchom `ollama serve` w osobnym terminalu. W katalogu repozytorium wykonaj:
+
+```bash
+source .venv/bin/activate
+export OLLAMA_MODEL=gemma4:12b
+export OLLAMA_THINK=false
+export OLLAMA_NUM_PREDICT=1024
+python -m src.change_pilot validate
+
+# Próba techniczna na 3 ticketach i 6 wariantach, 18 odpowiedzi
+python -m src.change_pilot run --scaffolds S01 --out results/moj_smoke
+
+# Cały pilotaż, 30 ticketów × 6 wariantów × 1 powtórzenie = 180 odpowiedzi
+python -m src.change_pilot run --out results/moj_pilot
+
+# Odtworzenie raportu, również z częściowego przebiegu, bez Ollamy
+python -m src.change_pilot analyze results/moj_pilot
+```
+
+Parametr `--reps` zwiększa liczbę powtórzeń. Wszystkie odpowiedzi na ten sam ticket w danym powtórzeniu korzystają z tego samego ziarna. `--scaffolds S01 S08` wybiera zakres. Ten sam katalog służy do wznowienia identycznej konfiguracji po przerwaniu. Nowy zakres, model, dane lub kod wymagają nowego katalogu. Zmienne `OLLAMA_BASE_URL`, `OLLAMA_TEMPERATURE`, `OLLAMA_NUM_CTX` i `OLLAMA_NUM_PREDICT` obsługuje wspólny adapter.
+
+Wyniki znajdziesz w `report.md`, `outcomes.png` i `cases.csv` pod wybranym `--out`. W `trials/` można przeczytać dokładny prompt, surową odpowiedź, listę problemów i odtworzoną maszynę. Raport pokazuje sukces w parach, detekcję, spójność, zachowanie niezwiązanych wniosków, liczbę edycji i regresje. [Protokół i przykład oceny](docs/orders_llm_pilot.md)
+
+Rzeczywiste odpowiedzi lokalnego `phi3:mini` dla trzech ticketów S01 można obejrzeć w [raporcie próby integracyjnej](results/orders_llm_smoke_01/report.md).
+
+### Algorytm referencyjny offline
+
+```bash
+python -m src.revision validate data/orders_revision
+python -m src.revision run --data data/orders_revision --out results/moja_rewizja
+```
+
+Ten tryb przelicza dokładne minimum na tych samych 30 przypadkach. Do porównania odpowiedzi modeli służy `src.change_pilot`. [Wyniki algorytmu](results/revision_01/report.md) · [Formalizacja i dowód minimalności](docs/scaffold_revision.md)
+
+## Historyczne eksperymenty B1/B2/M1/M2
+
+Poniższe sekcje dokumentują wcześniejszy pipeline sekwencyjny na innych danych. W historycznym pilotażu `phi3:mini` odrzucono wszystkie propozycje M1/M2 już na etapie budowania scaffoldu. W aktualnym pilotażu oba warianty dostają zweryfikowaną bazę.
+
 ## Struktura
 
 ```
@@ -351,3 +412,40 @@ Kolejność odpowiada kamieniom milowym K1–K6 z konspektu.
       sekcje zakomentowane w konspekcie);
     - ograniczenia (sekcja wyżej i ustalenia U1–U22);
     - odpowiedź na uwagi profesora.
+
+## Demonstrator lokalny i wariant graph_guided
+
+Demonstrator działa w przeglądarce przy użyciu standardowej biblioteki Pythona, HTML, CSS i JavaScript. Grafy SVG i wykresy są generowane lokalnie. Zakładki obejmują dataset, scaffoldy, rewizję krok po kroku, historyczne eksperymenty i własne zgłoszenia.
+
+```bash
+OLLAMA_MODEL=gemma4:12b OLLAMA_THINK=false OLLAMA_NUM_PREDICT=1024 \
+  .venv/bin/python -m src.web
+```
+
+Otwórz http://127.0.0.1:8000. Pierwsze cztery zakładki działają również bez Ollamy. Własne zgłoszenie uruchamia interpretację tekstu i wymaga zatwierdzenia rozpoznanego faktu. Przy wdrożeniu Gemma generuje patch FSM pod kontrolą aktywnej procedury. Przy wstrzymaniu aplikacja pokazuje decyzję algorytmu. Każda próba zaczyna się od pierwotnej bazy.
+
+Nowy wariant `graph_guided` wykorzystuje publiczne formalizacje 20 procedur w `data/orders_revision/procedures.json`. Wybiera procedurę na podstawie zatwierdzonych wniosków, podaje jej formalne efekty i lokalne przejścia, sprawdza każdą edycję przed zatwierdzeniem oraz umożliwia jedną korektę. Wzorce eksperymentalne służą ocenie. Pierwsza i ostatnia odpowiedź są zapisywane, wraz z błędami i kosztami wywołań. Wynik mierzy wykonanie dostarczonej procedury przez model.
+
+```bash
+# Pełny przebieg nowego wariantu (60 prób)
+OLLAMA_MODEL=gemma4:12b OLLAMA_THINK=false OLLAMA_NUM_CTX=8192 OLLAMA_NUM_PREDICT=1024 \
+  .venv/bin/python -m src.change_pilot run --contexts graph_guided --out results/moj_guided
+
+# Wszystkie cztery warianty (240 prób); wspólne ziarno dla każdej pary
+OLLAMA_MODEL=gemma4:12b OLLAMA_THINK=false OLLAMA_NUM_CTX=8192 OLLAMA_NUM_PREDICT=1024 \
+  .venv/bin/python -m src.change_pilot run --out results/moje_porownanie
+
+# Ocena rozpoznawania 90 parafraz i 6 niejednoznacznych lub obcych zgłoszeń
+OLLAMA_MODEL=gemma4:12b OLLAMA_THINK=false OLLAMA_NUM_CTX=8192 OLLAMA_NUM_PREDICT=1024 \
+  .venv/bin/python -m scripts.evaluate_interpretation --out results/moja_interpretacja
+```
+
+Każdy przebieg eksperymentalny zapisuje konfigurację. W razie przerwania powtórz tę samą komendę. Wyniki interpretacji zapisują się pojedynczo jako JSON.
+
+Porównanie zapisanego przebiegu guided ze starszym przebiegiem na wspólnych przypadkach, politykach i ziarnach:
+
+```bash
+.venv/bin/python -m scripts.compare_guided results/gemma_revised_full results/moj_guided
+```
+
+Polecenie zapisuje `comparison.md` w drugim katalogu. Widok eksperymentów umożliwia również takie porównanie z `gemma_revised_full`, gdy konfiguracja modelu i dane bazowe są identyczne.

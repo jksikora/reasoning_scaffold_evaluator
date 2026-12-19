@@ -1,0 +1,23 @@
+{
+  "ticket": "Monitoring przesyłki pozostaje niegotowy.",
+  "expected_case": "S06_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 18,
+    "message": "Zgłoszenie bezpośrednio odnosi się do monitoringu dostawy, który nie jest gotowy, co jest tożsame z treścią punktu 18.",
+    "scaffold": "S06",
+    "node": "tracking_ready",
+    "value": false,
+    "description": "Monitoring dostawy nie jest gotowy. Uwzględnij ten stan przy obsłudze zamówienia.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 18,\n  \"message\": \"Zgłoszenie bezpośrednio odnosi się do monitoringu dostawy, który nie jest gotowy, co jest tożsame z treścią punktu 18.\"\n}",
+      "prompt_tokens": 877,
+      "output_tokens": 61,
+      "seconds": 5.16,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S06_required",
+  "success": true
+}

@@ -1,0 +1,23 @@
+{
+  "ticket": "Pozwól zlecić kontrolę audytu w Packed.",
+  "expected_case": "S10_compatible",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 28,
+    "message": "Zgłoszenie dotyczy możliwości zlecania kontroli audytu dla spakowanej paczki, co bezpośrednio odpowiada intencji nr 28 (Umożliw zgłoszenie przeglądu audytu dla spakowanej paczki).",
+    "scaffold": "S10",
+    "node": "audit_review_requested",
+    "value": true,
+    "description": "Umożliw zgłoszenie przeglądu audytu dla spakowanej paczki.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 28,\n  \"message\": \"Zgłoszenie dotyczy możliwości zlecania kontroli audytu dla spakowanej paczki, co bezpośrednio odpowiada intencji nr 28 (Umożliw zgłoszenie przeglądu audytu dla spakowanej paczki).\"\n}",
+      "prompt_tokens": 879,
+      "output_tokens": 77,
+      "seconds": 5.8,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S10_compatible",
+  "success": true
+}

@@ -1,0 +1,23 @@
+{
+  "ticket": "Klient ma móc zamówić etykietę w ReturnRequested.",
+  "expected_case": "S08_compatible",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 22,
+    "message": "Zgłoszenie dotyczy możliwości zamówienia etykiety w kontekście zwrotu (ReturnRequested), co bezpośrednio odpowiada intencji 22 (zamawianie etykiety po zarejestrowaniu zwrotu).",
+    "scaffold": "S08",
+    "node": "return_label_requested",
+    "value": true,
+    "description": "Włącz zamawianie etykiety po zarejestrowaniu zwrotu.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 22,\n  \"message\": \"Zgłoszenie dotyczy możliwości zamówienia etykiety w kontekście zwrotu (ReturnRequested), co bezpośrednio odpowiada intencji 22 (zamawianie etykiety po zarejestrowaniu zwrotu).\"\n}",
+      "prompt_tokens": 881,
+      "output_tokens": 74,
+      "seconds": 6.09,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S08_compatible",
+  "success": true
+}

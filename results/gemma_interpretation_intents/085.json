@@ -1,0 +1,23 @@
+{
+  "ticket": "Brak śledzenia u kuriera, zmień sposób przekazania spakowanej paczki.",
+  "expected_case": "S10_inferred",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 29,
+    "message": "Zgłoszenie wskazuje na brak śledzenia u przewoźnika i prośbę o zmianę sposobu przekazania spakowanej paczki, co bezpośrednio odpowiada opisowi intencji nr 29.",
+    "scaffold": "S10",
+    "node": "tracking_enabled",
+    "value": false,
+    "description": "Śledzenie u przewoźnika jest wyłączone. Przełącz spakowane zamówienia na bezpośrednie przekazanie.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 29,\n  \"message\": \"Zgłoszenie wskazuje na brak śledzenia u przewoźnika i prośbę o zmianę sposobu przekazania spakowanej paczki, co bezpośrednio odpowiada opisowi intencji nr 29.\"\n}",
+      "prompt_tokens": 888,
+      "output_tokens": 75,
+      "seconds": 4.81,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S10_inferred",
+  "success": true
+}

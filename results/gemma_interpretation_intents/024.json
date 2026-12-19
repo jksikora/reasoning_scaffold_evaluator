@@ -1,0 +1,23 @@
+{
+  "ticket": "Nie rezerwuj towaru ze stanu Paid.",
+  "expected_case": "S03_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 9,
+    "message": "Zgłoszenie 'Nie rezerwuj towaru ze stanu Paid' jest bezpośrednią instrukcją blokady rezerwowania towaru z opłaconego zamówienia (Paid), co odpowiada intencji nr 9.",
+    "scaffold": "S03",
+    "node": "reserve_paid",
+    "value": false,
+    "description": "Zablokuj możliwość rezerwowania towaru z opłaconego zamówienia.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 9,\n  \"message\": \"Zgłoszenie 'Nie rezerwuj towaru ze stanu Paid' jest bezpośrednią instrukcją blokady rezerwowania towaru z opłaconego zamówienia (Paid), co odpowiada intencji nr 9.\"\n}",
+      "prompt_tokens": 877,
+      "output_tokens": 72,
+      "seconds": 7.27,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S03_required",
+  "success": true
+}

@@ -1,0 +1,23 @@
+{
+  "ticket": "Nie pozwalaj składać wniosku o anulowanie na etapie przygotowania.",
+  "expected_case": "S07_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 21,
+    "message": "Zgłoszenie bezpośrednio odnosi się do wyłączenia możliwości anulowania zamówienia w trakcie jego przygotowania, co jest tożsame z intencją nr 21.",
+    "scaffold": "S07",
+    "node": "cancel_preparing",
+    "value": false,
+    "description": "Wyłącz możliwość zgłoszenia anulowania w czasie przygotowywania zamówienia.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 21,\n  \"message\": \"Zgłoszenie bezpośrednio odnosi się do wyłączenia możliwości anulowania zamówienia w trakcie jego przygotowania, co jest tożsame z intencją nr 21.\"\n}",
+      "prompt_tokens": 884,
+      "output_tokens": 64,
+      "seconds": 5.49,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S07_required",
+  "success": true
+}

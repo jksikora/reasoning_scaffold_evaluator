@@ -1,0 +1,23 @@
+{
+  "ticket": "Klient po przyjęciu zwrotu ma móc poprosić o potwierdzenie refundacji.",
+  "expected_case": "S09_compatible",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 25,
+    "message": "Zgłoszenie dotyczy możliwości zlecenia potwierdzenia refundacji po otrzymaniu zwrotu, co bezpośrednio odpowiada intencji nr 25 (Dodaj możliwość zlecenia potwierdzenia refundacji po odebraniu zwrotu).",
+    "scaffold": "S09",
+    "node": "refund_receipt_requested",
+    "value": true,
+    "description": "Dodaj możliwość zlecenia potwierdzenia refundacji po odebraniu zwrotu.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 25,\n  \"message\": \"Zgłoszenie dotyczy możliwości zlecenia potwierdzenia refundacji po otrzymaniu zwrotu, co bezpośrednio odpowiada intencji nr 25 (Dodaj możliwość zlecenia potwierdzenia refundacji po odebraniu zwrotu).\"\n}",
+      "prompt_tokens": 887,
+      "output_tokens": 79,
+      "seconds": 6.59,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S09_compatible",
+  "success": true
+}

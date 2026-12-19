@@ -1,0 +1,452 @@
+[
+  {
+    "id": "S01_compatible",
+    "scaffold": "S01",
+    "kind": "compatible",
+    "description": "Zgodna informacja",
+    "change": {
+      "id": "NEW_S01_compatible",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "express_requested",
+        "value": true
+      }
+    }
+  },
+  {
+    "id": "S01_inferred",
+    "scaffold": "S01",
+    "kind": "inferred",
+    "description": "Konflikt z odwoływalną hipotezą",
+    "change": {
+      "id": "NEW_S01_inferred",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "payment_confirmed",
+        "value": false
+      }
+    }
+  },
+  {
+    "id": "S01_required",
+    "scaffold": "S01",
+    "kind": "required",
+    "description": "Konflikt między wymaganiami",
+    "change": {
+      "id": "NEW_S01_required",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "ship_ready",
+        "value": false
+      }
+    }
+  },
+  {
+    "id": "S02_compatible",
+    "scaffold": "S02",
+    "kind": "compatible",
+    "description": "Zgodna informacja",
+    "change": {
+      "id": "NEW_S02_compatible",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "invoice_requested",
+        "value": true
+      }
+    }
+  },
+  {
+    "id": "S02_inferred",
+    "scaffold": "S02",
+    "kind": "inferred",
+    "description": "Konflikt z odwoływalną hipotezą",
+    "change": {
+      "id": "NEW_S02_inferred",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "risk_check_passed",
+        "value": false
+      }
+    }
+  },
+  {
+    "id": "S02_required",
+    "scaffold": "S02",
+    "kind": "required",
+    "description": "Konflikt między wymaganiami",
+    "change": {
+      "id": "NEW_S02_required",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "capture_authorized",
+        "value": false
+      }
+    }
+  },
+  {
+    "id": "S03_compatible",
+    "scaffold": "S03",
+    "kind": "compatible",
+    "description": "Zgodna informacja",
+    "change": {
+      "id": "NEW_S03_compatible",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "stock_check_requested",
+        "value": true
+      }
+    }
+  },
+  {
+    "id": "S03_inferred",
+    "scaffold": "S03",
+    "kind": "inferred",
+    "description": "Konflikt z odwoływalną hipotezą",
+    "change": {
+      "id": "NEW_S03_inferred",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "stock_missing",
+        "value": true
+      }
+    }
+  },
+  {
+    "id": "S03_required",
+    "scaffold": "S03",
+    "kind": "required",
+    "description": "Konflikt między wymaganiami",
+    "change": {
+      "id": "NEW_S03_required",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "reserve_paid",
+        "value": false
+      }
+    }
+  },
+  {
+    "id": "S04_compatible",
+    "scaffold": "S04",
+    "kind": "compatible",
+    "description": "Zgodna informacja",
+    "change": {
+      "id": "NEW_S04_compatible",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "restock_requested",
+        "value": true
+      }
+    }
+  },
+  {
+    "id": "S04_inferred",
+    "scaffold": "S04",
+    "kind": "inferred",
+    "description": "Konflikt z odwoływalną hipotezą",
+    "change": {
+      "id": "NEW_S04_inferred",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "supplier_confirmed",
+        "value": false
+      }
+    }
+  },
+  {
+    "id": "S04_required",
+    "scaffold": "S04",
+    "kind": "required",
+    "description": "Konflikt między wymaganiami",
+    "change": {
+      "id": "NEW_S04_required",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "restock_backorder",
+        "value": false
+      }
+    }
+  },
+  {
+    "id": "S05_compatible",
+    "scaffold": "S05",
+    "kind": "compatible",
+    "description": "Zgodna informacja",
+    "change": {
+      "id": "NEW_S05_compatible",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "packing_check_requested",
+        "value": true
+      }
+    }
+  },
+  {
+    "id": "S05_inferred",
+    "scaffold": "S05",
+    "kind": "inferred",
+    "description": "Konflikt z odwoływalną hipotezą",
+    "change": {
+      "id": "NEW_S05_inferred",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "packing_reverse_requested",
+        "value": true
+      }
+    }
+  },
+  {
+    "id": "S05_required",
+    "scaffold": "S05",
+    "kind": "required",
+    "description": "Konflikt między wymaganiami",
+    "change": {
+      "id": "NEW_S05_required",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "packing_started",
+        "value": false
+      }
+    }
+  },
+  {
+    "id": "S06_compatible",
+    "scaffold": "S06",
+    "kind": "compatible",
+    "description": "Zgodna informacja",
+    "change": {
+      "id": "NEW_S06_compatible",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "tracking_requested",
+        "value": true
+      }
+    }
+  },
+  {
+    "id": "S06_inferred",
+    "scaffold": "S06",
+    "kind": "inferred",
+    "description": "Konflikt z odwoływalną hipotezą",
+    "change": {
+      "id": "NEW_S06_inferred",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "delivery_reverse_requested",
+        "value": true
+      }
+    }
+  },
+  {
+    "id": "S06_required",
+    "scaffold": "S06",
+    "kind": "required",
+    "description": "Konflikt między wymaganiami",
+    "change": {
+      "id": "NEW_S06_required",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "tracking_ready",
+        "value": false
+      }
+    }
+  },
+  {
+    "id": "S07_compatible",
+    "scaffold": "S07",
+    "kind": "compatible",
+    "description": "Zgodna informacja",
+    "change": {
+      "id": "NEW_S07_compatible",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "cancellation_review_requested",
+        "value": true
+      }
+    }
+  },
+  {
+    "id": "S07_inferred",
+    "scaffold": "S07",
+    "kind": "inferred",
+    "description": "Konflikt z odwoływalną hipotezą",
+    "change": {
+      "id": "NEW_S07_inferred",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "cancellation_locked",
+        "value": true
+      }
+    }
+  },
+  {
+    "id": "S07_required",
+    "scaffold": "S07",
+    "kind": "required",
+    "description": "Konflikt między wymaganiami",
+    "change": {
+      "id": "NEW_S07_required",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "cancel_preparing",
+        "value": false
+      }
+    }
+  },
+  {
+    "id": "S08_compatible",
+    "scaffold": "S08",
+    "kind": "compatible",
+    "description": "Zgodna informacja",
+    "change": {
+      "id": "NEW_S08_compatible",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "return_label_requested",
+        "value": true
+      }
+    }
+  },
+  {
+    "id": "S08_inferred",
+    "scaffold": "S08",
+    "kind": "inferred",
+    "description": "Konflikt z odwoływalną hipotezą",
+    "change": {
+      "id": "NEW_S08_inferred",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "return_allowed",
+        "value": false
+      }
+    }
+  },
+  {
+    "id": "S08_required",
+    "scaffold": "S08",
+    "kind": "required",
+    "description": "Konflikt między wymaganiami",
+    "change": {
+      "id": "NEW_S08_required",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "return_delivered",
+        "value": false
+      }
+    }
+  },
+  {
+    "id": "S09_compatible",
+    "scaffold": "S09",
+    "kind": "compatible",
+    "description": "Zgodna informacja",
+    "change": {
+      "id": "NEW_S09_compatible",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "refund_receipt_requested",
+        "value": true
+      }
+    }
+  },
+  {
+    "id": "S09_inferred",
+    "scaffold": "S09",
+    "kind": "inferred",
+    "description": "Konflikt z odwoływalną hipotezą",
+    "change": {
+      "id": "NEW_S09_inferred",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "refund_hold",
+        "value": true
+      }
+    }
+  },
+  {
+    "id": "S09_required",
+    "scaffold": "S09",
+    "kind": "required",
+    "description": "Konflikt między wymaganiami",
+    "change": {
+      "id": "NEW_S09_required",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "refund_returned",
+        "value": false
+      }
+    }
+  },
+  {
+    "id": "S10_compatible",
+    "scaffold": "S10",
+    "kind": "compatible",
+    "description": "Zgodna informacja",
+    "change": {
+      "id": "NEW_S10_compatible",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "audit_review_requested",
+        "value": true
+      }
+    }
+  },
+  {
+    "id": "S10_inferred",
+    "scaffold": "S10",
+    "kind": "inferred",
+    "description": "Konflikt z odwoływalną hipotezą",
+    "change": {
+      "id": "NEW_S10_inferred",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "tracking_enabled",
+        "value": false
+      }
+    }
+  },
+  {
+    "id": "S10_required",
+    "scaffold": "S10",
+    "kind": "required",
+    "description": "Konflikt między wymaganiami",
+    "change": {
+      "id": "NEW_S10_required",
+      "status": "required",
+      "statement": {
+        "type": "fact",
+        "node": "invoice_issued",
+        "value": false
+      }
+    }
+  }
+]

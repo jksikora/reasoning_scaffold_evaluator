@@ -1,0 +1,23 @@
+{
+  "ticket": "Zgłoszono zmianę kolejności pakowania na odwrotną.",
+  "expected_case": "S05_inferred",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 14,
+    "message": "Zgłoszenie dotyczy zmiany kolejności pakowania, co bezpośrednio odpowiada intencji nr 14 dotyczącej odwrócenia kolejności pakowania i uruchomienia ścieżki poprawek.",
+    "scaffold": "S05",
+    "node": "packing_reverse_requested",
+    "value": true,
+    "description": "Zarejestruj prośbę o odwrócenie kolejności pakowania i uruchom przewidzianą dla takiego zgłoszenia ścieżkę poprawek.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 14,\n  \"message\": \"Zgłoszenie dotyczy zmiany kolejności pakowania, co bezpośrednio odpowiada intencji nr 14 dotyczącej odwrócenia kolejności pakowania i uruchomienia ścieżki poprawek.\"\n}",
+      "prompt_tokens": 884,
+      "output_tokens": 71,
+      "seconds": 4.55,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S05_inferred",
+  "success": true
+}

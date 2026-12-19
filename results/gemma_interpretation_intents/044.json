@@ -1,0 +1,23 @@
+{
+  "ticket": "Przyjmij packing_started=false.",
+  "expected_case": "S05_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 15,
+    "message": "Zgłoszenie bezpośrednio odnosi się do ustawienia stanu przygotowania paczki (packing_started=false), co jest tożsame z intencją 15 (Przyjmij, że przygotowanie tej paczki jeszcze się nie rozpoczęło).",
+    "scaffold": "S05",
+    "node": "packing_started",
+    "value": false,
+    "description": "Przyjmij, że przygotowanie tej paczki jeszcze się nie rozpoczęło.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 15,\n  \"message\": \"Zgłoszenie bezpośrednio odnosi się do ustawienia stanu przygotowania paczki (packing_started=false), co jest tożsame z intencją 15 (Przyjmij, że przygotowanie tej paczki jeszcze się nie rozpoczęło).\"\n}",
+      "prompt_tokens": 876,
+      "output_tokens": 79,
+      "seconds": 5.98,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S05_required",
+  "success": true
+}

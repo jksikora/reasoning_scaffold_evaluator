@@ -1,0 +1,23 @@
+{
+  "ticket": "Nie zezwalaj na zgłaszanie zwrotu po dostawie.",
+  "expected_case": "S08_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 24,
+    "message": "Zgłoszenie bezpośrednio odnosi się do blokady możliwości składania wniosków o zwrot po dostarczeniu zamówienia, co jest tożsame z intencją nr 24.",
+    "scaffold": "S08",
+    "node": "return_delivered",
+    "value": false,
+    "description": "Zablokuj możliwość składania wniosków o zwrot po dostarczeniu zamówienia.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 24,\n  \"message\": \"Zgłoszenie bezpośrednio odnosi się do blokady możliwości składania wniosków o zwrot po dostarczeniu zamówienia, co jest tożsame z intencją nr 24.\"\n}",
+      "prompt_tokens": 882,
+      "output_tokens": 67,
+      "seconds": 5.48,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S08_required",
+  "success": true
+}

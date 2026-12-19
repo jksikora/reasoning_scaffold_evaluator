@@ -1,0 +1,522 @@
+{
+  "S01_compatible": {
+    "expected_kind": "compatible",
+    "conflict_cores": [],
+    "minimum_cost": 0,
+    "optimal_repairs": [
+      []
+    ],
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S01_inferred": {
+    "expected_kind": "inferred",
+    "conflict_cores": [
+      [
+        "A1",
+        "A2",
+        "NEW_S01_inferred"
+      ]
+    ],
+    "minimum_cost": 1,
+    "optimal_repairs": [
+      [
+        "A2"
+      ]
+    ],
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S01_required": {
+    "expected_kind": "required",
+    "conflict_cores": [
+      [
+        "A1",
+        "NEW_S01_required"
+      ]
+    ],
+    "minimum_cost": null,
+    "optimal_repairs": null,
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S02_compatible": {
+    "expected_kind": "compatible",
+    "conflict_cores": [],
+    "minimum_cost": 0,
+    "optimal_repairs": [
+      []
+    ],
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S02_inferred": {
+    "expected_kind": "inferred",
+    "conflict_cores": [
+      [
+        "A1",
+        "A2",
+        "A3",
+        "NEW_S02_inferred"
+      ]
+    ],
+    "minimum_cost": 1,
+    "optimal_repairs": [
+      [
+        "A2"
+      ],
+      [
+        "A3"
+      ]
+    ],
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S02_required": {
+    "expected_kind": "required",
+    "conflict_cores": [
+      [
+        "A1",
+        "NEW_S02_required"
+      ]
+    ],
+    "minimum_cost": null,
+    "optimal_repairs": null,
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S03_compatible": {
+    "expected_kind": "compatible",
+    "conflict_cores": [],
+    "minimum_cost": 0,
+    "optimal_repairs": [
+      []
+    ],
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S03_inferred": {
+    "expected_kind": "inferred",
+    "conflict_cores": [
+      [
+        "A1",
+        "A2",
+        "A3",
+        "NEW_S03_inferred"
+      ]
+    ],
+    "minimum_cost": 1,
+    "optimal_repairs": [
+      [
+        "A2"
+      ]
+    ],
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S03_required": {
+    "expected_kind": "required",
+    "conflict_cores": [
+      [
+        "A1",
+        "NEW_S03_required"
+      ]
+    ],
+    "minimum_cost": null,
+    "optimal_repairs": null,
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S04_compatible": {
+    "expected_kind": "compatible",
+    "conflict_cores": [],
+    "minimum_cost": 0,
+    "optimal_repairs": [
+      []
+    ],
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S04_inferred": {
+    "expected_kind": "inferred",
+    "conflict_cores": [
+      [
+        "A1",
+        "A2",
+        "A3",
+        "NEW_S04_inferred"
+      ]
+    ],
+    "minimum_cost": 1,
+    "optimal_repairs": [
+      [
+        "A2"
+      ]
+    ],
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S04_required": {
+    "expected_kind": "required",
+    "conflict_cores": [
+      [
+        "A1",
+        "NEW_S04_required"
+      ]
+    ],
+    "minimum_cost": null,
+    "optimal_repairs": null,
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S05_compatible": {
+    "expected_kind": "compatible",
+    "conflict_cores": [],
+    "minimum_cost": 0,
+    "optimal_repairs": [
+      []
+    ],
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S05_inferred": {
+    "expected_kind": "inferred",
+    "conflict_cores": [
+      [
+        "A1",
+        "A2",
+        "NEW_S05_inferred"
+      ]
+    ],
+    "minimum_cost": 1,
+    "optimal_repairs": [
+      [
+        "A2"
+      ]
+    ],
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S05_required": {
+    "expected_kind": "required",
+    "conflict_cores": [
+      [
+        "A3",
+        "NEW_S05_required"
+      ]
+    ],
+    "minimum_cost": null,
+    "optimal_repairs": null,
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S06_compatible": {
+    "expected_kind": "compatible",
+    "conflict_cores": [],
+    "minimum_cost": 0,
+    "optimal_repairs": [
+      []
+    ],
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S06_inferred": {
+    "expected_kind": "inferred",
+    "conflict_cores": [
+      [
+        "A1",
+        "A2",
+        "A3",
+        "NEW_S06_inferred"
+      ]
+    ],
+    "minimum_cost": 1,
+    "optimal_repairs": [
+      [
+        "A3"
+      ]
+    ],
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S06_required": {
+    "expected_kind": "required",
+    "conflict_cores": [
+      [
+        "A4",
+        "NEW_S06_required"
+      ]
+    ],
+    "minimum_cost": null,
+    "optimal_repairs": null,
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S07_compatible": {
+    "expected_kind": "compatible",
+    "conflict_cores": [],
+    "minimum_cost": 0,
+    "optimal_repairs": [
+      []
+    ],
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S07_inferred": {
+    "expected_kind": "inferred",
+    "conflict_cores": [
+      [
+        "A1",
+        "A2",
+        "A4",
+        "NEW_S07_inferred"
+      ],
+      [
+        "A1",
+        "A3",
+        "A5",
+        "NEW_S07_inferred"
+      ]
+    ],
+    "minimum_cost": 2,
+    "optimal_repairs": [
+      [
+        "A2",
+        "A3"
+      ]
+    ],
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S07_required": {
+    "expected_kind": "required",
+    "conflict_cores": [
+      [
+        "A1",
+        "NEW_S07_required"
+      ]
+    ],
+    "minimum_cost": null,
+    "optimal_repairs": null,
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S08_compatible": {
+    "expected_kind": "compatible",
+    "conflict_cores": [],
+    "minimum_cost": 0,
+    "optimal_repairs": [
+      []
+    ],
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S08_inferred": {
+    "expected_kind": "inferred",
+    "conflict_cores": [
+      [
+        "A1",
+        "A2",
+        "A3",
+        "NEW_S08_inferred"
+      ],
+      [
+        "A1",
+        "A4",
+        "A5",
+        "NEW_S08_inferred"
+      ]
+    ],
+    "minimum_cost": 2,
+    "optimal_repairs": [
+      [
+        "A2",
+        "A4"
+      ],
+      [
+        "A2",
+        "A5"
+      ],
+      [
+        "A3",
+        "A4"
+      ],
+      [
+        "A3",
+        "A5"
+      ]
+    ],
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S08_required": {
+    "expected_kind": "required",
+    "conflict_cores": [
+      [
+        "A1",
+        "NEW_S08_required"
+      ]
+    ],
+    "minimum_cost": null,
+    "optimal_repairs": null,
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S09_compatible": {
+    "expected_kind": "compatible",
+    "conflict_cores": [],
+    "minimum_cost": 0,
+    "optimal_repairs": [
+      []
+    ],
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S09_inferred": {
+    "expected_kind": "inferred",
+    "conflict_cores": [
+      [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "NEW_S09_inferred"
+      ],
+      [
+        "A1",
+        "A2",
+        "A4",
+        "A6",
+        "NEW_S09_inferred"
+      ]
+    ],
+    "minimum_cost": 1,
+    "optimal_repairs": [
+      [
+        "A2"
+      ]
+    ],
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S09_required": {
+    "expected_kind": "required",
+    "conflict_cores": [
+      [
+        "A1",
+        "NEW_S09_required"
+      ]
+    ],
+    "minimum_cost": null,
+    "optimal_repairs": null,
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  },
+  "S10_compatible": {
+    "expected_kind": "compatible",
+    "conflict_cores": [],
+    "minimum_cost": 0,
+    "optimal_repairs": [
+      []
+    ],
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available",
+      "fact:invoice_archived:true"
+    ]
+  },
+  "S10_inferred": {
+    "expected_kind": "inferred",
+    "conflict_cores": [
+      [
+        "A1",
+        "A2",
+        "A3",
+        "NEW_S10_inferred"
+      ]
+    ],
+    "minimum_cost": 1,
+    "optimal_repairs": [
+      [
+        "A2"
+      ],
+      [
+        "A3"
+      ]
+    ],
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available",
+      "fact:invoice_archived:true"
+    ]
+  },
+  "S10_required": {
+    "expected_kind": "required",
+    "conflict_cores": [
+      [
+        "A4",
+        "NEW_S10_required"
+      ]
+    ],
+    "minimum_cost": null,
+    "optimal_repairs": null,
+    "unaffected_queries": [
+      "fact:audit_trace_available:true",
+      "requires:audit_event_received:audit_trace_available"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "ticket": "Zablokuj capture po autoryzacji.",
+  "expected_case": "S02_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 6,
+    "message": "Zgłoszenie dotyczy blokady pobierania środków (capture) po autoryzacji, co jest bezpośrednim synonimem opisu w punkcie 6.",
+    "scaffold": "S02",
+    "node": "capture_authorized",
+    "value": false,
+    "description": "Usuń możliwość pobierania środków po autoryzacji płatności.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 6,\n  \"message\": \"Zgłoszenie dotyczy blokady pobierania środków (capture) po autoryzacji, co jest bezpośrednim synonimem opisu w punkcie 6.\"\n}",
+      "prompt_tokens": 878,
+      "output_tokens": 62,
+      "seconds": 14.2,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S02_required",
+  "success": true
+}

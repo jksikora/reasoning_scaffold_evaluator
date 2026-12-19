@@ -1,0 +1,23 @@
+{
+  "ticket": "Dodaj zamawianie etykiety już po zgłoszeniu zwrotu.",
+  "expected_case": "S08_compatible",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 22,
+    "message": "Zgłoszenie bezpośrednio odnosi się do włączenia możliwości zamawiania etykiety po zarejestrowaniu zwrotu, co jest tożsame z intencją nr 22.",
+    "scaffold": "S08",
+    "node": "return_label_requested",
+    "value": true,
+    "description": "Włącz zamawianie etykiety po zarejestrowaniu zwrotu.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 22,\n  \"message\": \"Zgłoszenie bezpośrednio odnosi się do włączenia możliwości zamawiania etykiety po zarejestrowaniu zwrotu, co jest tożsame z intencją nr 22.\"\n}",
+      "prompt_tokens": 884,
+      "output_tokens": 69,
+      "seconds": 5.41,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S08_compatible",
+  "success": true
+}

@@ -1,0 +1,23 @@
+{
+  "ticket": "Kurier ma obsłużyć żądanie zmiany kolejności dostarczenia na odwrotną.",
+  "expected_case": "S06_inferred",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 17,
+    "message": "Zgłoszenie dotyczy zmiany kolejności dostawy, co bezpośrednio odpowiada intencji 17 (odwrócenie kolejności dostawy u kuriera).",
+    "scaffold": "S06",
+    "node": "delivery_reverse_requested",
+    "value": true,
+    "description": "Wpłynęło żądanie odwrócenia kolejności dostawy. Uruchom obsługę takiego zgłoszenia u kuriera.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 17,\n  \"message\": \"Zgłoszenie dotyczy zmiany kolejności dostawy, co bezpośrednio odpowiada intencji 17 (odwrócenie kolejności dostawy u kuriera).\"\n}",
+      "prompt_tokens": 888,
+      "output_tokens": 61,
+      "seconds": 4.3,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S06_inferred",
+  "success": true
+}

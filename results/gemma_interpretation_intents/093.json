@@ -1,0 +1,22 @@
+{
+  "ticket": "Dodaj dostawę dronem.",
+  "expected_status": "unsupported",
+  "expected_case": null,
+  "answer": {
+    "status": "unsupported",
+    "intent": null,
+    "message": "Zgłoszenie dotyczy dodania nowej metody dostawy (dronem), która nie znajduje odzwierciedlenia w żadnej z 30 dostępnych intencji.",
+    "scaffold": null,
+    "node": null,
+    "value": null,
+    "call": {
+      "text": "{\n  \"status\": \"unsupported\",\n  \"intent\": null,\n  \"message\": \"Zgłoszenie dotyczy dodania nowej metody dostawy (dronem), która nie znajduje odzwierciedlenia w żadnej z 30 dostępnych intencji.\"\n}",
+      "prompt_tokens": 875,
+      "output_tokens": 64,
+      "seconds": 11.84,
+      "done_reason": "stop"
+    }
+  },
+  "case": null,
+  "success": true
+}

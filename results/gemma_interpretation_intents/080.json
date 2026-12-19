@@ -1,0 +1,23 @@
+{
+  "ticket": "Nie pozwalaj zgłaszać refundacji dla odebranego zwrotu.",
+  "expected_case": "S09_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 27,
+    "message": "Zgłoszenie bezpośrednio odnosi się do wyłączenia możliwości zgłaszania refundacji po odebraniu zwrotu, co jest tożsame z intencją nr 27.",
+    "scaffold": "S09",
+    "node": "refund_returned",
+    "value": false,
+    "description": "Wyłącz możliwość zgłaszania refundacji po odebraniu zwrotu.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 27,\n  \"message\": \"Zgłoszenie bezpośrednio odnosi się do wyłączenia możliwości zgłaszania refundacji po odebraniu zwrotu, co jest tożsame z intencją nr 27.\"\n}",
+      "prompt_tokens": 885,
+      "output_tokens": 67,
+      "seconds": 4.47,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S09_required",
+  "success": true
+}

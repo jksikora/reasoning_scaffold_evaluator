@@ -1,0 +1,23 @@
+{
+  "ticket": "Uruchom szybką wysyłkę paczki gotowej do nadania.",
+  "expected_case": "S01_compatible",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 1,
+    "message": "Zgłoszenie dotyczy aktywacji obsługi ekspresowej wysyłki dla gotowej paczki, co jest bezpośrednią parafrazą intencji nr 1.",
+    "scaffold": "S01",
+    "node": "express_requested",
+    "value": true,
+    "description": "Proszę włączyć obsługę ekspresowej wysyłki gotowej paczki.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 1,\n  \"message\": \"Zgłoszenie dotyczy aktywacji obsługi ekspresowej wysyłki dla gotowej paczki, co jest bezpośrednią parafrazą intencji nr 1.\"\n}",
+      "prompt_tokens": 884,
+      "output_tokens": 61,
+      "seconds": 13.25,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S01_compatible",
+  "success": true
+}

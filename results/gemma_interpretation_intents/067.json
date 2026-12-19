@@ -1,0 +1,23 @@
+{
+  "ticket": "Zwrot nie został zaakceptowany, obsłuż odrzucenie.",
+  "expected_case": "S08_inferred",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 23,
+    "message": "Zgłoszenie bezpośrednio odnosi się do odrzucenia zwrotu, co jest tożsame z procedurą rejestracji odmowy opisaną w punkcie 23.",
+    "scaffold": "S08",
+    "node": "return_allowed",
+    "value": false,
+    "description": "Zwrot nie uzyskał akceptacji. Zastosuj przewidzianą procedurę rejestracji odmowy.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 23,\n  \"message\": \"Zgłoszenie bezpośrednio odnosi się do odrzucenia zwrotu, co jest tożsame z procedurą rejestracji odmowy opisaną w punkcie 23.\"\n}",
+      "prompt_tokens": 882,
+      "output_tokens": 68,
+      "seconds": 5.93,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S08_inferred",
+  "success": true
+}

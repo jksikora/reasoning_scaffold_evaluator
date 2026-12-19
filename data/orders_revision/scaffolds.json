@@ -1,0 +1,1069 @@
+[
+  {
+    "id": "S01",
+    "title": "Płatność przed wysyłką",
+    "nodes": [
+      "audit_event_received",
+      "audit_recorded",
+      "audit_trace_available",
+      "express_requested",
+      "express_requested_queued",
+      "invoice_ready",
+      "payment_confirmed",
+      "ship_ready"
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "status": "required",
+        "statement": {
+          "type": "fact",
+          "node": "ship_ready",
+          "value": true
+        }
+      },
+      {
+        "id": "A2",
+        "status": "inferred",
+        "statement": {
+          "type": "requires",
+          "from": "ship_ready",
+          "to": "payment_confirmed"
+        }
+      },
+      {
+        "id": "A3",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "payment_confirmed",
+          "to": "invoice_ready"
+        }
+      },
+      {
+        "id": "A90",
+        "status": "required",
+        "statement": {
+          "type": "fact",
+          "node": "audit_event_received",
+          "value": true
+        }
+      },
+      {
+        "id": "A91",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "audit_event_received",
+          "to": "audit_recorded"
+        }
+      },
+      {
+        "id": "A92",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "audit_recorded",
+          "to": "audit_trace_available"
+        }
+      },
+      {
+        "id": "A80",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "express_requested",
+          "to": "express_requested_queued"
+        }
+      }
+    ],
+    "layout": {
+      "ship_ready": [
+        0.15,
+        0.8
+      ],
+      "payment_confirmed": [
+        0.5,
+        0.8
+      ],
+      "invoice_ready": [
+        0.85,
+        0.8
+      ]
+    }
+  },
+  {
+    "id": "S02",
+    "title": "Autoryzacja i kontrola ryzyka",
+    "nodes": [
+      "audit_event_received",
+      "audit_recorded",
+      "audit_trace_available",
+      "authorization_valid",
+      "capture_authorized",
+      "invoice_requested",
+      "invoice_requested_queued",
+      "risk_check_passed"
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "status": "required",
+        "statement": {
+          "type": "fact",
+          "node": "capture_authorized",
+          "value": true
+        }
+      },
+      {
+        "id": "A2",
+        "status": "inferred",
+        "statement": {
+          "type": "requires",
+          "from": "capture_authorized",
+          "to": "authorization_valid"
+        }
+      },
+      {
+        "id": "A3",
+        "status": "inferred",
+        "statement": {
+          "type": "requires",
+          "from": "authorization_valid",
+          "to": "risk_check_passed"
+        }
+      },
+      {
+        "id": "A90",
+        "status": "required",
+        "statement": {
+          "type": "fact",
+          "node": "audit_event_received",
+          "value": true
+        }
+      },
+      {
+        "id": "A91",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "audit_event_received",
+          "to": "audit_recorded"
+        }
+      },
+      {
+        "id": "A92",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "audit_recorded",
+          "to": "audit_trace_available"
+        }
+      },
+      {
+        "id": "A80",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "invoice_requested",
+          "to": "invoice_requested_queued"
+        }
+      }
+    ],
+    "layout": {
+      "capture_authorized": [
+        0.15,
+        0.8
+      ],
+      "authorization_valid": [
+        0.5,
+        0.8
+      ],
+      "risk_check_passed": [
+        0.85,
+        0.8
+      ]
+    }
+  },
+  {
+    "id": "S03",
+    "title": "Dostępność zapasów",
+    "nodes": [
+      "audit_event_received",
+      "audit_recorded",
+      "audit_trace_available",
+      "reserve_paid",
+      "stock_available",
+      "stock_check_requested",
+      "stock_check_requested_queued",
+      "stock_missing"
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "status": "required",
+        "statement": {
+          "type": "fact",
+          "node": "reserve_paid",
+          "value": true
+        }
+      },
+      {
+        "id": "A2",
+        "status": "inferred",
+        "statement": {
+          "type": "requires",
+          "from": "reserve_paid",
+          "to": "stock_available"
+        }
+      },
+      {
+        "id": "A3",
+        "status": "required",
+        "statement": {
+          "type": "excludes",
+          "from": "stock_available",
+          "to": "stock_missing"
+        }
+      },
+      {
+        "id": "A90",
+        "status": "required",
+        "statement": {
+          "type": "fact",
+          "node": "audit_event_received",
+          "value": true
+        }
+      },
+      {
+        "id": "A91",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "audit_event_received",
+          "to": "audit_recorded"
+        }
+      },
+      {
+        "id": "A92",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "audit_recorded",
+          "to": "audit_trace_available"
+        }
+      },
+      {
+        "id": "A80",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "stock_check_requested",
+          "to": "stock_check_requested_queued"
+        }
+      }
+    ],
+    "layout": {
+      "reserve_paid": [
+        0.15,
+        0.8
+      ],
+      "stock_available": [
+        0.5,
+        0.8
+      ],
+      "stock_missing": [
+        0.85,
+        0.8
+      ]
+    }
+  },
+  {
+    "id": "S04",
+    "title": "Uzupełnienie zapasów",
+    "nodes": [
+      "audit_event_received",
+      "audit_recorded",
+      "audit_trace_available",
+      "restock_backorder",
+      "restock_requested",
+      "restock_requested_queued",
+      "supplier_confirmed",
+      "warehouse_ready"
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "status": "required",
+        "statement": {
+          "type": "fact",
+          "node": "restock_backorder",
+          "value": true
+        }
+      },
+      {
+        "id": "A2",
+        "status": "inferred",
+        "statement": {
+          "type": "requires",
+          "from": "restock_backorder",
+          "to": "warehouse_ready"
+        }
+      },
+      {
+        "id": "A3",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "warehouse_ready",
+          "to": "supplier_confirmed"
+        }
+      },
+      {
+        "id": "A90",
+        "status": "required",
+        "statement": {
+          "type": "fact",
+          "node": "audit_event_received",
+          "value": true
+        }
+      },
+      {
+        "id": "A91",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "audit_event_received",
+          "to": "audit_recorded"
+        }
+      },
+      {
+        "id": "A92",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "audit_recorded",
+          "to": "audit_trace_available"
+        }
+      },
+      {
+        "id": "A80",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "restock_requested",
+          "to": "restock_requested_queued"
+        }
+      }
+    ],
+    "layout": {
+      "restock_backorder": [
+        0.15,
+        0.8
+      ],
+      "warehouse_ready": [
+        0.5,
+        0.8
+      ],
+      "supplier_confirmed": [
+        0.85,
+        0.8
+      ]
+    }
+  },
+  {
+    "id": "S05",
+    "title": "Kolejność przygotowania i pakowania",
+    "nodes": [
+      "audit_event_received",
+      "audit_recorded",
+      "audit_trace_available",
+      "milestone_Packed",
+      "milestone_Preparing",
+      "packing_check_requested",
+      "packing_check_requested_queued",
+      "packing_reverse_requested",
+      "packing_started"
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "status": "required",
+        "statement": {
+          "type": "precedes",
+          "from": "milestone_Preparing",
+          "to": "milestone_Packed"
+        }
+      },
+      {
+        "id": "A2",
+        "status": "inferred",
+        "statement": {
+          "type": "precedes",
+          "from": "milestone_Packed",
+          "to": "milestone_Preparing",
+          "when": "packing_reverse_requested"
+        }
+      },
+      {
+        "id": "A3",
+        "status": "required",
+        "statement": {
+          "type": "fact",
+          "node": "packing_started",
+          "value": true
+        }
+      },
+      {
+        "id": "A90",
+        "status": "required",
+        "statement": {
+          "type": "fact",
+          "node": "audit_event_received",
+          "value": true
+        }
+      },
+      {
+        "id": "A91",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "audit_event_received",
+          "to": "audit_recorded"
+        }
+      },
+      {
+        "id": "A92",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "audit_recorded",
+          "to": "audit_trace_available"
+        }
+      },
+      {
+        "id": "A80",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "packing_check_requested",
+          "to": "packing_check_requested_queued"
+        }
+      }
+    ],
+    "layout": {
+      "milestone_Preparing": [
+        0.25,
+        0.8
+      ],
+      "milestone_Packed": [
+        0.75,
+        0.8
+      ],
+      "packing_reverse_requested": [
+        0.25,
+        0.48
+      ],
+      "packing_started": [
+        0.75,
+        0.48
+      ]
+    }
+  },
+  {
+    "id": "S06",
+    "title": "Kolejność dostawy",
+    "nodes": [
+      "audit_event_received",
+      "audit_recorded",
+      "audit_trace_available",
+      "delivery_reverse_requested",
+      "milestone_Delivered",
+      "milestone_OutForDelivery",
+      "milestone_Shipped",
+      "tracking_ready",
+      "tracking_requested",
+      "tracking_requested_queued"
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "status": "required",
+        "statement": {
+          "type": "precedes",
+          "from": "milestone_Shipped",
+          "to": "milestone_OutForDelivery"
+        }
+      },
+      {
+        "id": "A2",
+        "status": "required",
+        "statement": {
+          "type": "precedes",
+          "from": "milestone_OutForDelivery",
+          "to": "milestone_Delivered"
+        }
+      },
+      {
+        "id": "A3",
+        "status": "inferred",
+        "statement": {
+          "type": "precedes",
+          "from": "milestone_Delivered",
+          "to": "milestone_Shipped",
+          "when": "delivery_reverse_requested"
+        }
+      },
+      {
+        "id": "A4",
+        "status": "required",
+        "statement": {
+          "type": "fact",
+          "node": "tracking_ready",
+          "value": true
+        }
+      },
+      {
+        "id": "A90",
+        "status": "required",
+        "statement": {
+          "type": "fact",
+          "node": "audit_event_received",
+          "value": true
+        }
+      },
+      {
+        "id": "A91",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "audit_event_received",
+          "to": "audit_recorded"
+        }
+      },
+      {
+        "id": "A92",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "audit_recorded",
+          "to": "audit_trace_available"
+        }
+      },
+      {
+        "id": "A80",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "tracking_requested",
+          "to": "tracking_requested_queued"
+        }
+      }
+    ],
+    "layout": {
+      "milestone_Shipped": [
+        0.12,
+        0.86
+      ],
+      "milestone_OutForDelivery": [
+        0.5,
+        0.62
+      ],
+      "milestone_Delivered": [
+        0.88,
+        0.86
+      ],
+      "delivery_reverse_requested": [
+        0.25,
+        0.4
+      ],
+      "tracking_ready": [
+        0.75,
+        0.4
+      ]
+    }
+  },
+  {
+    "id": "S07",
+    "title": "Anulowanie: dwa równoczesne konflikty",
+    "nodes": [
+      "audit_event_received",
+      "audit_recorded",
+      "audit_trace_available",
+      "cancel_preparing",
+      "cancellation_locked",
+      "cancellation_review_requested",
+      "cancellation_review_requested_queued",
+      "payment_reversible",
+      "stock_releasable"
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "status": "required",
+        "statement": {
+          "type": "fact",
+          "node": "cancel_preparing",
+          "value": true
+        }
+      },
+      {
+        "id": "A2",
+        "status": "inferred",
+        "statement": {
+          "type": "requires",
+          "from": "cancel_preparing",
+          "to": "payment_reversible"
+        }
+      },
+      {
+        "id": "A3",
+        "status": "inferred",
+        "statement": {
+          "type": "requires",
+          "from": "cancel_preparing",
+          "to": "stock_releasable"
+        }
+      },
+      {
+        "id": "A4",
+        "status": "required",
+        "statement": {
+          "type": "excludes",
+          "from": "payment_reversible",
+          "to": "cancellation_locked"
+        }
+      },
+      {
+        "id": "A5",
+        "status": "required",
+        "statement": {
+          "type": "excludes",
+          "from": "stock_releasable",
+          "to": "cancellation_locked"
+        }
+      },
+      {
+        "id": "A90",
+        "status": "required",
+        "statement": {
+          "type": "fact",
+          "node": "audit_event_received",
+          "value": true
+        }
+      },
+      {
+        "id": "A91",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "audit_event_received",
+          "to": "audit_recorded"
+        }
+      },
+      {
+        "id": "A92",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "audit_recorded",
+          "to": "audit_trace_available"
+        }
+      },
+      {
+        "id": "A80",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "cancellation_review_requested",
+          "to": "cancellation_review_requested_queued"
+        }
+      }
+    ],
+    "layout": {
+      "cancel_preparing": [
+        0.5,
+        0.9
+      ],
+      "payment_reversible": [
+        0.2,
+        0.65
+      ],
+      "stock_releasable": [
+        0.8,
+        0.65
+      ],
+      "cancellation_locked": [
+        0.5,
+        0.4
+      ]
+    }
+  },
+  {
+    "id": "S08",
+    "title": "Zwrot: alternatywne ścieżki uzasadnienia",
+    "nodes": [
+      "audit_event_received",
+      "audit_recorded",
+      "audit_trace_available",
+      "receipt_valid",
+      "return_allowed",
+      "return_delivered",
+      "return_label_requested",
+      "return_label_requested_queued",
+      "return_window_open"
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "status": "required",
+        "statement": {
+          "type": "fact",
+          "node": "return_delivered",
+          "value": true
+        }
+      },
+      {
+        "id": "A2",
+        "status": "inferred",
+        "statement": {
+          "type": "requires",
+          "from": "return_delivered",
+          "to": "return_window_open"
+        }
+      },
+      {
+        "id": "A3",
+        "status": "inferred",
+        "statement": {
+          "type": "requires",
+          "from": "return_window_open",
+          "to": "return_allowed"
+        }
+      },
+      {
+        "id": "A4",
+        "status": "inferred",
+        "statement": {
+          "type": "requires",
+          "from": "return_delivered",
+          "to": "receipt_valid"
+        }
+      },
+      {
+        "id": "A5",
+        "status": "inferred",
+        "statement": {
+          "type": "requires",
+          "from": "receipt_valid",
+          "to": "return_allowed"
+        }
+      },
+      {
+        "id": "A90",
+        "status": "required",
+        "statement": {
+          "type": "fact",
+          "node": "audit_event_received",
+          "value": true
+        }
+      },
+      {
+        "id": "A91",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "audit_event_received",
+          "to": "audit_recorded"
+        }
+      },
+      {
+        "id": "A92",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "audit_recorded",
+          "to": "audit_trace_available"
+        }
+      },
+      {
+        "id": "A80",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "return_label_requested",
+          "to": "return_label_requested_queued"
+        }
+      }
+    ],
+    "layout": {
+      "return_delivered": [
+        0.5,
+        0.9
+      ],
+      "return_window_open": [
+        0.2,
+        0.65
+      ],
+      "receipt_valid": [
+        0.8,
+        0.65
+      ],
+      "return_allowed": [
+        0.5,
+        0.4
+      ]
+    }
+  },
+  {
+    "id": "S09",
+    "title": "Refundacja: wspólna przyczyna dwóch konfliktów",
+    "nodes": [
+      "audit_event_received",
+      "audit_recorded",
+      "audit_trace_available",
+      "funds_available",
+      "refund_authorized",
+      "refund_hold",
+      "refund_receipt_requested",
+      "refund_receipt_requested_queued",
+      "refund_returned",
+      "settlement_available"
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "status": "required",
+        "statement": {
+          "type": "fact",
+          "node": "refund_returned",
+          "value": true
+        }
+      },
+      {
+        "id": "A2",
+        "status": "inferred",
+        "statement": {
+          "type": "requires",
+          "from": "refund_returned",
+          "to": "refund_authorized"
+        }
+      },
+      {
+        "id": "A3",
+        "status": "inferred",
+        "statement": {
+          "type": "requires",
+          "from": "refund_authorized",
+          "to": "funds_available"
+        }
+      },
+      {
+        "id": "A4",
+        "status": "inferred",
+        "statement": {
+          "type": "requires",
+          "from": "refund_authorized",
+          "to": "settlement_available"
+        }
+      },
+      {
+        "id": "A5",
+        "status": "required",
+        "statement": {
+          "type": "excludes",
+          "from": "funds_available",
+          "to": "refund_hold"
+        }
+      },
+      {
+        "id": "A6",
+        "status": "required",
+        "statement": {
+          "type": "excludes",
+          "from": "settlement_available",
+          "to": "refund_hold"
+        }
+      },
+      {
+        "id": "A90",
+        "status": "required",
+        "statement": {
+          "type": "fact",
+          "node": "audit_event_received",
+          "value": true
+        }
+      },
+      {
+        "id": "A91",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "audit_event_received",
+          "to": "audit_recorded"
+        }
+      },
+      {
+        "id": "A92",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "audit_recorded",
+          "to": "audit_trace_available"
+        }
+      },
+      {
+        "id": "A80",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "refund_receipt_requested",
+          "to": "refund_receipt_requested_queued"
+        }
+      }
+    ],
+    "layout": {
+      "refund_returned": [
+        0.5,
+        0.94
+      ],
+      "refund_authorized": [
+        0.5,
+        0.75
+      ],
+      "funds_available": [
+        0.18,
+        0.55
+      ],
+      "settlement_available": [
+        0.82,
+        0.55
+      ],
+      "refund_hold": [
+        0.5,
+        0.35
+      ]
+    }
+  },
+  {
+    "id": "S10",
+    "title": "Niezależna gałąź fakturowania",
+    "nodes": [
+      "audit_event_received",
+      "audit_recorded",
+      "audit_review_requested",
+      "audit_review_requested_queued",
+      "audit_trace_available",
+      "carrier_booked",
+      "dispatch_packed",
+      "invoice_archived",
+      "invoice_issued",
+      "tracking_enabled"
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "status": "required",
+        "statement": {
+          "type": "fact",
+          "node": "dispatch_packed",
+          "value": true
+        }
+      },
+      {
+        "id": "A2",
+        "status": "inferred",
+        "statement": {
+          "type": "requires",
+          "from": "dispatch_packed",
+          "to": "carrier_booked"
+        }
+      },
+      {
+        "id": "A3",
+        "status": "inferred",
+        "statement": {
+          "type": "requires",
+          "from": "carrier_booked",
+          "to": "tracking_enabled"
+        }
+      },
+      {
+        "id": "A4",
+        "status": "required",
+        "statement": {
+          "type": "fact",
+          "node": "invoice_issued",
+          "value": true
+        }
+      },
+      {
+        "id": "A5",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "invoice_issued",
+          "to": "invoice_archived"
+        }
+      },
+      {
+        "id": "A90",
+        "status": "required",
+        "statement": {
+          "type": "fact",
+          "node": "audit_event_received",
+          "value": true
+        }
+      },
+      {
+        "id": "A91",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "audit_event_received",
+          "to": "audit_recorded"
+        }
+      },
+      {
+        "id": "A92",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "audit_recorded",
+          "to": "audit_trace_available"
+        }
+      },
+      {
+        "id": "A80",
+        "status": "required",
+        "statement": {
+          "type": "requires",
+          "from": "audit_review_requested",
+          "to": "audit_review_requested_queued"
+        }
+      }
+    ],
+    "layout": {
+      "dispatch_packed": [
+        0.15,
+        0.84
+      ],
+      "carrier_booked": [
+        0.5,
+        0.84
+      ],
+      "tracking_enabled": [
+        0.85,
+        0.84
+      ],
+      "invoice_issued": [
+        0.25,
+        0.45
+      ],
+      "invoice_archived": [
+        0.75,
+        0.45
+      ]
+    }
+  }
+]

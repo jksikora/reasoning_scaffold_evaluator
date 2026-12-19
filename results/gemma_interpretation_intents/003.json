@@ -1,0 +1,23 @@
+{
+  "ticket": "Wysyłka ma działać za pobraniem, bez potwierdzenia wpłaty.",
+  "expected_case": "S01_inferred",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 2,
+    "message": "Zgłoszenie bezpośrednio odnosi się do zmiany trybu wysyłki na pobranie w sytuacji braku potwierdzenia płatności, co jest tożsame z opisem w punkcie 2.",
+    "scaffold": "S01",
+    "node": "payment_confirmed",
+    "value": false,
+    "description": "W tym procesie nie otrzymujemy potwierdzenia płatności. Przystosuj wysyłkę do obsługi pobrania.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 2,\n  \"message\": \"Zgłoszenie bezpośrednio odnosi się do zmiany trybu wysyłki na pobranie w sytuacji braku potwierdzenia płatności, co jest tożsame z opisem w punkcie 2.\"\n}",
+      "prompt_tokens": 887,
+      "output_tokens": 70,
+      "seconds": 14.31,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S01_inferred",
+  "success": true
+}

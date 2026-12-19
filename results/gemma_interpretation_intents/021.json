@@ -1,0 +1,23 @@
+{
+  "ticket": "Towaru brakuje, uwzględnij to przy tworzeniu zamówienia.",
+  "expected_case": "S03_inferred",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 8,
+    "message": "Zgłoszenie dotyczy braku towaru i prośby o uwzględnienie tej informacji na etapie rejestracji/tworzenia zamówienia, co bezpośrednio odpowiada intencji nr 8.",
+    "scaffold": "S03",
+    "node": "stock_missing",
+    "value": true,
+    "description": "Zgłaszam brak towaru. Włącz obsługę braków już przy rejestracji zamówienia.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 8,\n  \"message\": \"Zgłoszenie dotyczy braku towaru i prośby o uwzględnienie tej informacji na etapie rejestracji/tworzenia zamówienia, co bezpośrednio odpowiada intencji nr 8.\"\n}",
+      "prompt_tokens": 882,
+      "output_tokens": 69,
+      "seconds": 7.62,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S03_inferred",
+  "success": true
+}

@@ -1,0 +1,23 @@
+{
+  "ticket": "Zablokuj możliwość zajęcia zapasów po zapłacie.",
+  "expected_case": "S03_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 9,
+    "message": "Zgłoszenie dotyczy blokady rezerwowania towaru z opłaconego zamówienia, co jest bezpośrednim synonimem 'zablokowania możliwości zajęcia zapasów po zapłacie'.",
+    "scaffold": "S03",
+    "node": "reserve_paid",
+    "value": false,
+    "description": "Zablokuj możliwość rezerwowania towaru z opłaconego zamówienia.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 9,\n  \"message\": \"Zgłoszenie dotyczy blokady rezerwowania towaru z opłaconego zamówienia, co jest bezpośrednim synonimem 'zablokowania możliwości zajęcia zapasów po zapłacie'.\"\n}",
+      "prompt_tokens": 882,
+      "output_tokens": 69,
+      "seconds": 9.73,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S03_required",
+  "success": true
+}
