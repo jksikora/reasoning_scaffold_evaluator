@@ -1,0 +1,23 @@
+{
+  "ticket": "Pakowalnia ma móc zlecić kontrolę gotowej paczki.",
+  "expected_case": "S05_compatible",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 13,
+    "message": "Zgłoszenie dotyczy dodania możliwości kontroli paczki przez pakowalnię, co bezpośrednio odpowiada intencji nr 13 (Dodaj obsługę kontroli paczki przez pakowalnię po zakończeniu pakowania).",
+    "scaffold": "S05",
+    "node": "packing_check_requested",
+    "value": true,
+    "description": "Dodaj obsługę kontroli paczki przez pakowalnię po zakończeniu pakowania.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 13,\n  \"message\": \"Zgłoszenie dotyczy dodania możliwości kontroli paczki przez pakowalnię, co bezpośrednio odpowiada intencji nr 13 (Dodaj obsługę kontroli paczki przez pakowalnię po zakończeniu pakowania).\"\n}",
+      "prompt_tokens": 881,
+      "output_tokens": 74,
+      "seconds": 5.68,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S05_compatible",
+  "success": true
+}

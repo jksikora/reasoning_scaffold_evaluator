@@ -1,0 +1,23 @@
+{
+  "ticket": "Zabroń anulowania w stanie Preparing.",
+  "expected_case": "S07_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 21,
+    "message": "Zgłoszenie 'Zabroń anulowania w stanie Preparing' jest bezpośrednią instrukcją wyłączenia możliwości anulowania podczas przygotowywania zamówienia, co odpowiada intencji nr 21.",
+    "scaffold": "S07",
+    "node": "cancel_preparing",
+    "value": false,
+    "description": "Wyłącz możliwość zgłoszenia anulowania w czasie przygotowywania zamówienia.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 21,\n  \"message\": \"Zgłoszenie 'Zabroń anulowania w stanie Preparing' jest bezpośrednią instrukcją wyłączenia możliwości anulowania podczas przygotowywania zamówienia, co odpowiada intencji nr 21.\"\n}",
+      "prompt_tokens": 877,
+      "output_tokens": 71,
+      "seconds": 6.06,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S07_required",
+  "success": true
+}

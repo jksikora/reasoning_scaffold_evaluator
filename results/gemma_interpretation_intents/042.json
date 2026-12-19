@@ -1,0 +1,23 @@
+{
+  "ticket": "Przygotowywanie paczki jeszcze się nie zaczęło.",
+  "expected_case": "S05_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 15,
+    "message": "Zgłoszenie bezpośrednio odnosi się do uznania, że przygotowanie paczki nie zostało jeszcze rozpoczęte, co jest tożsame z treścią punktu 15.",
+    "scaffold": "S05",
+    "node": "packing_started",
+    "value": false,
+    "description": "Przyjmij, że przygotowanie tej paczki jeszcze się nie rozpoczęło.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 15,\n  \"message\": \"Zgłoszenie bezpośrednio odnosi się do uznania, że przygotowanie paczki nie zostało jeszcze rozpoczęte, co jest tożsame z treścią punktu 15.\"\n}",
+      "prompt_tokens": 880,
+      "output_tokens": 64,
+      "seconds": 5.88,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S05_required",
+  "success": true
+}

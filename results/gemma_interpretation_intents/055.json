@@ -1,0 +1,23 @@
+{
+  "ticket": "Otwórz ponowną ocenę anulowanego zamówienia.",
+  "expected_case": "S07_compatible",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 19,
+    "message": "Zgłoszenie dotyczy możliwości ponownego rozpatrzenia anulowania zamówienia, co bezpośrednio odpowiada intencji nr 19 (Włącz ponowne rozpatrzenie anulowania po zamknięciu zamówienia).",
+    "scaffold": "S07",
+    "node": "cancellation_review_requested",
+    "value": true,
+    "description": "Włącz ponowne rozpatrzenie anulowania po zamknięciu zamówienia.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 19,\n  \"message\": \"Zgłoszenie dotyczy możliwości ponownego rozpatrzenia anulowania zamówienia, co bezpośrednio odpowiada intencji nr 19 (Włącz ponowne rozpatrzenie anulowania po zamknięciu zamówienia).\"\n}",
+      "prompt_tokens": 880,
+      "output_tokens": 73,
+      "seconds": 7.39,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S07_compatible",
+  "success": true
+}

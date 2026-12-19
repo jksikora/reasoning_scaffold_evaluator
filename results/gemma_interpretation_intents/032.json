@@ -1,0 +1,23 @@
+{
+  "ticket": "Uzupełnij oczekujące zamówienia z weryfikacją zapasu, bo dostawa niepotwierdzona.",
+  "expected_case": "S04_inferred",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 11,
+    "message": "Zgłoszenie bezpośrednio odnosi się do konieczności użycia procedury sprawdzania dostępności (weryfikacji zapasu) przy uzupełnianiu oczekujących zamówień w sytuacji braku potwierdzenia dostawy.",
+    "scaffold": "S04",
+    "node": "supplier_confirmed",
+    "value": false,
+    "description": "Dostawca nie potwierdził dostawy. Uzupełnienia oczekujących zamówień powinny korzystać z procedury sprawdzania dostępności.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 11,\n  \"message\": \"Zgłoszenie bezpośrednio odnosi się do konieczności użycia procedury sprawdzania dostępności (weryfikacji zapasu) przy uzupełnianiu oczekujących zamówień w sytuacji braku potwierdzenia dostawy.\"\n}",
+      "prompt_tokens": 893,
+      "output_tokens": 77,
+      "seconds": 5.71,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S04_inferred",
+  "success": true
+}

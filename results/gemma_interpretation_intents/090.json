@@ -1,0 +1,22 @@
+{
+  "ticket": "Zmień coś w płatnościach.",
+  "expected_status": "ambiguous",
+  "expected_case": null,
+  "answer": {
+    "status": "unsupported",
+    "intent": null,
+    "message": "Zgłoszenie jest zbyt ogólne i nie wskazuje konkretnej operacji biznesowej (np. płatnościi, wysyłki, zwrotu czy stanów magazynowych), która znajduje się w katalogu intencji.",
+    "scaffold": null,
+    "node": null,
+    "value": null,
+    "call": {
+      "text": "{\n  \"status\": \"unsupported\",\n  \"intent\": null,\n  \"message\": \"Zgłoszenie jest zbyt ogólne i nie wskazuje konkretnej operacji biznesowej (np. płatnościi, wysyłki, zwrotu czy stanów magazynowych), która znajduje się w katalogu intencji.\"\n}",
+      "prompt_tokens": 877,
+      "output_tokens": 75,
+      "seconds": 9.66,
+      "done_reason": "stop"
+    }
+  },
+  "case": null,
+  "success": false
+}

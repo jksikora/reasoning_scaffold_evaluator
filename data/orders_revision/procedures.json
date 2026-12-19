@@ -1,0 +1,402 @@
+{
+  "S01": [
+    {
+      "trigger": {
+        "node": "express_requested_queued",
+        "value": true
+      },
+      "instruction": "Obsługa ekspresowa dodaje nadanie z ReadyToShip przez dispatch bez warunku do Shipped. Zwykła wysyłka nadal działa.",
+      "add": [
+        [
+          "ReadyToShip",
+          "dispatch",
+          null,
+          "Shipped"
+        ]
+      ],
+      "remove": []
+    },
+    {
+      "trigger": {
+        "node": "payment_confirmed",
+        "value": false
+      },
+      "instruction": "Przy braku potwierdzenia płatności pobranie pozwala dodatkowo nadać paczkę z Packed przez ship przy payment_invalid do Shipped.",
+      "add": [
+        [
+          "Packed",
+          "ship",
+          "payment_invalid",
+          "Shipped"
+        ]
+      ],
+      "remove": []
+    }
+  ],
+  "S02": [
+    {
+      "trigger": {
+        "node": "invoice_requested_queued",
+        "value": true
+      },
+      "instruction": "Przy obsłudze faktury submit w Paid rejestruje wniosek bez zmiany stanu, bez warunku.",
+      "add": [
+        [
+          "Paid",
+          "submit",
+          null,
+          "Paid"
+        ]
+      ],
+      "remove": []
+    },
+    {
+      "trigger": {
+        "node": "risk_check_passed",
+        "value": false
+      },
+      "instruction": "Po niezaliczonej kontroli capture w PaymentAuthorized sprawdza payment_valid i przechodzi do Paid. Przy payment_invalid wraca do AwaitingPayment. Te dwie ścieżki zastępują dotychczasowe bezwarunkowe pobranie.",
+      "add": [
+        [
+          "PaymentAuthorized",
+          "capture",
+          "payment_valid",
+          "Paid"
+        ],
+        [
+          "PaymentAuthorized",
+          "capture",
+          "payment_invalid",
+          "AwaitingPayment"
+        ]
+      ],
+      "remove": [
+        [
+          "PaymentAuthorized",
+          "capture",
+          null,
+          "Paid"
+        ]
+      ]
+    }
+  ],
+  "S03": [
+    {
+      "trigger": {
+        "node": "stock_check_requested_queued",
+        "value": true
+      },
+      "instruction": "Po zleceniu kontroli reserve z Preparing przy stock_available przekazuje zamówienie do StockReserved. Dotychczasowa obsługa braku zapasów pozostaje dostępna.",
+      "add": [
+        [
+          "Preparing",
+          "reserve",
+          "stock_available",
+          "StockReserved"
+        ]
+      ],
+      "remove": []
+    },
+    {
+      "trigger": {
+        "node": "stock_missing",
+        "value": true
+      },
+      "instruction": "Po zgłoszeniu braku towaru w Created można wykonać reserve przy stock_missing do Backordered.",
+      "add": [
+        [
+          "Created",
+          "reserve",
+          "stock_missing",
+          "Backordered"
+        ]
+      ],
+      "remove": []
+    }
+  ],
+  "S04": [
+    {
+      "trigger": {
+        "node": "restock_requested_queued",
+        "value": true
+      },
+      "instruction": "Przy obsłudze zgłoszenia restock w StockReserved potwierdza uzupełnienie i pozostawia StockReserved, bez warunku.",
+      "add": [
+        [
+          "StockReserved",
+          "restock",
+          null,
+          "StockReserved"
+        ]
+      ],
+      "remove": []
+    },
+    {
+      "trigger": {
+        "node": "supplier_confirmed",
+        "value": false
+      },
+      "instruction": "Bez potwierdzenia dostawcy restock w Backordered zastępuje zwykłe uzupełnienie dwiema ścieżkami. Przy stock_available prowadzi do StockReserved, a przy stock_missing pozostaje w Backordered.",
+      "add": [
+        [
+          "Backordered",
+          "restock",
+          "stock_available",
+          "StockReserved"
+        ],
+        [
+          "Backordered",
+          "restock",
+          "stock_missing",
+          "Backordered"
+        ]
+      ],
+      "remove": [
+        [
+          "Backordered",
+          "restock",
+          null,
+          "StockReserved"
+        ]
+      ]
+    }
+  ],
+  "S05": [
+    {
+      "trigger": {
+        "node": "packing_check_requested_queued",
+        "value": true
+      },
+      "instruction": "Dla kontroli paczki pack z Packed bez warunku kieruje do ponownego przygotowania w Preparing.",
+      "add": [
+        [
+          "Packed",
+          "pack",
+          null,
+          "Preparing"
+        ]
+      ],
+      "remove": []
+    },
+    {
+      "trigger": {
+        "node": "packing_reverse_requested",
+        "value": true
+      },
+      "instruction": "Po otrzymaniu prośby o odwrócenie kolejności operator może odesłać gotową paczkę do poprawek. Dodaj prepare z ReadyToShip bez warunku do Preparing. Kolejność kamieni milowych dotyczy ich pierwszego osiągnięcia.",
+      "add": [
+        [
+          "ReadyToShip",
+          "prepare",
+          null,
+          "Preparing"
+        ]
+      ],
+      "remove": []
+    }
+  ],
+  "S06": [
+    {
+      "trigger": {
+        "node": "tracking_requested_queued",
+        "value": true
+      },
+      "instruction": "Rejestracja śledzenia przez submit w Shipped bez warunku pozostawia przesyłkę w Shipped.",
+      "add": [
+        [
+          "Shipped",
+          "submit",
+          null,
+          "Shipped"
+        ]
+      ],
+      "remove": []
+    },
+    {
+      "trigger": {
+        "node": "delivery_reverse_requested",
+        "value": true
+      },
+      "instruction": "Po zgłoszeniu prośby o odwrócenie kolejności kurier może potwierdzić kontakt. Dispatch (dispatch) z OutForDelivery przy customer_present pozostawia OutForDelivery. Opcja dla nieobecnego klienta nadal działa.",
+      "add": [
+        [
+          "OutForDelivery",
+          "dispatch",
+          "customer_present",
+          "OutForDelivery"
+        ]
+      ],
+      "remove": []
+    }
+  ],
+  "S07": [
+    {
+      "trigger": {
+        "node": "cancellation_review_requested_queued",
+        "value": true
+      },
+      "instruction": "Ponowną ocenę anulowania otwiera submit z Cancelled bez warunku do CancellationRequested.",
+      "add": [
+        [
+          "Cancelled",
+          "submit",
+          null,
+          "CancellationRequested"
+        ]
+      ],
+      "remove": []
+    },
+    {
+      "trigger": {
+        "node": "cancellation_locked",
+        "value": true
+      },
+      "instruction": "Blokada dotyczy finalizacji w CancellationRequested. Zastąp bezwarunkowe cancel: przy payment_valid oczekuje w CancellationRequested, przy payment_invalid kończy w Cancelled. Możliwość zgłoszenia w Preparing pozostaje dostępna.",
+      "add": [
+        [
+          "CancellationRequested",
+          "cancel",
+          "payment_valid",
+          "CancellationRequested"
+        ],
+        [
+          "CancellationRequested",
+          "cancel",
+          "payment_invalid",
+          "Cancelled"
+        ]
+      ],
+      "remove": [
+        [
+          "CancellationRequested",
+          "cancel",
+          null,
+          "Cancelled"
+        ]
+      ]
+    }
+  ],
+  "S08": [
+    {
+      "trigger": {
+        "node": "return_label_requested_queued",
+        "value": true
+      },
+      "instruction": "Wniosek o etykietę obsługuje submit w ReturnRequested, bez warunku i bez zmiany stanu.",
+      "add": [
+        [
+          "ReturnRequested",
+          "submit",
+          null,
+          "ReturnRequested"
+        ]
+      ],
+      "remove": []
+    },
+    {
+      "trigger": {
+        "node": "return_allowed",
+        "value": false
+      },
+      "instruction": "Odmowa zmienia obsługę request_return w Delivered. Zamiast otwierać ReturnRequested w oknie zwrotu, rejestruj wniosek bez warunku i pozostaw zamówienie w Delivered.",
+      "add": [
+        [
+          "Delivered",
+          "request_return",
+          null,
+          "Delivered"
+        ]
+      ],
+      "remove": [
+        [
+          "Delivered",
+          "request_return",
+          "within_window",
+          "ReturnRequested"
+        ]
+      ]
+    }
+  ],
+  "S09": [
+    {
+      "trigger": {
+        "node": "refund_receipt_requested_queued",
+        "value": true
+      },
+      "instruction": "Zlecenie potwierdzenia obsługuje submit w Returned bez warunku i bez zmiany stanu.",
+      "add": [
+        [
+          "Returned",
+          "submit",
+          null,
+          "Returned"
+        ]
+      ],
+      "remove": []
+    },
+    {
+      "trigger": {
+        "node": "refund_hold",
+        "value": true
+      },
+      "instruction": "Blokada zastępuje wypłatę refund z Returned rejestracją oczekującej dyspozycji. Refund z Returned bez warunku pozostawia zamówienie w Returned. Pozostałe źródła refundacji działają jak wcześniej.",
+      "add": [
+        [
+          "Returned",
+          "refund",
+          null,
+          "Returned"
+        ]
+      ],
+      "remove": [
+        [
+          "Returned",
+          "refund",
+          null,
+          "Refunded"
+        ]
+      ]
+    }
+  ],
+  "S10": [
+    {
+      "trigger": {
+        "node": "audit_review_requested_queued",
+        "value": true
+      },
+      "instruction": "Przegląd audytu rejestruje submit w Packed bez warunku, pozostawiając stan Packed.",
+      "add": [
+        [
+          "Packed",
+          "submit",
+          null,
+          "Packed"
+        ]
+      ],
+      "remove": []
+    },
+    {
+      "trigger": {
+        "node": "tracking_enabled",
+        "value": false
+      },
+      "instruction": "Bez śledzenia dispatch z Packed bez warunku przekazuje paczkę bezpośrednio do Shipped. Zastępuje to wcześniejszy cel ReadyToShip dla tej operacji.",
+      "add": [
+        [
+          "Packed",
+          "dispatch",
+          null,
+          "Shipped"
+        ]
+      ],
+      "remove": [
+        [
+          "Packed",
+          "dispatch",
+          null,
+          "ReadyToShip"
+        ]
+      ]
+    }
+  ]
+}

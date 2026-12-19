@@ -1,0 +1,23 @@
+{
+  "ticket": "Załóż, że pakowanie nie zostało rozpoczęte.",
+  "expected_case": "S05_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 15,
+    "message": "Zgłoszenie bezpośrednio odpowiada intencji nr 15, wskazując na konieczność uznania, że przygotowanie paczki jeszcze się nie rozpoczęło.",
+    "scaffold": "S05",
+    "node": "packing_started",
+    "value": false,
+    "description": "Przyjmij, że przygotowanie tej paczki jeszcze się nie rozpoczęło.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 15,\n  \"message\": \"Zgłoszenie bezpośrednio odpowiada intencji nr 15, wskazując na konieczność uznania, że przygotowanie paczki jeszcze się nie rozpoczęło.\"\n}",
+      "prompt_tokens": 879,
+      "output_tokens": 61,
+      "seconds": 5.21,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S05_required",
+  "success": true
+}

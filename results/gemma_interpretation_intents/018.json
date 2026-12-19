@@ -1,0 +1,23 @@
+{
+  "ticket": "Sprawdzaj stan zapasów także podczas przygotowania.",
+  "expected_case": "S03_compatible",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 7,
+    "message": "Zgłoszenie bezpośrednio odnosi się do uruchomienia kontroli zapasów w trakcie przygotowywania zamówienia, co jest tożsame z intencją nr 7.",
+    "scaffold": "S03",
+    "node": "stock_check_requested",
+    "value": true,
+    "description": "Uruchom kontrolę zapasów również w trakcie przygotowywania zamówienia.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 7,\n  \"message\": \"Zgłoszenie bezpośrednio odnosi się do uruchomienia kontroli zapasów w trakcie przygotowywania zamówienia, co jest tożsame z intencją nr 7.\"\n}",
+      "prompt_tokens": 880,
+      "output_tokens": 64,
+      "seconds": 6.19,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S03_compatible",
+  "success": true
+}

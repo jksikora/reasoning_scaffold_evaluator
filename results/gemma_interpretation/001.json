@@ -1,0 +1,21 @@
+{
+  "ticket": "Chcę wysyłać gotowe zamówienia trybem ekspresowym.",
+  "expected_case": "S01_compatible",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "unsupported",
+    "scaffold": null,
+    "node": null,
+    "value": null,
+    "message": "Zgłoszenie dotyczy chęci wysyłki gotowych zamówień trybem ekspresowym, natomiast w katalogu (S01: express_requested) opisana jest procedura 'Proszę włączyć obsługę ekspresowej wysyłki gotowej paczki'. Choć tematyka jest zbliżona, zgłoszenie nie zawiera instrukcji dotyczącej konkretnej zmiany w procesie lub konfiguracji opisanej w katalogu.",
+    "call": {
+      "text": "{\n  \"status\": \"unsupported\",\n  \"scaffold\": null,\n  \"node\": null,\n  \"value\": null,\n  \"message\": \"Zgłoszenie dotyczy chęci wysyłki gotowych zamówień trybem ekspresowym, natomiast w katalogu (S01: express_requested) opisana jest procedura 'Proszę włączyć obsługę ekspresowej wysyłki gotowej paczki'. Choć tematyka jest zbliżona, zgłoszenie nie zawiera instrukcji dotyczącej konkretnej zmiany w procesie lub konfiguracji opisanej w katalogu.\"\n}",
+      "prompt_tokens": 1381,
+      "output_tokens": 134,
+      "seconds": 49.53,
+      "done_reason": "stop"
+    }
+  },
+  "case": null,
+  "success": false
+}

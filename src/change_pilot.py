@@ -8,9 +8,9 @@ from pathlib import Path
 import platform
 from importlib.metadata import version
 
-from src import experiment
+from src import experiment, guided
 from src.change_score import assess
-from src.change_task import ANSWER_SCHEMA, CONTEXTS, POLICIES, load_data, make_prompt
+from src.change_task import ANSWER_SCHEMA, CONTEXTS, ALL_CONTEXTS, POLICIES, load_data, make_prompt
 
 
 def trials(config, data):
@@ -31,6 +31,9 @@ def trial_key(case, context, policy, rep):
 def prompt_for(data, case, context, policy):
     scaffold = next(s for s in data["scaffolds"] if s["id"] == case["scaffold"])
     spec = data["requests"][scaffold["id"]]
+    if context == "graph_guided":
+        prepared = guided.prepare(data["system"], scaffold, case["change"]["statement"], policy, data["procedures"][scaffold["id"]])
+        return scaffold, guided.prompt(data["system"], prepared, spec["tickets"][case["kind"]])
     prompt = make_prompt(data["system"], scaffold, spec["rules"], spec["tickets"][case["kind"]],
                          case["change"]["statement"], context, policy)
     return scaffold, prompt
@@ -62,8 +65,12 @@ def read_trials(out, config, data):
     return records
 
 
-def run(directory, out, scaffolds=None, reps=1, seed=17, backend=None):
+def run(directory, out, scaffolds=None, reps=1, seed=17, backend=None, contexts=CONTEXTS):
     data = load_data(directory)
+    if not contexts or set(contexts) - set(ALL_CONTEXTS) or len(set(contexts)) != len(contexts):
+        raise ValueError("Niepoprawne warianty kontekstu")
+    if "graph_guided" in contexts and "procedures" not in data:
+        raise ValueError("Brak procedur dla graph_guided")
     all_scaffolds = {s["id"] for s in data["scaffolds"]}
     selected = sorted(all_scaffolds if scaffolds is None else set(scaffolds))
     if not selected or set(selected) - all_scaffolds or reps < 1:
@@ -73,7 +80,7 @@ def run(directory, out, scaffolds=None, reps=1, seed=17, backend=None):
     if backend is None:
         from src import llm as backend
     config = {"schema_version": 1, "experiment_type": "orders_llm_revision",
-              "scaffolds": selected, "contexts": list(CONTEXTS), "policies": list(POLICIES),
+              "scaffolds": selected, "contexts": list(contexts), "policies": list(POLICIES),
               "seed": seed, "reps": reps, "llm": backend.model_info(),
               "data": str(directory), "snapshot": "dataset_snapshot.json", "dataset_hash": experiment.digest(data),
               "source_hashes": experiment.source_hashes(),
@@ -91,12 +98,21 @@ def run(directory, out, scaffolds=None, reps=1, seed=17, backend=None):
             if key in existing:
                 continue
             scaffold, prompt = prompt_for(data, case, context, policy)
-            call = backend.chat(prompt, ANSWER_SCHEMA, seed=seed + rep)
+            attempts = []
+            if context == "graph_guided":
+                prepared = guided.prepare(data["system"], scaffold, case["change"]["statement"], policy,
+                                          data["procedures"][scaffold["id"]])
+                attempts = guided.generate(data["system"], prepared,
+                                           data["requests"][scaffold["id"]]["tickets"][case["kind"]],
+                                           backend, seed + rep)
+                call = attempts[-1]["call"]
+            else:
+                call = backend.chat(prompt, ANSWER_SCHEMA, seed=seed + rep)
             result = assess(data["system"], scaffold, case, policy, data["gold"][case["id"]],
-                            data["fsm_gold"][case["id"]], call["text"])
+                            data["fsm_gold"][case["id"]], call["text"], attempts[-1]["errors"] if attempts else ())
             record = {"case": case["id"], "scaffold": scaffold["id"], "kind": case["kind"],
                       "context": context, "policy": policy, "rep": rep, "seed": seed + rep,
-                      "prompt": prompt, "call": call, **result}
+                      "prompt": prompt, "call": call, "attempts": attempts, **result}
             temp = trial_dir / f"{key}.tmp"
             temp.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
             temp.replace(trial_dir / f"{key}.json")
@@ -116,17 +132,18 @@ def main():
         p.add_argument("--data", default="data/orders_revision")
     execute.add_argument("--out", required=True, type=Path)
     execute.add_argument("--scaffolds", nargs="+", help="np. S01 S08, domyślnie wszystkie")
+    execute.add_argument("--contexts", nargs="+", choices=ALL_CONTEXTS, default=ALL_CONTEXTS)
     execute.add_argument("--reps", type=int, default=1)
     execute.add_argument("--seed", type=int, default=17)
     preview.add_argument("--case", required=True)
-    preview.add_argument("--context", choices=CONTEXTS, required=True)
+    preview.add_argument("--context", choices=ALL_CONTEXTS, required=True)
     preview.add_argument("--policy", choices=POLICIES, required=True)
     report = sub.add_parser("analyze")
     report.add_argument("out", type=Path)
     args = parser.parse_args()
     try:
         if args.command == "run":
-            run(args.data, args.out, args.scaffolds, args.reps, args.seed)
+            run(args.data, args.out, args.scaffolds, args.reps, args.seed, contexts=args.contexts)
         elif args.command == "analyze":
             from src.change_report import analyze
             analyze(args.out)

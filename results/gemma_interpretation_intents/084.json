@@ -1,0 +1,23 @@
+{
+  "ticket": "Przewoźnik wyłączył śledzenie, przekaż paczkę bezpośrednio.",
+  "expected_case": "S10_inferred",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 29,
+    "message": "Zgłoszenie bezpośrednio odnosi się do wyłączenia śledzenia u przewoźnika i zmiany trybu na bezpośrednie przekazanie, co jest tożsame z opisem w punkcie 29.",
+    "scaffold": "S10",
+    "node": "tracking_enabled",
+    "value": false,
+    "description": "Śledzenie u przewoźnika jest wyłączone. Przełącz spakowane zamówienia na bezpośrednie przekazanie.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 29,\n  \"message\": \"Zgłoszenie bezpośrednio odnosi się do wyłączenia śledzenia u przewoźnika i zmiany trybu na bezpośrednie przekazanie, co jest tożsame z opisem w punkcie 29.\"\n}",
+      "prompt_tokens": 888,
+      "output_tokens": 73,
+      "seconds": 6.45,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S10_inferred",
+  "success": true
+}

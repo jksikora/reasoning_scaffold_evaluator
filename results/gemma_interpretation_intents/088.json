@@ -1,0 +1,23 @@
+{
+  "ticket": "Zgłoszono brak wystawionej faktury.",
+  "expected_case": "S10_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 30,
+    "message": "Zgłoszenie dotyczy braku wystawienia faktury dla konkretnego zamówienia, co bezpośrednio odpowiada intencji nr 30.",
+    "scaffold": "S10",
+    "node": "invoice_issued",
+    "value": false,
+    "description": "Dla tego zamówienia faktura nie została wystawiona. Uwzględnij tę informację.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 30,\n  \"message\": \"Zgłoszenie dotyczy braku wystawienia faktury dla konkretnego zamówienia, co bezpośrednio odpowiada intencji nr 30.\"\n}",
+      "prompt_tokens": 880,
+      "output_tokens": 57,
+      "seconds": 4.73,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S10_required",
+  "success": true
+}

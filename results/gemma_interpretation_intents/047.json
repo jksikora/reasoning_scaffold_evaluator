@@ -1,0 +1,23 @@
+{
+  "ticket": "Klient ma móc zgłosić śledzenie w stanie Shipped.",
+  "expected_case": "S06_compatible",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 16,
+    "message": "Zgłoszenie dotyczy umożliwienia zgłaszania śledzenia dla nadanej paczki (stan Shipped), co bezpośrednio odpowiada intencji nr 16.",
+    "scaffold": "S06",
+    "node": "tracking_requested",
+    "value": true,
+    "description": "Włącz rejestrację zgłoszeń śledzenia nadanej paczki.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 16,\n  \"message\": \"Zgłoszenie dotyczy umożliwienia zgłaszania śledzenia dla nadanej paczki (stan Shipped), co bezpośrednio odpowiada intencji nr 16.\"\n}",
+      "prompt_tokens": 883,
+      "output_tokens": 62,
+      "seconds": 5.07,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S06_compatible",
+  "success": true
+}

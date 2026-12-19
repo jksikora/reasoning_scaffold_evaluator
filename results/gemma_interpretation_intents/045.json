@@ -1,0 +1,23 @@
+{
+  "ticket": "Przyjmuj zgłoszenia śledzenia wysłanej paczki.",
+  "expected_case": "S06_compatible",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 16,
+    "message": "Zgłoszenie bezpośrednio odnosi się do włączenia rejestracji zgłoszeń śledzenia nadanej paczki, co jest tożsame z intencją nr 16.",
+    "scaffold": "S06",
+    "node": "tracking_requested",
+    "value": true,
+    "description": "Włącz rejestrację zgłoszeń śledzenia nadanej paczki.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 16,\n  \"message\": \"Zgłoszenie bezpośrednio odnosi się do włączenia rejestracji zgłoszeń śledzenia nadanej paczki, co jest tożsame z intencją nr 16.\"\n}",
+      "prompt_tokens": 882,
+      "output_tokens": 67,
+      "seconds": 5.57,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S06_compatible",
+  "success": true
+}

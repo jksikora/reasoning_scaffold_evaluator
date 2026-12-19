@@ -1,0 +1,23 @@
+{
+  "ticket": "Przyjmij tracking_ready=false.",
+  "expected_case": "S06_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 18,
+    "message": "Zgłoszenie 'Przyjmij tracking_ready=false' jest bezpośrednim odpowiednikiem instrukcji 'Monitoring dostawy nie jest gotowy' (punkt 18), ponieważ oba odnoszą się do ustawienia statusu monitoringu/śledzenia dostawy jako niegotowego w kontekście obsługi zamówienia.",
+    "scaffold": "S06",
+    "node": "tracking_ready",
+    "value": false,
+    "description": "Monitoring dostawy nie jest gotowy. Uwzględnij ten stan przy obsłudze zamówienia.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 18,\n  \"message\": \"Zgłoszenie 'Przyjmij tracking_ready=false' jest bezpośrednim odpowiednikiem instrukcji 'Monitoring dostawy nie jest gotowy' (punkt 18), ponieważ oba odnoszą się do ustawienia statusu monitoringu/śledzenia dostawy jako niegotowego w kontekście obsługi zamówienia.\"\n}",
+      "prompt_tokens": 876,
+      "output_tokens": 93,
+      "seconds": 9.91,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S06_required",
+  "success": true
+}

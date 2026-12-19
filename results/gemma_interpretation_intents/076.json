@@ -1,0 +1,23 @@
+{
+  "ticket": "Rozliczenia blokują refundację, rejestruj oczekującą dyspozycję.",
+  "expected_case": "S09_inferred",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 26,
+    "message": "Zgłoszenie wskazuje na blokadę refundacji przez dział rozliczeń oraz konieczność rejestracji dyspozycji (wypłaty), co bezpośrednio odpowiada opisowi intencji nr 26.",
+    "scaffold": "S09",
+    "node": "refund_hold",
+    "value": true,
+    "description": "Rozliczenia nałożyły blokadę refundacji zwróconych zamówień. Obsłuż zgłoszenie wypłaty w czasie blokady.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 26,\n  \"message\": \"Zgłoszenie wskazuje na blokadę refundacji przez dział rozliczeń oraz konieczność rejestracji dyspozycji (wypłaty), co bezpośrednio odpowiada opisowi intencji nr 26.\"\n}",
+      "prompt_tokens": 887,
+      "output_tokens": 73,
+      "seconds": 5.57,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S09_inferred",
+  "success": true
+}

@@ -1,0 +1,482 @@
+[
+  {
+    "ticket": "Dodaj ekspresowe nadanie gotowej paczki.",
+    "expected_case": "S01_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Chcę wysyłać gotowe zamówienia trybem ekspresowym.",
+    "expected_case": "S01_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Uruchom szybką wysyłkę paczki gotowej do nadania.",
+    "expected_case": "S01_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Wysyłka ma działać za pobraniem, bez potwierdzenia wpłaty.",
+    "expected_case": "S01_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Brakuje potwierdzenia płatności, mimo to obsłuż pobranie.",
+    "expected_case": "S01_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Pozwól nadać paczkę przy niepotwierdzonej płatności.",
+    "expected_case": "S01_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Zablokuj nadanie paczki ze stanu gotowego do wysyłki.",
+    "expected_case": "S01_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Nie wolno wysyłać zamówień gotowych do nadania.",
+    "expected_case": "S01_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Wyłącz ship w ReadyToShip.",
+    "expected_case": "S01_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Przyjmuj wnioski o faktury po opłaceniu zamówienia.",
+    "expected_case": "S02_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Dodaj możliwość zgłoszenia faktury dla zapłaconego zamówienia.",
+    "expected_case": "S02_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Klient po zapłacie ma móc zlecić fakturę.",
+    "expected_case": "S02_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Ryzyko nie przeszło kontroli, sprawdź płatność ponownie przy pobraniu.",
+    "expected_case": "S02_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Negatywna weryfikacja ryzyka ma uruchamiać ponowną kontrolę capture.",
+    "expected_case": "S02_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Przy niezaliczonej kontroli ryzyka uruchom weryfikację pobrania.",
+    "expected_case": "S02_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Zablokuj capture po autoryzacji.",
+    "expected_case": "S02_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Usuń możliwość pobrania pieniędzy z autoryzowanej płatności.",
+    "expected_case": "S02_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Nie zezwalaj na pobranie środków po autoryzacji.",
+    "expected_case": "S02_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Sprawdzaj stan zapasów także podczas przygotowania.",
+    "expected_case": "S03_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Pozwól zlecić kontrolę magazynową przy przygotowywaniu paczki.",
+    "expected_case": "S03_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Dodaj kontrolę dostępności towaru na etapie Preparing.",
+    "expected_case": "S03_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Towaru brakuje, uwzględnij to przy tworzeniu zamówienia.",
+    "expected_case": "S03_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Obsłuż brak zapasów już dla nowego zamówienia.",
+    "expected_case": "S03_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Na etapie rejestracji zamówienia zgłoszono niedobór towaru.",
+    "expected_case": "S03_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Nie rezerwuj towaru ze stanu Paid.",
+    "expected_case": "S03_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Wyłącz rezerwację dla opłaconych zamówień.",
+    "expected_case": "S03_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Zablokuj możliwość zajęcia zapasów po zapłacie.",
+    "expected_case": "S03_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Przyjmuj zlecenia uzupełnienia zapasu przy zarezerwowanym towarze.",
+    "expected_case": "S04_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Dodaj zgłoszenie restock w StockReserved.",
+    "expected_case": "S04_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Pozwól zgłosić uzupełnienie magazynu dla rezerwacji.",
+    "expected_case": "S04_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Brak potwierdzenia dostawcy, sprawdzaj dostępność przy uzupełnieniu.",
+    "expected_case": "S04_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Dostawca nie potwierdził dostawy, zmień procedurę restock.",
+    "expected_case": "S04_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Uzupełnij oczekujące zamówienia z weryfikacją zapasu, bo dostawa niepotwierdzona.",
+    "expected_case": "S04_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Wyłącz restock dla zamówień oczekujących na zapasy.",
+    "expected_case": "S04_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Zablokuj uzupełnianie towaru w Backordered.",
+    "expected_case": "S04_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Nie pozwalaj uzupełniać zapasów dla oczekującej rezerwacji.",
+    "expected_case": "S04_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Pozwól sprawdzić paczkę po jej spakowaniu.",
+    "expected_case": "S05_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Dodaj kontrolę zakończonego pakowania.",
+    "expected_case": "S05_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Pakowalnia ma móc zlecić kontrolę gotowej paczki.",
+    "expected_case": "S05_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Odwróć kolejność przygotowania i pakowania, obsłuż poprawki.",
+    "expected_case": "S05_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Zgłoszono zmianę kolejności pakowania na odwrotną.",
+    "expected_case": "S05_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Uruchom poprawki po prośbie o odwrócenie kolejności pakowania.",
+    "expected_case": "S05_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Przygotowywanie paczki jeszcze się nie zaczęło.",
+    "expected_case": "S05_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Załóż, że pakowanie nie zostało rozpoczęte.",
+    "expected_case": "S05_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Przyjmij packing_started=false.",
+    "expected_case": "S05_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Przyjmuj zgłoszenia śledzenia wysłanej paczki.",
+    "expected_case": "S06_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Dodaj możliwość zlecenia monitoringu nadanej przesyłki.",
+    "expected_case": "S06_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Klient ma móc zgłosić śledzenie w stanie Shipped.",
+    "expected_case": "S06_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Zgłoszono odwrócenie kolejności dostawy, obsłuż to u kuriera.",
+    "expected_case": "S06_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Uruchom procedurę dla odwrotnej kolejności dostawy.",
+    "expected_case": "S06_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Kurier ma obsłużyć żądanie zmiany kolejności dostarczenia na odwrotną.",
+    "expected_case": "S06_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Śledzenie dostawy nie jest jeszcze gotowe.",
+    "expected_case": "S06_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Monitoring przesyłki pozostaje niegotowy.",
+    "expected_case": "S06_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Przyjmij tracking_ready=false.",
+    "expected_case": "S06_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Pozwól ponownie rozpatrzyć zakończone anulowanie.",
+    "expected_case": "S07_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Otwórz ponowną ocenę anulowanego zamówienia.",
+    "expected_case": "S07_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Dodaj zgłoszenie przeglądu dla Cancelled.",
+    "expected_case": "S07_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Zablokuj finalizowanie anulowania.",
+    "expected_case": "S07_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Zgłoszono blokadę zakończenia anulowania.",
+    "expected_case": "S07_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Włącz mechanizm wstrzymywania finalizacji anulowania.",
+    "expected_case": "S07_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Wyłącz zgłaszanie anulowania podczas przygotowywania.",
+    "expected_case": "S07_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Zabroń anulowania w stanie Preparing.",
+    "expected_case": "S07_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Nie pozwalaj składać wniosku o anulowanie na etapie przygotowania.",
+    "expected_case": "S07_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Dodaj zamawianie etykiety już po zgłoszeniu zwrotu.",
+    "expected_case": "S08_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Klient ma móc zamówić etykietę w ReturnRequested.",
+    "expected_case": "S08_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Uruchom przyjmowanie wniosków o etykietę zwrotu.",
+    "expected_case": "S08_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Odmów zgody na zwrot i zarejestruj odmowę.",
+    "expected_case": "S08_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Zwrot nie został zaakceptowany, obsłuż odrzucenie.",
+    "expected_case": "S08_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Zgłoszenie zwrotu jest odrzucone, wdroż procedurę odmowy.",
+    "expected_case": "S08_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Zablokuj wnioski o zwrot po doręczeniu zamówienia.",
+    "expected_case": "S08_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Wyłącz request_return ze stanu Delivered.",
+    "expected_case": "S08_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Nie zezwalaj na zgłaszanie zwrotu po dostawie.",
+    "expected_case": "S08_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Dodaj zlecanie potwierdzenia refundacji po odebraniu zwrotu.",
+    "expected_case": "S09_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Klient po przyjęciu zwrotu ma móc poprosić o potwierdzenie refundacji.",
+    "expected_case": "S09_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Uruchom obsługę wniosku o potwierdzenie zwrotu środków w Returned.",
+    "expected_case": "S09_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Wstrzymaj wypłatę refundacji dla zwróconych zamówień.",
+    "expected_case": "S09_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Rozliczenia blokują refundację, rejestruj oczekującą dyspozycję.",
+    "expected_case": "S09_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Włącz blokadę wypłaty środków po zwrocie.",
+    "expected_case": "S09_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Wyłącz możliwość zgłoszenia refundacji po odebraniu zwrotu.",
+    "expected_case": "S09_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Zablokuj akcję refund w Returned.",
+    "expected_case": "S09_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Nie pozwalaj zgłaszać refundacji dla odebranego zwrotu.",
+    "expected_case": "S09_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Dodaj zgłoszenie przeglądu audytu dla spakowanej paczki.",
+    "expected_case": "S10_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Pozwól zlecić kontrolę audytu w Packed.",
+    "expected_case": "S10_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Uruchom wnioski o przegląd audytu po pakowaniu.",
+    "expected_case": "S10_compatible",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Przewoźnik wyłączył śledzenie, przekaż paczkę bezpośrednio.",
+    "expected_case": "S10_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Brak śledzenia u kuriera, zmień sposób przekazania spakowanej paczki.",
+    "expected_case": "S10_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Gdy tracking jest wyłączony, użyj bezpośredniego nadania.",
+    "expected_case": "S10_inferred",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Faktura dla tego zamówienia nie została wystawiona.",
+    "expected_case": "S10_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Zgłoszono brak wystawionej faktury.",
+    "expected_case": "S10_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Przyjmij invoice_issued=false.",
+    "expected_case": "S10_required",
+    "expected_status": "recognized"
+  },
+  {
+    "ticket": "Zmień coś w płatnościach.",
+    "expected_status": "ambiguous",
+    "expected_case": null
+  },
+  {
+    "ticket": "Popraw zwroty.",
+    "expected_status": "ambiguous",
+    "expected_case": null
+  },
+  {
+    "ticket": "Włącz coś w wysyłce.",
+    "expected_status": "ambiguous",
+    "expected_case": null
+  },
+  {
+    "ticket": "Dodaj dostawę dronem.",
+    "expected_status": "unsupported",
+    "expected_case": null
+  },
+  {
+    "ticket": "Oblicz podatek dochodowy.",
+    "expected_status": "unsupported",
+    "expected_case": null
+  },
+  {
+    "ticket": "Zmień kolor logo sklepu.",
+    "expected_status": "unsupported",
+    "expected_case": null
+  }
+]

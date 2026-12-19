@@ -1,0 +1,23 @@
+{
+  "ticket": "Usuń możliwość pobrania pieniędzy z autoryzowanej płatności.",
+  "expected_case": "S02_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 6,
+    "message": "Zgłoszenie bezpośrednio odpowiada intencji nr 6, dotyczącej usunięcia możliwości pobierania środków po autoryzacji płatności.",
+    "scaffold": "S02",
+    "node": "capture_authorized",
+    "value": false,
+    "description": "Usuń możliwość pobierania środków po autoryzacji płatności.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 6,\n  \"message\": \"Zgłoszenie bezpośrednio odpowiada intencji nr 6, dotyczącej usunięcia możliwości pobierania środków po autoryzacji płatności.\"\n}",
+      "prompt_tokens": 883,
+      "output_tokens": 59,
+      "seconds": 8.23,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S02_required",
+  "success": true
+}

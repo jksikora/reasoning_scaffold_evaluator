@@ -1,0 +1,23 @@
+{
+  "ticket": "Uruchom obsługę wniosku o potwierdzenie zwrotu środków w Returned.",
+  "expected_case": "S09_compatible",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 25,
+    "message": "Zgłoszenie dotyczy uruchomienia obsługi potwierdzenia zwrotu środków (refundacji) po otrzymaniu zwrotu, co bezpośrednio odpowiada intencji nr 25 (zlecenie potwierdzenia refundacji po odebraniu zwrotu).",
+    "scaffold": "S09",
+    "node": "refund_receipt_requested",
+    "value": true,
+    "description": "Dodaj możliwość zlecenia potwierdzenia refundacji po odebraniu zwrotu.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 25,\n  \"message\": \"Zgłoszenie dotyczy uruchomienia obsługi potwierdzenia zwrotu środków (refundacji) po otrzymaniu zwrotu, co bezpośrednio odpowiada intencji nr 25 (zlecenie potwierdzenia refundacji po odebraniu zwrotu).\"\n}",
+      "prompt_tokens": 885,
+      "output_tokens": 83,
+      "seconds": 6.72,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S09_compatible",
+  "success": true
+}

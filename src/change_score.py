@@ -33,7 +33,7 @@ def expected_decision(kind, policy):
     return "apply"
 
 
-def assess(system, scaffold, case, policy, gold, fsm_gold, raw):
+def assess(system, scaffold, case, policy, gold, fsm_gold, raw, extra_errors=()):
     try:
         proposal = parse_answer(raw)
     except (ValueError, TypeError) as error:
@@ -46,7 +46,7 @@ def assess(system, scaffold, case, policy, gold, fsm_gold, raw):
     removed = set(proposal["retract"])
     add = {edge_tuple(t) for t in proposal["add"]}
     drop = {edge_tuple(t) for t in proposal["remove"]}
-    errors = []
+    errors = list(extra_errors)
     if len(removed) != len(proposal["retract"]) or any(ids.get(i) != "inferred" for i in removed):
         errors.append("Wycofanie nieznanego, wymaganego lub powtórzonego ID")
     if removed and policy == "append_detect":

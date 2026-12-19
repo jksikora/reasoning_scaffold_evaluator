@@ -1,0 +1,23 @@
+{
+  "ticket": "Dodaj możliwość zlecenia monitoringu nadanej przesyłki.",
+  "expected_case": "S06_compatible",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 16,
+    "message": "Zgłoszenie dotyczy dodania możliwości monitorowania (śledzenia) nadanej paczki, co jest bezpośrednim synonimem do intencji nr 16 (rejestracja zgłoszeń śledzenia nadanej paczki).",
+    "scaffold": "S06",
+    "node": "tracking_requested",
+    "value": true,
+    "description": "Włącz rejestrację zgłoszeń śledzenia nadanej paczki.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 16,\n  \"message\": \"Zgłoszenie dotyczy dodania możliwości monitorowania (śledzenia) nadanej paczki, co jest bezpośrednim synonimem do intencji nr 16 (rejestracja zgłoszeń śledzenia nadanej paczki).\"\n}",
+      "prompt_tokens": 881,
+      "output_tokens": 78,
+      "seconds": 7.33,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S06_compatible",
+  "success": true
+}

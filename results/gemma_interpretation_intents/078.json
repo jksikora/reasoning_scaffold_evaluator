@@ -1,0 +1,23 @@
+{
+  "ticket": "Wyłącz możliwość zgłoszenia refundacji po odebraniu zwrotu.",
+  "expected_case": "S09_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 27,
+    "message": "Zgłoszenie jest identyczne z treścią punktu 27.",
+    "scaffold": "S09",
+    "node": "refund_returned",
+    "value": false,
+    "description": "Wyłącz możliwość zgłaszania refundacji po odebraniu zwrotu.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 27,\n  \"message\": \"Zgłoszenie jest identyczne z treścią punktu 27.\"\n}",
+      "prompt_tokens": 883,
+      "output_tokens": 42,
+      "seconds": 3.21,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S09_required",
+  "success": true
+}

@@ -1,0 +1,23 @@
+{
+  "ticket": "Na etapie rejestracji zamówienia zgłoszono niedobór towaru.",
+  "expected_case": "S03_inferred",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 8,
+    "message": "Zgłoszenie dotyczy zgłaszania braków towaru na etapie rejestracji zamówienia, co bezpośrednio odpowiada intencji nr 8.",
+    "scaffold": "S03",
+    "node": "stock_missing",
+    "value": true,
+    "description": "Zgłaszam brak towaru. Włącz obsługę braków już przy rejestracji zamówienia.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 8,\n  \"message\": \"Zgłoszenie dotyczy zgłaszania braków towaru na etapie rejestracji zamówienia, co bezpośrednio odpowiada intencji nr 8.\"\n}",
+      "prompt_tokens": 885,
+      "output_tokens": 58,
+      "seconds": 5.08,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S03_inferred",
+  "success": true
+}

@@ -1,0 +1,23 @@
+{
+  "ticket": "Dodaj kontrolę zakończonego pakowania.",
+  "expected_case": "S05_compatible",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 13,
+    "message": "Zgłoszenie dotyczy dodania kontroli paczki przez pakowalnię po zakończeniu procesu pakowania, co jest bezpośrednią parafrazą intencji nr 13.",
+    "scaffold": "S05",
+    "node": "packing_check_requested",
+    "value": true,
+    "description": "Dodaj obsługę kontroli paczki przez pakowalnię po zakończeniu pakowania.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 13,\n  \"message\": \"Zgłoszenie dotyczy dodania kontroli paczki przez pakowalnię po zakończeniu procesu pakowania, co jest bezpośrednią parafrazą intencji nr 13.\"\n}",
+      "prompt_tokens": 877,
+      "output_tokens": 63,
+      "seconds": 5.08,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S05_compatible",
+  "success": true
+}

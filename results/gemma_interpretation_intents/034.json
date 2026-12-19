@@ -1,0 +1,23 @@
+{
+  "ticket": "Zablokuj uzupełnianie towaru w Backordered.",
+  "expected_case": "S04_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 12,
+    "message": "Zgłoszenie dotyczy blokady uzupełniania zapasów dla zamówień oczekujących na towar (Backordered), co bezpośrednio odpowiada intencji nr 12.",
+    "scaffold": "S04",
+    "node": "restock_backorder",
+    "value": false,
+    "description": "Wyłącz uzupełnianie zapasów zamówień oczekujących na towar.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 12,\n  \"message\": \"Zgłoszenie dotyczy blokady uzupełniania zapasów dla zamówień oczekujących na towar (Backordered), co bezpośrednio odpowiada intencji nr 12.\"\n}",
+      "prompt_tokens": 882,
+      "output_tokens": 66,
+      "seconds": 5.81,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S04_required",
+  "success": true
+}

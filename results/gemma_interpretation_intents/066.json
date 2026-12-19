@@ -1,0 +1,23 @@
+{
+  "ticket": "Odmów zgody na zwrot i zarejestruj odmowę.",
+  "expected_case": "S08_inferred",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 23,
+    "message": "Zgłoszenie dotyczy odrzucenia zwrotu i rejestracji odmowy, co bezpośrednio odpowiada intencji nr 23 (Zwrot nie uzyskał akceptacji. Zastosuj przewidzianą procedurę rejestracji odmowy).",
+    "scaffold": "S08",
+    "node": "return_allowed",
+    "value": false,
+    "description": "Zwrot nie uzyskał akceptacji. Zastosuj przewidzianą procedurę rejestracji odmowy.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 23,\n  \"message\": \"Zgłoszenie dotyczy odrzucenia zwrotu i rejestracji odmowy, co bezpośrednio odpowiada intencji nr 23 (Zwrot nie uzyskał akceptacji. Zastosuj przewidzianą procedurę rejestracji odmowy).\"\n}",
+      "prompt_tokens": 883,
+      "output_tokens": 83,
+      "seconds": 5.71,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S08_inferred",
+  "success": true
+}

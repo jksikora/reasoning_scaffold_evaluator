@@ -1,0 +1,18 @@
+{
+  "planned": 96,
+  "completed": 96,
+  "status": {
+    "recognized": {
+      "correct": 87,
+      "total": 90
+    },
+    "ambiguous": {
+      "correct": 2,
+      "total": 3
+    },
+    "unsupported": {
+      "correct": 3,
+      "total": 3
+    }
+  }
+}

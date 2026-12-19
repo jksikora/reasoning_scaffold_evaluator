@@ -412,3 +412,40 @@ Kolejność odpowiada kamieniom milowym K1–K6 z konspektu.
       sekcje zakomentowane w konspekcie);
     - ograniczenia (sekcja wyżej i ustalenia U1–U22);
     - odpowiedź na uwagi profesora.
+
+## Demonstrator lokalny i wariant graph_guided
+
+Demonstrator działa w przeglądarce przy użyciu standardowej biblioteki Pythona, HTML, CSS i JavaScript. Grafy SVG i wykresy są generowane lokalnie. Zakładki obejmują dataset, scaffoldy, rewizję krok po kroku, historyczne eksperymenty i własne zgłoszenia.
+
+```bash
+OLLAMA_MODEL=gemma4:12b OLLAMA_THINK=false OLLAMA_NUM_PREDICT=1024 \
+  .venv/bin/python -m src.web
+```
+
+Otwórz http://127.0.0.1:8000. Pierwsze cztery zakładki działają również bez Ollamy. Własne zgłoszenie uruchamia interpretację tekstu i wymaga zatwierdzenia rozpoznanego faktu. Przy wdrożeniu Gemma generuje patch FSM pod kontrolą aktywnej procedury. Przy wstrzymaniu aplikacja pokazuje decyzję algorytmu. Każda próba zaczyna się od pierwotnej bazy.
+
+Nowy wariant `graph_guided` wykorzystuje publiczne formalizacje 20 procedur w `data/orders_revision/procedures.json`. Wybiera procedurę na podstawie zatwierdzonych wniosków, podaje jej formalne efekty i lokalne przejścia, sprawdza każdą edycję przed zatwierdzeniem oraz umożliwia jedną korektę. Wzorce eksperymentalne służą ocenie. Pierwsza i ostatnia odpowiedź są zapisywane, wraz z błędami i kosztami wywołań. Wynik mierzy wykonanie dostarczonej procedury przez model.
+
+```bash
+# Pełny przebieg nowego wariantu (60 prób)
+OLLAMA_MODEL=gemma4:12b OLLAMA_THINK=false OLLAMA_NUM_CTX=8192 OLLAMA_NUM_PREDICT=1024 \
+  .venv/bin/python -m src.change_pilot run --contexts graph_guided --out results/moj_guided
+
+# Wszystkie cztery warianty (240 prób); wspólne ziarno dla każdej pary
+OLLAMA_MODEL=gemma4:12b OLLAMA_THINK=false OLLAMA_NUM_CTX=8192 OLLAMA_NUM_PREDICT=1024 \
+  .venv/bin/python -m src.change_pilot run --out results/moje_porownanie
+
+# Ocena rozpoznawania 90 parafraz i 6 niejednoznacznych lub obcych zgłoszeń
+OLLAMA_MODEL=gemma4:12b OLLAMA_THINK=false OLLAMA_NUM_CTX=8192 OLLAMA_NUM_PREDICT=1024 \
+  .venv/bin/python -m scripts.evaluate_interpretation --out results/moja_interpretacja
+```
+
+Każdy przebieg eksperymentalny zapisuje konfigurację. W razie przerwania powtórz tę samą komendę. Wyniki interpretacji zapisują się pojedynczo jako JSON.
+
+Porównanie zapisanego przebiegu guided ze starszym przebiegiem na wspólnych przypadkach, politykach i ziarnach:
+
+```bash
+.venv/bin/python -m scripts.compare_guided results/gemma_revised_full results/moj_guided
+```
+
+Polecenie zapisuje `comparison.md` w drugim katalogu. Widok eksperymentów umożliwia również takie porównanie z `gemma_revised_full`, gdy konfiguracja modelu i dane bazowe są identyczne.

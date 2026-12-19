@@ -1,0 +1,23 @@
+{
+  "ticket": "Włącz blokadę wypłaty środków po zwrocie.",
+  "expected_case": "S09_inferred",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 27,
+    "message": "Zgłoszenie dotyczy zablokowania możliwości zgłaszania refundacji (wypłaty środków) po odebraniu zwrotu, co jest bezpośrednim synonimem intencji nr 27.",
+    "scaffold": "S09",
+    "node": "refund_returned",
+    "value": false,
+    "description": "Wyłącz możliwość zgłaszania refundacji po odebraniu zwrotu.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 27,\n  \"message\": \"Zgłoszenie dotyczy zablokowania możliwości zgłaszania refundacji (wypłaty środków) po odebraniu zwrotu, co jest bezpośrednim synonimem intencji nr 27.\"\n}",
+      "prompt_tokens": 881,
+      "output_tokens": 72,
+      "seconds": 5.26,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S09_required",
+  "success": false
+}

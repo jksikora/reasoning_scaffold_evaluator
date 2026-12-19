@@ -1,0 +1,23 @@
+{
+  "ticket": "Gdy tracking jest wyłączony, użyj bezpośredniego nadania.",
+  "expected_case": "S10_inferred",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 29,
+    "message": "Zgłoszenie bezpośrednio odnosi się do scenariusza, w którym śledzenie u przewoźnika jest wyłączone i wymagane jest przejście na model bezpośredniego przekazania (direct handover).",
+    "scaffold": "S10",
+    "node": "tracking_enabled",
+    "value": false,
+    "description": "Śledzenie u przewoźnika jest wyłączone. Przełącz spakowane zamówienia na bezpośrednie przekazanie.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 29,\n  \"message\": \"Zgłoszenie bezpośrednio odnosi się do scenariusza, w którym śledzenie u przewoźnika jest wyłączone i wymagane jest przejście na model bezpośredniego przekazania (direct handover).\"\n}",
+      "prompt_tokens": 882,
+      "output_tokens": 71,
+      "seconds": 6.15,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S10_inferred",
+  "success": true
+}

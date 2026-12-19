@@ -5,6 +5,7 @@ from pathlib import Path
 from src import model, revision, revision_data
 
 CONTEXTS = ("plain", "graph", "graph_revised")
+ALL_CONTEXTS = (*CONTEXTS, "graph_guided")
 POLICIES = revision.VARIANTS
 EDGE_FIELDS = ("from", "event", "guard", "to")
 DECISIONS = ("apply", "pending", "escalate")
@@ -42,6 +43,9 @@ def load_data(directory):
     snapshot = revision_data.load_dataset(directory)
     for name in ("requests", "fsm_gold"):
         snapshot[name] = json.loads((Path(directory) / f"{name}.json").read_text(encoding="utf-8"))
+    procedures = Path(directory) / "procedures.json"
+    if procedures.exists():
+        snapshot["procedures"] = json.loads(procedures.read_text(encoding="utf-8"))
     validate(snapshot)
     return snapshot
 

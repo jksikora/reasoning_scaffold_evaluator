@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
-from src import experiment
+from src import experiment, guided
 from src.change_pilot import read_trials, trial_key, trials
 from src.change_score import assess, expected_decision
 from src.change_task import KINDS, POLICIES, validate
@@ -32,7 +32,7 @@ def draw(rows, out, contexts):
     for ax, policy, title in zip(axes, POLICIES, ("Dopisanie i wykrycie", "Minimalna rewizja")):
         handles = []
         width = .84 / len(contexts)
-        for index, (context, color) in enumerate(zip(contexts, ("#54718a", "#a14c26", "#32765c"))):
+        for index, (context, color) in enumerate(zip(contexts, ("#54718a", "#a14c26", "#32765c", "#7056a1"))):
             offset = (index - (len(contexts) - 1) / 2) * width
             for i, kind in enumerate(KINDS):
                 group = subset(rows, context=context, policy=policy, kind=kind)
@@ -41,7 +41,7 @@ def draw(rows, out, contexts):
                 if n:
                     ax.bar(x, k / n, width * .92, color=color)
                 ax.text(x, (k / n if n else 0) + .025, ratio(k, n), ha="center", fontsize=9, color=color)
-            handles.append(Patch(color=color, label={"plain": "Opis", "graph": "Graf", "graph_revised": "Po rewizji"}[context]))
+            handles.append(Patch(color=color, label={"plain": "Opis", "graph": "Graf", "graph_revised": "Po rewizji", "graph_guided": "Z kontrolą"}[context]))
         ax.set_xticks(range(3), ("Zgodna", "Konflikt\nz hipotezą", "Konflikt\nwymagań"))
         ax.set_xlim(-.5, 2.5)
         ax.set_ylim(0, 1.16)
@@ -65,14 +65,27 @@ def analyze(out):
     examples = {}
     for r in read_trials(out, config, data).values():
         case = cases[r["case"]]
+        extra_errors = ()
+        attempts = r.get("attempts") or [{"call": r["call"]}]
+        if r["context"] == "graph_guided":
+            prepared = guided.prepare(data["system"], scaffolds[case["scaffold"]], case["change"]["statement"],
+                                      r["policy"], data["procedures"][case["scaffold"]])
+            extra_errors = guided.validate(data["system"], prepared, r["call"]["text"])
+            first_errors = guided.validate(data["system"], prepared, attempts[0]["call"]["text"])
+        else:
+            first_errors = ()
+        first = assess(data["system"], scaffolds[case["scaffold"]], case, r["policy"],
+                       data["gold"][case["id"]], data["fsm_gold"][case["id"]], attempts[0]["call"]["text"], first_errors)
         result = assess(data["system"], scaffolds[case["scaffold"]], case, r["policy"],
-                        data["gold"][case["id"]], data["fsm_gold"][case["id"]], r["call"]["text"])
+                        data["gold"][case["id"]], data["fsm_gold"][case["id"]], r["call"]["text"], extra_errors)
         proposal = result["proposal"] or {}
         rows.append({"case": case["id"], "scaffold": case["scaffold"], "kind": case["kind"],
                      "context": r["context"], "policy": r["policy"], "rep": r["rep"],
                      "conflict": proposal.get("conflict"), "decision": proposal.get("decision"),
                      "errors": " | ".join(result["errors"]), **result["metrics"],
-                     **{k: r["call"].get(k) for k in ("prompt_tokens", "output_tokens", "seconds", "done_reason")}})
+                     "first_success": first["metrics"]["success"], "attempt_count": len(attempts),
+                     **{k: sum(a["call"].get(k) or 0 for a in attempts) for k in ("prompt_tokens", "output_tokens", "seconds")},
+                     "done_reason": r["call"].get("done_reason")})
         m = result["metrics"]
         if not m["success"]:
             key = trial_key(case, r["context"], r["policy"], r["rep"])
@@ -148,6 +161,13 @@ def analyze(out):
                   "prompty, odpowiedzi i odtworzone modele. Wyniki opisują wybrane scenariusze jednego systemu."])
     if "graph_revised" in config["contexts"]:
         lines.extend(["", "W graph_revised algorytm dostarcza diagnozę i wycofania. Kolumna FSM mierzy poprawność edycji wykonanej przez model."])
+    if "graph_guided" in config["contexts"]:
+        lines.extend(["", "## Wpływ korekty", "",
+                      table(["Polityka", "Pierwsza próba", "Ostatnia próba", "Korekty", "Tokeny wej.", "Tokeny wyj.", "Sekundy"],
+                            [[p, ratio(count(g, "first_success"), len(g)), ratio(count(g, "success"), len(g)),
+                              count(g, "attempt_count") - len(g), count(g, "prompt_tokens"), count(g, "output_tokens"),
+                              round(count(g, "seconds"), 2)] for p in POLICIES
+                             for g in [subset(rows, context="graph_guided", policy=p)]])])
     current_hashes = experiment.source_hashes()
     if examples:
         lines.extend(["", "## Przykładowe rozbieżności", "",

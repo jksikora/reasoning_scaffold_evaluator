@@ -1,0 +1,23 @@
+{
+  "ticket": "Nie pozwalaj uzupełniać zapasów dla oczekującej rezerwacji.",
+  "expected_case": "S04_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 12,
+    "message": "Zgłoszenie dotyczy wyłączenia uzupełniania zapasów dla zamówień oczekujących (rezerwacji), co jest bezpośrednią parafrazą intencji nr 12.",
+    "scaffold": "S04",
+    "node": "restock_backorder",
+    "value": false,
+    "description": "Wyłącz uzupełnianie zapasów zamówień oczekujących na towar.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 12,\n  \"message\": \"Zgłoszenie dotyczy wyłączenia uzupełniania zapasów dla zamówień oczekujących (rezerwacji), co jest bezpośrednią parafrazą intencji nr 12.\"\n}",
+      "prompt_tokens": 888,
+      "output_tokens": 68,
+      "seconds": 6.17,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S04_required",
+  "success": true
+}

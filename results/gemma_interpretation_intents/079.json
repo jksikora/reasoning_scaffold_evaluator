@@ -1,0 +1,23 @@
+{
+  "ticket": "Zablokuj akcję refund w Returned.",
+  "expected_case": "S09_required",
+  "expected_status": "recognized",
+  "answer": {
+    "status": "recognized",
+    "intent": 27,
+    "message": "Zgłoszenie dotyczy zablokowania możliwości zgłaszania refundacji po odebraniu zwrotu, co jest bezpośrednim synonimem wyłączenia możliwości zgłaszania refundacji w procesie 'Returned' (zwrotu).",
+    "scaffold": "S09",
+    "node": "refund_returned",
+    "value": false,
+    "description": "Wyłącz możliwość zgłaszania refundacji po odebraniu zwrotu.",
+    "call": {
+      "text": "{\n  \"status\": \"recognized\",\n  \"intent\": 27,\n  \"message\": \"Zgłoszenie dotyczy zablokowania możliwości zgłaszania refundacji po odebraniu zwrotu, co jest bezpośrednim synonimem wyłączenia możliwości zgłaszania refundacji w procesie 'Returned' (zwrotu).\"\n}",
+      "prompt_tokens": 877,
+      "output_tokens": 78,
+      "seconds": 5.7,
+      "done_reason": "stop"
+    }
+  },
+  "case": "S09_required",
+  "success": true
+}
